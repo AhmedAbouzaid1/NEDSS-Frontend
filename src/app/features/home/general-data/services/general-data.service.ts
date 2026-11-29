@@ -1083,7 +1083,9 @@ export class GeneralDataService {
     this.isPatientHospitalNoValid = this.validatePatientHospitalNo(
       patient.patientHospitalNo
     );
-    this.isDoctorNameValid = this.validateDoctorName(patient.doctorName, false);
+    this.isDoctorNameValid =
+      !isInternalLikeDepartment(patient.incidentDepartmentId) ||
+      this.validateDoctorName(patient.doctorName, false);
     this.isPatientDiseasesValid =
       this.validateField(patient.patientDiseases) &&
       patient.patientDiseases.length > 0;
