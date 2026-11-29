@@ -135,6 +135,9 @@ export class HttpErrorInterceptor implements HttpInterceptor {
       case this.isReportDateRangeRejection(error):
         this.surfaceBackendMessage(error, 'NEDSS.COMMON.ReportDateRangeExceeded');
         break;
+      case this.isApiNotFound(error):
+        this.surfaceBackendMessage(error, 'NEDSS.COMMON.NOT_FOUND');
+        break;
       case this.isInvestigationSave(error):
         this.surfaceBackendMessage(error, 'NEDSS.COMMON.SENT_FAILD');
         break;
@@ -143,6 +146,11 @@ export class HttpErrorInterceptor implements HttpInterceptor {
       default:
         break;
     }
+  }
+
+  private isApiNotFound(error: HttpErrorResponse): boolean {
+    const messages = error.error?.messages ?? error.error?.Messages;
+    return error.status === 404 && Array.isArray(messages) && messages.length > 0;
   }
 
   private isFutureDateRejection(error: HttpErrorResponse): boolean {

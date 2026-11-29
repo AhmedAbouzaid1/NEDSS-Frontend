@@ -22,7 +22,6 @@ import { GeneralDataService } from '../../general-data/services/general-data.ser
 import { InvestigationService } from '../../investigation/services/investigation.service';
 import { PagePermissionService } from 'src/app/core/services/page-permission.service';
 
-export const INVESTIGATION_FORMS_EXPORT_PAGE_ID = 99;
 
 type StatusFilter = 'all' | 'done' | 'notDone';
 
@@ -112,7 +111,7 @@ export class InvestigationFormsReportComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.isArabic = (localStorage.getItem('ls.currentLang') || 'ar') === 'ar';
     this.dir = this.isArabic ? 'rtl' : 'ltr';
-    this.canExport = this.pagePermission.canAccessPage(INVESTIGATION_FORMS_EXPORT_PAGE_ID);
+    this.canExport = this.pagePermission.canExportReport('investigation-forms-report');
     this.statusOptions = (['STATUS_ALL', 'STATUS_DONE', 'STATUS_NOT_DONE'] as const).map((key, i) => ({
       id: (['all', 'done', 'notDone'] as StatusFilter[])[i],
       arabicName: this.translate.instant(`NEDSS.INVESTIGATION_FORMS_REPORT.${key}`),

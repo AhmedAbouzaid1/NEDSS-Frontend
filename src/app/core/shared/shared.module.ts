@@ -26,6 +26,7 @@ import { NoNegativeNumberDirective } from './directives/no-negative-number.direc
 import { ShowIfDirective } from './directives/show-if.directive';
 import { WriteActionDirective } from './directives/write-action.directive';
 import { ReadOnlyFormDirective } from './directives/read-only-form.directive';
+import { ReportExportDirective } from './directives/report-export.directive';
 import { ReadOnlyBannerComponent } from './components/read-only-banner/read-only-banner.component';
 import { RecentDaysNoteComponent } from './components/recent-days-note/recent-days-note.component';
 import { MaterialModule } from './material-module';
@@ -57,6 +58,7 @@ import { RespiratoryDiagnosisPickerComponent } from './components/respiratory-di
     ShowIfDirective,
     WriteActionDirective,
     ReadOnlyFormDirective,
+    ReportExportDirective,
     ReadOnlyBannerComponent,
     DateFieldComponent,
     RespiratoryDiagnosisPickerComponent,
@@ -86,6 +88,7 @@ import { RespiratoryDiagnosisPickerComponent } from './components/respiratory-di
     ShowIfDirective,
     WriteActionDirective,
     ReadOnlyFormDirective,
+    ReportExportDirective,
     ReadOnlyBannerComponent,
     DateFieldComponent,
     RespiratoryDiagnosisPickerComponent,

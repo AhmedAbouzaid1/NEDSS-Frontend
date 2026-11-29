@@ -13,6 +13,14 @@ import { Organiztion } from '../../../chat/Models/organiztion';
 import { Result } from 'src/app/features/Result';
 import { finalize } from 'rxjs/operators';
 import { ENTOMOLOGICAL_FORM_PAGE_OFFSET, INVESTIGATION_FORM_PAGE_OFFSET, PagePermissionService } from 'src/app/core/services/page-permission.service';
+import { REPORT_PAGE_IDS, REPORT_PERMISSIONS } from 'src/app/core/services/report-permissions';
+import { normalizeArabicForSearch } from 'src/app/core/shared/utilis/arabic-text';
+
+interface ReportPermissionRow {
+  viewPageId: number;
+  exportPageId: number;
+  name: string;
+}
 
 @Component({
   selector: 'app-users-roles-permissions',
@@ -42,6 +50,8 @@ export class UsersRolesPermissionsComponent {
   systemPages!: any[];
   investigationFormPages: any[] = [];
   entomologicalFormPages: any[] = [];
+  reportPermissionRows: ReportPermissionRow[] = [];
+  permSearch: Record<string, string> = {};
   // systemPageIds!: any[];
   systemPageIds: Array<number> = [];
   readOnlyPageIds: Array<number> = [];
@@ -187,7 +197,8 @@ export class UsersRolesPermissionsComponent {
         (result: any) => {
           if (result != null && result != undefined) {
             const pages: any[] = result.data ?? [];
-            this.systemPages = pages.filter((p) => p.id < INVESTIGATION_FORM_PAGE_OFFSET);
+            this.systemPages = pages.filter((p) => p.id < INVESTIGATION_FORM_PAGE_OFFSET && !REPORT_PAGE_IDS.has(Number(p.id)));
+            this.reportPermissionRows = this.buildReportRows(pages);
             this.investigationFormPages = pages.filter((p) => p.id >= INVESTIGATION_FORM_PAGE_OFFSET && p.id < ENTOMOLOGICAL_FORM_PAGE_OFFSET);
             this.entomologicalFormPages = pages.filter((p) => p.id >= ENTOMOLOGICAL_FORM_PAGE_OFFSET);
           }
@@ -256,6 +267,54 @@ export class UsersRolesPermissionsComponent {
   isAllReadOnly(pages: any[]): boolean {
     const selected = (pages ?? []).filter((p) => this.isPageSelected(p.id));
     return selected.length > 0 && selected.every((p) => this.isPageReadOnly(p.id));
+  }
+  matchesPermSearch(section: string, name: unknown): boolean {
+    const term = normalizeArabicForSearch(this.permSearch[section]);
+    return !term || normalizeArabicForSearch(name).includes(term);
+  }
+  private buildReportRows(pages: any[]): ReportPermissionRow[] {
+    const byId = new Map<number, any>(pages.map((p) => [Number(p.id), p]));
+    return REPORT_PERMISSIONS.filter((r) => byId.has(r.viewPageId) && byId.has(r.exportPageId)).map((r) => ({
+      viewPageId: r.viewPageId,
+      exportPageId: r.exportPageId,
+      name: byId.get(r.viewPageId).name ?? this.translateService.instant(r.labelKey),
+    }));
+  }
+  private addPage(id: number) {
+    if (!this.systemPageIds.includes(id)) this.systemPageIds.push(id);
+  }
+  private removePage(id: number) {
+    const index = this.systemPageIds.indexOf(id);
+    if (index >= 0) this.systemPageIds.splice(index, 1);
+    this.clearReadOnly(id);
+  }
+  toggleReportView(row: ReportPermissionRow, e) {
+    if (e.target.checked) {
+      this.addPage(row.viewPageId);
+      this.addPage(row.exportPageId);
+    } else {
+      this.removePage(row.viewPageId);
+      this.removePage(row.exportPageId);
+    }
+  }
+  toggleReportExport(row: ReportPermissionRow, e) {
+    if (e.target.checked) this.addPage(row.exportPageId);
+    else this.removePage(row.exportPageId);
+  }
+  isAllReportsSelected(): boolean {
+    return this.reportPermissionRows.length > 0 && this.reportPermissionRows.every((r) => this.isPageSelected(r.viewPageId));
+  }
+  setAllReports(e) {
+    this.reportPermissionRows.forEach((r) => this.toggleReportView(r, e));
+  }
+  isAllReportsExport(): boolean {
+    const selected = this.reportPermissionRows.filter((r) => this.isPageSelected(r.viewPageId));
+    return selected.length > 0 && selected.every((r) => this.isPageSelected(r.exportPageId));
+  }
+  setAllReportsExport(e) {
+    this.reportPermissionRows
+      .filter((r) => this.isPageSelected(r.viewPageId))
+      .forEach((r) => this.toggleReportExport(r, e));
   }
   private clearReadOnly(id: number) {
     const index = this.readOnlyPageIds.indexOf(Number(id));
@@ -454,7 +513,7 @@ export class UsersRolesPermissionsComponent {
       this.userMsg.error('يجب اختيار مرض واحد علي الاقل');
     } else {
       this.usersRolesPermission.systemPageIds = this.systemPageIds;
-      this.usersRolesPermission.readOnlyPageIds = this.systemPageIds.filter((id) => this.isPageReadOnly(id));
+      this.usersRolesPermission.readOnlyPageIds = this.systemPageIds.filter((id) => !REPORT_PAGE_IDS.has(id) && this.isPageReadOnly(id));
       this.usersRolesPermission.diseaseIds = this.diseaseIds;
       this.usersRolesPermission.selectedDiseaseIds = this.selectedDiseaseIds;
       this.usersRolesPermission.diseaseFieldIds = this.diseaseFieldIds;

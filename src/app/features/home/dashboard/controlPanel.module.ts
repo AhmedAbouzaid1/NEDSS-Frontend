@@ -58,6 +58,7 @@ import { DataFetchDaysComponent } from './components/controlPanel/data-fetch-day
 import { ChartsTabVisibilityComponent } from './components/controlPanel/charts-tab-visibility/charts-tab-visibility.component';
 import { PasswordExpiryDaysComponent } from './components/controlPanel/password-expiry-days/password-expiry-days.component';
 import { NotificationsSettingsComponent } from './components/controlPanel/notifications-settings/notifications-settings.component';
+import { ExportWindowSettingsComponent } from './components/controlPanel/export-window-settings/export-window-settings.component';
 
 export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -99,6 +100,7 @@ export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
     ChartsTabVisibilityComponent,
     PasswordExpiryDaysComponent,
     NotificationsSettingsComponent,
+    ExportWindowSettingsComponent,
   ],
   imports: [
     CommonModule,

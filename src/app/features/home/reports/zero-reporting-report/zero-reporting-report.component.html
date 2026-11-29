@@ -238,7 +238,7 @@
 </div>
 <div class="box border0 clear hide-print">
   <!-- <div>
-    <button class="btn btn-lg bg text-light" (click)="exportToPdf()">
+    <button appReportExport="zero-reporting-report" class="btn btn-lg bg text-light" (click)="exportToPdf()">
       {{ "NEDSS.REPORTS.Search" | translate }}
     </button>
   </div> -->
@@ -273,7 +273,7 @@
       class="dt-buttons btn-group btn-group2 col-lg-1"
       *ngIf="filterdData.length > 0 && reportType == 1"
     >
-      <a
+      <a appReportExport="zero-reporting-report"
         class="btn btn-default dt-button buttons-excel buttons-html5 btn-excel"
         (click)="exportPatiantsAsExcel()"
         tabindex="0"
@@ -284,7 +284,7 @@
           <img src="assets/images/excel.png" alt="Exel" />
         </span>
       </a>
-      <a
+      <a appReportExport="zero-reporting-report"
         class="btn btn-default dt-button buttons-pdf buttons-html5 btn-pdf"
         (click)="exportPatientsAsPdf()"
         tabindex="0"
@@ -295,7 +295,7 @@
           <img src="assets/images/pdf.png" alt="ExportPdf" />
         </span>
       </a>
-      <button
+      <button appReportExport="zero-reporting-report"
         class="btn btn-default dt-button buttons-print btn-print"
         [useExistingCss]="true"
         [printSectionId]="
@@ -348,11 +348,11 @@
     <div
       class="table-reponsive d-flex align-items-center justify-content-end w-100 py-3 px-3"
     >
-      <a (click)="exportToPdf()"
+      <a appReportExport="zero-reporting-report" (click)="exportToPdf()"
         ><span class="pi pi-file-pdf button-export"></span
       ></a>
-      <a (click)="print()"><span class="pi pi-print button-export"></span></a>
-      <a (click)="generateReportToExcel()"
+      <a appReportExport="zero-reporting-report" (click)="print()"><span class="pi pi-print button-export"></span></a>
+      <a appReportExport="zero-reporting-report" (click)="generateReportToExcel()"
         ><span class="pi pi-file-excel button-export"></span
       ></a>
     </div>

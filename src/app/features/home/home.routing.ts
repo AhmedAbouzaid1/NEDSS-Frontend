@@ -702,22 +702,32 @@ const routes: Routes = [
       {
         path: 'disease-based-on-gender',
         component: DiseaseBasedOnGenderComponent,
+        canActivate: [AuthGuard, NavigationGuard],
+        data: { types: [3] },
       },
       {
         path: 'disease-based-on-result',
         component: DiseaseBasedOnResultComponent,
+        canActivate: [AuthGuard, NavigationGuard],
+        data: { types: [3] },
       },
       {
         path: 'disease-based-on-diagnosis',
         component: DiseaseBasedOnDiagnosisComponent,
+        canActivate: [AuthGuard, NavigationGuard],
+        data: { types: [3] },
       },
       {
         path: 'disease-based-on-age',
         component: DiseaseBasedOnAgeComponent,
+        canActivate: [AuthGuard, NavigationGuard],
+        data: { types: [3] },
       },
       {
         path: 'disease-based-on-patient',
         component: DiseaseBasedOnPatientComponent,
+        canActivate: [AuthGuard, NavigationGuard],
+        data: { types: [3] },
       },
       {
         path: 'investigation-forms-report',
@@ -728,22 +738,32 @@ const routes: Routes = [
       {
         path: 'zero-reporting-report',
         component: ZeroReportingReportComponent,
+        canActivate: [AuthGuard, NavigationGuard],
+        data: { types: [3] },
       },
       {
         path: 'immediate-reporting-report',
         component: ImmediateReportingReportComponent,
+        canActivate: [AuthGuard, NavigationGuard],
+        data: { types: [3] },
       },
       {
         path: 'roles-report',
         component: RolesReportComponent,
+        canActivate: [AuthGuard, NavigationGuard],
+        data: { types: [3] },
       },
       {
         path: 'notInferring-report',
         component: NotInferringReportComponent,
+        canActivate: [AuthGuard, NavigationGuard],
+        data: { types: [3] },
       },
       {
         path: 'monitorUnitsPreparations-report',
         component: MonitorUnitsPeparationsReportComponent,
+        canActivate: [AuthGuard, NavigationGuard],
+        data: { types: [3] },
       },
       {
         path: 'monitorUnitsPeparations-report',
@@ -836,26 +856,38 @@ const routes: Routes = [
       {
         path: 'user-report',
         component: UserReportComponent,
+        canActivate: [AuthGuard, NavigationGuard],
+        data: { types: [3] },
       },
       {
         path: 'diseases-rules-report',
         component: DiseasesRulesReportComponent,
+        canActivate: [AuthGuard, NavigationGuard],
+        data: { types: [3] },
       },
       {
         path: 'populations-report',
         component: PopulationsReportComponent,
+        canActivate: [AuthGuard, NavigationGuard],
+        data: { types: [3] },
       },
       {
         path: 'monitor-units-report',
         component: MonitorUnitsReportComponent,
+        canActivate: [AuthGuard, NavigationGuard],
+        data: { types: [3] },
       },
       {
         path: 'monitor-units-team-members-report',
         component: MonitorUnitsTeamMembersReportComponent,
+        canActivate: [AuthGuard, NavigationGuard],
+        data: { types: [3] },
       },
       {
         path: 'monitor-units-team-members-details-report',
         component: MonitorUnitsTeamMembersDetailsReportComponent,
+        canActivate: [AuthGuard, NavigationGuard],
+        data: { types: [3] },
       },
       {
         path: 'announcements',

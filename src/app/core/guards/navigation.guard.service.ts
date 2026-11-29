@@ -9,6 +9,7 @@ import {
 import { Observable, of } from 'rxjs';
 import { UserMessageService } from '../services/user.message.service';
 import { SessionService } from '../services/session.service';
+import { REPORT_PERMISSIONS } from '../services/report-permissions';
 
 @Injectable({
   providedIn: 'root',
@@ -55,7 +56,6 @@ export class NavigationGuard {
     { Comingroute: 'add-user', id: 16 },
     { Comingroute: 'edit-user', id: 16 },
     { Comingroute: 'reports', id: 17 },
-    { Comingroute: 'investigation-forms-report', id: 17 },
     { Comingroute: 'announcements', id: 18 },
     { Comingroute: 'help', id: 19 },
     { Comingroute: 'codes', id: 24 },
@@ -126,6 +126,7 @@ export class NavigationGuard {
     { Comingroute: 'acute', id: 10 },
     { Comingroute: 'acute-flaccid-paralysis', id: 10 },
     { Comingroute: 'question-form', id: 94 },
+    ...REPORT_PERMISSIONS.map((r) => ({ Comingroute: r.key, id: r.viewPageId })),
   ];
   filterdData: any;
   constructor(

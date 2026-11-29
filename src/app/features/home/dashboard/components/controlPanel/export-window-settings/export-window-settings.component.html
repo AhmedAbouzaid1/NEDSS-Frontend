@@ -1,0 +1,74 @@
+<h2 class="titles">
+  {{ "NEDSS.HOME.CONTROL_PANEL.EXPORT_WINDOW" | translate }}
+</h2>
+
+<form appReadOnlyForm (ngSubmit)="save()" #exportWindowForm="ngForm" novalidate>
+  <div class="card shadow color settings-card">
+    <div class="card-body bg-dark-mode">
+      <div class="setting-row">
+        <div class="setting-icon" [class.is-off]="!enabled">
+          <i class="bi" [ngClass]="enabled ? 'bi-clock' : 'bi-clock-history'"></i>
+        </div>
+
+        <div class="setting-info">
+          <label class="setting-title" for="exportWindowEnabled">
+            {{ "NEDSS.HOME.CONTROL_PANEL.EXPORT_WINDOW_ENABLED_LABEL" | translate }}
+          </label>
+          <p class="setting-hint">
+            {{ "NEDSS.HOME.CONTROL_PANEL.EXPORT_WINDOW_HINT" | translate }}
+          </p>
+        </div>
+
+        <div class="setting-control">
+          <span class="status-badge" [class.is-off]="!enabled">
+            {{
+              (enabled
+                ? "NEDSS.HOME.CONTROL_PANEL.EXPORT_WINDOW_STATUS_ON"
+                : "NEDSS.HOME.CONTROL_PANEL.EXPORT_WINDOW_STATUS_OFF"
+              ) | translate
+            }}
+          </span>
+          <label class="toggle">
+            <input type="checkbox" id="exportWindowEnabled" name="exportWindowEnabled" role="switch"
+              [attr.aria-checked]="enabled" [(ngModel)]="enabled" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+      </div>
+
+      <ng-container *ngIf="enabled">
+        <div class="time-range">
+          <div class="time-field">
+            <label for="exportWindowStart">
+              {{ "NEDSS.HOME.CONTROL_PANEL.EXPORT_WINDOW_FROM" | translate }}
+            </label>
+            <input type="time" id="exportWindowStart" name="exportWindowStart" class="form-control"
+              [(ngModel)]="startTime" required />
+          </div>
+          <div class="time-field">
+            <label for="exportWindowEnd">
+              {{ "NEDSS.HOME.CONTROL_PANEL.EXPORT_WINDOW_TO" | translate }}
+            </label>
+            <input type="time" id="exportWindowEnd" name="exportWindowEnd" class="form-control"
+              [(ngModel)]="endTime" required />
+          </div>
+        </div>
+        <p class="time-note">
+          {{ "NEDSS.HOME.CONTROL_PANEL.EXPORT_WINDOW_CAIRO_NOTE" | translate: { now: cairoNow } }}
+        </p>
+        <p class="time-note" *ngIf="crossesMidnight">
+          {{ "NEDSS.HOME.CONTROL_PANEL.EXPORT_WINDOW_OVERNIGHT" | translate }}
+        </p>
+        <p class="time-error" *ngIf="submitted && validationError">
+          {{ validationError | translate }}
+        </p>
+      </ng-container>
+
+      <div class="settings-footer">
+        <button appWriteAction type="submit" class="btn bg text-white rounded-2 px-4" [disabled]="saving">
+          {{ "NEDSS.COMMON.SAVE" | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

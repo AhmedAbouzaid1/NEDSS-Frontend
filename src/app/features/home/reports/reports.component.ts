@@ -18,7 +18,7 @@ import { PopulationsReportComponent } from './populations-report/populations-rep
 import { MonitorUnitsPeparationsReportComponent } from './monitor-units-peparations-report/monitor-units-peparations-report.component';
 import { MonitorUnitsReportComponent } from './monitor-units-report/monitor-units-report.component';
 import { MonitorUnitsTeamMembersReportComponent } from './monitor-units-team-members-report/monitor-units-team-members-report.component';
-import { GeneralReportingReportComponent, GENERAL_REPORTING_REPORT_PAGE_ID } from './general-reporting-report/general-reporting-report.component';
+import { GeneralReportingReportComponent } from './general-reporting-report/general-reporting-report.component';
 import { SchoolsReportComponent } from './schools-report/schools-report.component';
 import { ReportedCasesReportComponent } from './reported-cases-report/reported-cases-report.component';
 import { PagePermissionService } from 'src/app/core/services/page-permission.service';
@@ -28,7 +28,6 @@ interface ReportItem {
   key: string;
   labelKey: string;
   component: Type<unknown>;
-  pageId?: number;
 }
 
 interface ReportOption {
@@ -48,7 +47,7 @@ export class ReportsComponent implements OnInit, OnDestroy {
     { key: 'disease-based-on-diagnosis', labelKey: 'NEDSS.REPORTS_LABELS.DiseseBasedOnDiagnosis', component: DiseaseBasedOnDiagnosisComponent },
     { key: 'disease-based-on-age', labelKey: 'NEDSS.REPORTS_LABELS.DiseseBasedOnAge', component: DiseaseBasedOnAgeComponent },
     { key: 'disease-based-on-patient', labelKey: 'NEDSS.REPORTS_LABELS.DiseseBasedOnPatient', component: DiseaseBasedOnPatientComponent },
-    { key: 'general-reporting-report', labelKey: 'NEDSS.REPORTS_LABELS.GeneralReportingReport', component: GeneralReportingReportComponent, pageId: GENERAL_REPORTING_REPORT_PAGE_ID },
+    { key: 'general-reporting-report', labelKey: 'NEDSS.REPORTS_LABELS.GeneralReportingReport', component: GeneralReportingReportComponent },
     { key: 'schools-report', labelKey: 'NEDSS.REPORTS_LABELS.SchoolsReport', component: SchoolsReportComponent },
     { key: 'reported-cases-report', labelKey: 'NEDSS.REPORTS_LABELS.ReportedCasesReport', component: ReportedCasesReportComponent },
     { key: 'investigation-forms-report', labelKey: 'NEDSS.REPORTS_LABELS.InvestigationFormsReport', component: InvestigationFormsReportComponent },
@@ -84,7 +83,7 @@ export class ReportsComponent implements OnInit, OnDestroy {
       incidentInfoLink?.classList.remove('active');
     }
 
-    this.reports = this.reports.filter((r) => r.pageId == null || this.pagePermission.canAccessPage(r.pageId));
+    this.reports = this.reports.filter((r) => this.pagePermission.canViewReport(r.key));
     this.buildOptions();
     this.subscriptions.add(this.translate.onLangChange.subscribe(() => this.buildOptions()));
     this.subscriptions.add(

@@ -229,6 +229,13 @@
               <span class="perm-block-title">{{
                 "NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.PERMISSIONS" | translate
               }}</span>
+              <input
+                type="search"
+                class="perm-search"
+                [value]="permSearch.pages || ''"
+                (input)="permSearch.pages = $any($event.target).value"
+                [placeholder]="'NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.SEARCH' | translate"
+              />
               <label class="perm-select-all" for="chkAllSystemPage">
                 <input
                   type="checkbox"
@@ -248,7 +255,7 @@
               </label>
             </header>
             <div class="perm-block-body">
-              <div class="perm-row" *ngFor="let option of systemPages">
+              <div class="perm-row" *ngFor="let option of systemPages" [hidden]="!matchesPermSearch('pages', option.name)">
                 <label class="perm-item" for="{{ option.name }}">
                   <input
                     type="checkbox"
@@ -277,11 +284,69 @@
               </div>
             </div>
           </section>
+          <section class="perm-block" *ngIf="reportPermissionRows.length">
+            <header class="perm-block-header">
+              <span class="perm-block-title">{{
+                "NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.REPORTS" | translate
+              }}</span>
+              <input
+                type="search"
+                class="perm-search"
+                [value]="permSearch.reports || ''"
+                (input)="permSearch.reports = $any($event.target).value"
+                [placeholder]="'NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.SEARCH' | translate"
+              />
+              <label class="perm-select-all">
+                <input
+                  type="checkbox"
+                  [checked]="isAllReportsSelected()"
+                  (change)="setAllReports($event)"
+                />
+                {{ "NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.SELECT_ALL" | translate }}
+              </label>
+              <label class="perm-select-all perm-export-all">
+                <input
+                  type="checkbox"
+                  [checked]="isAllReportsExport()"
+                  (change)="setAllReportsExport($event)"
+                />
+                {{ "NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.ALL_EXPORT" | translate }}
+              </label>
+            </header>
+            <div class="perm-block-body">
+              <div class="perm-row" *ngFor="let row of reportPermissionRows" [hidden]="!matchesPermSearch('reports', row.name)">
+                <label class="perm-item" for="ReportView{{ row.viewPageId }}">
+                  <input
+                    type="checkbox"
+                    [checked]="isPageSelected(row.viewPageId)"
+                    (change)="toggleReportView(row, $event)"
+                    id="ReportView{{ row.viewPageId }}"
+                  />
+                  <span>{{ row.name }}</span>
+                </label>
+                <label class="perm-readonly perm-export" *ngIf="isPageSelected(row.viewPageId)">
+                  <input
+                    type="checkbox"
+                    [checked]="isPageSelected(row.exportPageId)"
+                    (change)="toggleReportExport(row, $event)"
+                  />
+                  {{ "NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.EXPORT" | translate }}
+                </label>
+              </div>
+            </div>
+          </section>
           <section class="perm-block" *ngIf="investigationFormPages.length">
             <header class="perm-block-header">
               <span class="perm-block-title">{{
                 "NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.INVESTIGATION_FORMS" | translate
               }}</span>
+              <input
+                type="search"
+                class="perm-search"
+                [value]="permSearch.invForms || ''"
+                (input)="permSearch.invForms = $any($event.target).value"
+                [placeholder]="'NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.SEARCH' | translate"
+              />
               <label class="perm-select-all" for="chkAllInvestigationFormPage">
                 <input
                   type="checkbox"
@@ -301,7 +366,7 @@
               </label>
             </header>
             <div class="perm-block-body">
-              <div class="perm-row" *ngFor="let option of investigationFormPages">
+              <div class="perm-row" *ngFor="let option of investigationFormPages" [hidden]="!matchesPermSearch('invForms', option.name)">
                 <label class="perm-item" for="InvForm{{ option.id }}">
                   <input
                     type="checkbox"
@@ -335,6 +400,13 @@
               <span class="perm-block-title">{{
                 "NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.ENTOMOLOGICAL_FORMS" | translate
               }}</span>
+              <input
+                type="search"
+                class="perm-search"
+                [value]="permSearch.entForms || ''"
+                (input)="permSearch.entForms = $any($event.target).value"
+                [placeholder]="'NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.SEARCH' | translate"
+              />
               <label class="perm-select-all" for="chkAllEntomologicalFormPage">
                 <input
                   type="checkbox"
@@ -354,7 +426,7 @@
               </label>
             </header>
             <div class="perm-block-body">
-              <div class="perm-row" *ngFor="let option of entomologicalFormPages">
+              <div class="perm-row" *ngFor="let option of entomologicalFormPages" [hidden]="!matchesPermSearch('entForms', option.name)">
                 <label class="perm-item" for="EntForm{{ option.id }}">
                   <input
                     type="checkbox"
@@ -388,6 +460,13 @@
               <span class="perm-block-title">{{
                 "NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.DISEASES" | translate
               }}</span>
+              <input
+                type="search"
+                class="perm-search"
+                [value]="permSearch.diseases || ''"
+                (input)="permSearch.diseases = $any($event.target).value"
+                [placeholder]="'NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.SEARCH' | translate"
+              />
               <label class="perm-select-all" for="chkAllDisease">
                 <input
                   type="checkbox"
@@ -402,6 +481,7 @@
               <label
                 class="perm-item"
                 *ngFor="let option of diseases"
+                [hidden]="!matchesPermSearch('diseases', option.name)"
                 for="{{ option.name }}"
               >
                 <input
@@ -421,6 +501,13 @@
               <span class="perm-block-title">{{
                 "NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.Ratings" | translate
               }}</span>
+              <input
+                type="search"
+                class="perm-search"
+                [value]="permSearch.fields || ''"
+                (input)="permSearch.fields = $any($event.target).value"
+                [placeholder]="'NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.SEARCH' | translate"
+              />
               <label class="perm-select-all" for="chkAll">
                 <input
                   type="checkbox"
@@ -435,6 +522,7 @@
               <label
                 class="perm-item"
                 *ngFor="let option of selectedFieldlist"
+                [hidden]="!matchesPermSearch('fields', option.name)"
                 for="{{ option.name }}"
               >
                 <input
@@ -454,6 +542,13 @@
               <span class="perm-block-title">{{
                 "NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.SELECTEDSITES" | translate
               }}</span>
+              <input
+                type="search"
+                class="perm-search"
+                [value]="permSearch.sites || ''"
+                (input)="permSearch.sites = $any($event.target).value"
+                [placeholder]="'NEDSS.HOME.CONTROL_PANEL.USER_ROLE_PERMISSION.SEARCH' | translate"
+              />
               <label class="perm-select-all" for="chkAllSelectedDiseases">
                 <input
                   type="checkbox"
@@ -468,6 +563,7 @@
               <label
                 class="perm-item"
                 *ngFor="let option of selectedDiseases"
+                [hidden]="!matchesPermSearch('sites', option.name)"
                 for="Selected{{ option.name }}"
               >
                 <input

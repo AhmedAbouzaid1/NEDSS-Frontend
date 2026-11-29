@@ -2300,5 +2300,13 @@ export class LookupsGetterService {
   updateNotificationsEnabled(enabledEntity: any) {
     return this.APIs.create(this.appSettingsApiUrl + 'SetNotificationsEnabled', enabledEntity);
   }
+
+  getGeneralReportingExportWindow() {
+    return this.APIs.get(this.appSettingsApiUrl + 'GetGeneralReportingExportWindow');
+  }
+
+  updateGeneralReportingExportWindow(entity: { enabled: boolean; startTime: string | null; endTime: string | null }) {
+    return this.APIs.create(this.appSettingsApiUrl + 'SetGeneralReportingExportWindow', entity);
+  }
   //end region
 }

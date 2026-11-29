@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { findReportPermission, REPORT_VIEW_PAGE_IDS } from './report-permissions';
 
 export const INVESTIGATION_FORM_PAGE_OFFSET = 500;
 export const ENTOMOLOGICAL_FORM_PAGE_OFFSET = 1000;
@@ -83,5 +84,19 @@ export class PagePermissionService {
       return false;
     }
     return this.canAccessPage(ENTOMOLOGICAL_FORM_PAGE_OFFSET + id);
+  }
+
+  canViewReport(reportKey: string): boolean {
+    const report = findReportPermission(reportKey);
+    return !!report && this.canAccessPage(report.viewPageId);
+  }
+
+  canExportReport(reportKey: string): boolean {
+    const report = findReportPermission(reportKey);
+    return !!report && this.canAccessPage(report.viewPageId) && this.canAccessPage(report.exportPageId);
+  }
+
+  canViewAnyReport(): boolean {
+    return this.canAccessPage(REPORT_VIEW_PAGE_IDS);
   }
 }

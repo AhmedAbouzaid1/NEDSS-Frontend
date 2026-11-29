@@ -35,6 +35,7 @@ import { DataFetchDaysComponent } from './components/controlPanel/data-fetch-day
 import { ChartsTabVisibilityComponent } from './components/controlPanel/charts-tab-visibility/charts-tab-visibility.component';
 import { PasswordExpiryDaysComponent } from './components/controlPanel/password-expiry-days/password-expiry-days.component';
 import { NotificationsSettingsComponent } from './components/controlPanel/notifications-settings/notifications-settings.component';
+import { ExportWindowSettingsComponent } from './components/controlPanel/export-window-settings/export-window-settings.component';
 
 const routes: Routes = [
   { path: '', component: ControlPanelComponent },
@@ -216,6 +217,11 @@ const routes: Routes = [
   {
     path: 'notifications-settings',
     component: NotificationsSettingsComponent,
+    canActivate: [NavigationGuard],
+  },
+  {
+    path: 'export-window-settings',
+    component: ExportWindowSettingsComponent,
     canActivate: [NavigationGuard],
   },
 ];

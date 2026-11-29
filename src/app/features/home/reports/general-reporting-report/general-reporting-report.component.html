@@ -155,9 +155,16 @@
     <span class="report-total">
       {{ "NEDSS.GENERAL_REPORTING_REPORT.TOTAL" | translate }}: <b>{{ report.totalCount }}</b>
     </span>
-    <a *ngIf="canExport" (click)="exportExcel()" [title]="'NEDSS.GENERAL_REPORTING_REPORT.EXPORT_EXCEL' | translate">
-      <span class="pi pi-file-excel button-export"></span>
-    </a>
+    <span class="export-actions" *ngIf="canExport">
+      <span class="export-window-info" *ngIf="exportWindow?.enabled" [class.is-closed]="!exportWindow?.isOpen">
+        <i class="bi bi-clock"></i>
+        {{ "NEDSS.GENERAL_REPORTING_REPORT.EXPORT_WINDOW_INFO" | translate: exportWindowParams }}
+      </span>
+      <a (click)="exportExcel()" [class.is-disabled]="exportWindow?.enabled && !exportWindow?.isOpen"
+        [title]="'NEDSS.GENERAL_REPORTING_REPORT.EXPORT_EXCEL' | translate">
+        <span class="pi pi-file-excel button-export"></span>
+      </a>
+    </span>
   </div>
   <div class="col-12 table_report" id="generalReportingTable">
     <div class="table-scroll">

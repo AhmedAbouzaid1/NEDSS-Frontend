@@ -20,8 +20,6 @@ import {
 import { GeneralReportingReportService } from './general-reporting-report.service';
 import { GeneralReportingExcelService } from './general-reporting-excel.service';
 
-export const GENERAL_REPORTING_REPORT_PAGE_ID = 100;
-export const GENERAL_REPORTING_EXPORT_PAGE_ID = 101;
 
 @Component({
   selector: 'app-general-reporting-report',
@@ -71,6 +69,7 @@ export class GeneralReportingReportComponent implements OnInit, OnDestroy {
   loading = false;
   exporting = false;
   canExport = false;
+  exportWindow: { enabled: boolean; startTime: string | null; endTime: string | null; isOpen: boolean } | null = null;
 
   constructor(
     private reportService: GeneralReportingReportService,
@@ -90,7 +89,8 @@ export class GeneralReportingReportComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.isArabic = (localStorage.getItem('ls.currentLang') || 'ar') === 'ar';
     this.dir = this.isArabic ? 'rtl' : 'ltr';
-    this.canExport = this.pagePermission.canAccessPage(GENERAL_REPORTING_EXPORT_PAGE_ID);
+    this.canExport = this.pagePermission.canExportReport('general-reporting-report');
+    this.loadExportWindow();
     this.loadDiseaseGroups();
     this.loadFinalDiagnoses();
     this.loadGovernments();
@@ -161,6 +161,29 @@ export class GeneralReportingReportComponent implements OnInit, OnDestroy {
     }
     if (!this.appliedFilter || !this.report?.totalCount) return;
     this.exporting = true;
+    this.lookups.getGeneralReportingExportWindow().subscribe({
+      next: (res: any) => {
+        this.exportWindow = res?.data ?? this.exportWindow;
+        if (this.exportWindow && !this.exportWindow.isOpen) {
+          this.exporting = false;
+          this.showOutsideWindow();
+          return;
+        }
+        this.runExport();
+      },
+      error: () => this.runExport(),
+    });
+  }
+
+  get exportWindowParams(): { start: string; end: string } {
+    return { start: this.exportWindow?.startTime ?? '', end: this.exportWindow?.endTime ?? '' };
+  }
+
+  private runExport(): void {
+    if (!this.appliedFilter || !this.report?.totalCount) {
+      this.exporting = false;
+      return;
+    }
     this.reportService
       .getExportData({ ...this.appliedFilter, pageIndex: 1, pageSize: this.report.totalCount })
       .pipe(finalize(() => (this.exporting = false)))
@@ -236,6 +259,17 @@ export class GeneralReportingReportComponent implements OnInit, OnDestroy {
     ];
   }
 
+  private loadExportWindow(): void {
+    this.lookups.getGeneralReportingExportWindow().subscribe({
+      next: (res: any) => (this.exportWindow = res?.data ?? null),
+      error: () => (this.exportWindow = null),
+    });
+  }
+
+  private showOutsideWindow(): void {
+    this.userMsg.error(this.t('EXPORT_OUTSIDE_WINDOW', this.exportWindowParams));
+  }
+
   private loadDiseaseGroups(): void {
     this.diseaseGroupsLoading = true;
     this.reportService
@@ -269,7 +303,11 @@ export class GeneralReportingReportComponent implements OnInit, OnDestroy {
   private handleError(err: any): void {
     if (!(err instanceof HttpErrorResponse) || err.status !== 403) return;
     const message = (err.error?.messages ?? err.error?.Messages ?? [])[0];
-    if (message === 'ReportExportDenied') {
+    if (message === 'ReportExportOutsideWindow') {
+      if (this.exportWindow) this.exportWindow = { ...this.exportWindow, isOpen: false };
+      this.loadExportWindow();
+      this.showOutsideWindow();
+    } else if (message === 'ReportExportDenied') {
       this.canExport = false;
       this.userMsg.error(this.t('EXPORT_DENIED'));
     } else {
