@@ -853,6 +853,7 @@ export class GeneralDataCompletionComponent {
   onIncidentDepartmentChanged() {
     if (!this.showInternalOnlyFields) {
       this.generalDataCompletionFilter.isNullFinalResult = false;
+      this.generalDataCompletionFilter.isNullDiseaseSeverity = false;
       this.generalDataCompletionFilter.isNullHospitalEntryDate = false;
       this.generalDataCompletionFilter.isNullHospitalLeaveDate = false;
     }
