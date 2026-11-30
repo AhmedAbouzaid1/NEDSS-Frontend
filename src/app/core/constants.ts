@@ -147,6 +147,7 @@ export const MaritalStatus = [
 
 export const EducationPhase = [
   { id: null, arabicName: '--', englishName: '--' },
+  { id: 5, arabicName: 'رياض الأطفال', englishName: 'Kindergarten' },
   { id: 1, arabicName: 'الإبتدائية', englishName: 'Primary' },
   { id: 2, arabicName: 'الإعدادية', englishName: 'Middle' },
   { id: 3, arabicName: 'الثانوية', englishName: 'Secondary' },

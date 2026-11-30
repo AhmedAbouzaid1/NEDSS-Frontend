@@ -48,6 +48,7 @@ export class PatientChecksComponent implements OnInit {
     insertedByLab: null,
     firstTime: false,
     hasLabChecks: null,
+    hasLabResult: null,
   };
 
   levelId: any;
@@ -157,6 +158,7 @@ export class PatientChecksComponent implements OnInit {
     incidentDepartmentId: null,
           insertedByLab: null,
           hasLabChecks: null,
+          hasLabResult: null,
           firstTime: false,
         };
       } else {
@@ -185,6 +187,7 @@ export class PatientChecksComponent implements OnInit {
     incidentDepartmentId: null,
           insertedByLab: null,
           hasLabChecks: this.toNullableBoolean(params.done),
+          hasLabResult: null,
           firstTime: true,
         };
         //alert("will search becuase filter");
@@ -270,6 +273,10 @@ export class PatientChecksComponent implements OnInit {
 
   getPatients(firstTime?: boolean, skipCount?: boolean) {
     this.patientsFilter.hasLabChecks = this.toNullableBoolean(this.patientsFilter.hasLabChecks);
+    this.patientsFilter.hasLabResult =
+      this.patientsFilter.hasLabChecks === true
+        ? this.toNullableBoolean(this.patientsFilter.hasLabResult)
+        : null;
     //alert("has lab checks " + this.patientsFilter.hasLabChecks);
     this.patientsFilter.firstTime = firstTime;
     this.loadError = false;

@@ -521,6 +521,7 @@
             type="radio"
             name="hasCheck"
             [(ngModel)]="patientsFilter.hasLabChecks"
+            (ngModelChange)="patientsFilter.hasLabResult = null"
             [value]="true"
           />
           {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.DONE" | translate }}
@@ -531,6 +532,7 @@
             type="radio"
             name="hasCheck"
             [(ngModel)]="patientsFilter.hasLabChecks"
+            (ngModelChange)="patientsFilter.hasLabResult = null"
             [value]="false"
           />
           {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.NOT_DONE" | translate }}
@@ -541,6 +543,44 @@
             type="radio"
             name="hasCheck"
             [(ngModel)]="patientsFilter.hasLabChecks"
+            (ngModelChange)="patientsFilter.hasLabResult = null"
+            [value]="null"
+          />
+          {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.ALL" | translate }}
+        </label>
+      </div>
+    </div>
+    <div class="d-flex flex-wrap align-items-center gap-3" *ngIf="patientsFilter.hasLabChecks === true">
+      <label class="form-label mb-0">
+        {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.LAB_RESULT" | translate }}
+      </label>
+      <div class="has-labels">
+        <label for="ResultEntered">
+          <input
+            id="ResultEntered"
+            type="radio"
+            name="hasResult"
+            [(ngModel)]="patientsFilter.hasLabResult"
+            [value]="true"
+          />
+          {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.LAB_RESULT_ENTERED" | translate }}
+        </label>
+        <label for="ResultNotEntered">
+          <input
+            id="ResultNotEntered"
+            type="radio"
+            name="hasResult"
+            [(ngModel)]="patientsFilter.hasLabResult"
+            [value]="false"
+          />
+          {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.LAB_RESULT_NOT_ENTERED" | translate }}
+        </label>
+        <label for="ResultAll">
+          <input
+            id="ResultAll"
+            type="radio"
+            name="hasResult"
+            [(ngModel)]="patientsFilter.hasLabResult"
             [value]="null"
           />
           {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.ALL" | translate }}

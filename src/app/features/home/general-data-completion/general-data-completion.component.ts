@@ -232,7 +232,7 @@ export class GeneralDataCompletionComponent {
           isNullTestResultDate: true,
           isNullHospitalLeaveDate: true,
           isNullLivingAddress: false,
-          isNullDiseaseSeverity: true,
+          isNullDiseaseSeverity: false,
           isNullFinalResult: true,
           DiseaseIds: null,
         };
@@ -494,10 +494,14 @@ export class GeneralDataCompletionComponent {
   }
   getAllDiseases() {
     this.diseasesLoading = true;
-    this.lookupsService.getAllDiseases().subscribe(
+    this.lookupsService.getAllDiseaseGroups().subscribe(
       (result: any) => {
         if (result != null && result != undefined) {
-          this.Diseasies = result.data;
+          this.Diseasies = Array.isArray(result?.data)
+            ? result.data
+            : Array.isArray(result)
+              ? result
+              : [];
         }
         this.diseasesLoading = false;
         this.loadingPanel = false;
@@ -853,7 +857,6 @@ export class GeneralDataCompletionComponent {
   onIncidentDepartmentChanged() {
     if (!this.showInternalOnlyFields) {
       this.generalDataCompletionFilter.isNullFinalResult = false;
-      this.generalDataCompletionFilter.isNullDiseaseSeverity = false;
       this.generalDataCompletionFilter.isNullHospitalEntryDate = false;
       this.generalDataCompletionFilter.isNullHospitalLeaveDate = false;
     }
