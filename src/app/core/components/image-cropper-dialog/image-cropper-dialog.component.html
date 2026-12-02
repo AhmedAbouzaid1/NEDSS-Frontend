@@ -1,0 +1,55 @@
+<div class="crop-backdrop" *ngIf="visible" (click)="cancel()">
+  <div class="crop-card" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+    <h5 class="crop-title">{{ "NEDSS.COMMON.CROP_IMAGE_TITLE" | translate }}</h5>
+    <p class="crop-hint">{{ "NEDSS.COMMON.CROP_IMAGE_HINT" | translate }}</p>
+
+    <div
+      #viewport
+      class="crop-viewport"
+      dir="ltr"
+      (pointerdown)="onPointerDown($event)"
+      (pointermove)="onPointerMove($event)"
+      (pointerup)="onPointerUp($event)"
+      (pointercancel)="onPointerUp($event)"
+      (wheel)="onWheel($event)"
+    >
+      <img
+        *ngIf="imageUrl"
+        [src]="imageUrl"
+        alt=""
+        draggable="false"
+        class="crop-image"
+        [class.crop-image-ready]="ready"
+        [style.width.px]="imageWidth"
+        [style.height.px]="imageHeight"
+        [style.transform]="'translate(' + x + 'px,' + y + 'px)'"
+      />
+      <div class="crop-guide"></div>
+      <div class="crop-spinner" *ngIf="!ready"><i class="pi pi-spin pi-spinner"></i></div>
+    </div>
+
+    <div class="crop-zoom" dir="ltr">
+      <i class="pi pi-search-minus" (click)="setZoom(zoom / 1.2)"></i>
+      <input
+        type="range"
+        min="1"
+        [max]="maxZoom"
+        step="0.01"
+        [value]="zoom"
+        [disabled]="!ready"
+        (input)="onZoomInput($event)"
+        [attr.aria-label]="'NEDSS.COMMON.CROP_IMAGE_ZOOM' | translate"
+      />
+      <i class="pi pi-search-plus" (click)="setZoom(zoom * 1.2)"></i>
+    </div>
+
+    <div class="crop-actions">
+      <button type="button" class="btn bg text-white rounded-2" [disabled]="!ready" (click)="apply()">
+        {{ "NEDSS.COMMON.CROP_IMAGE_APPLY" | translate }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary rounded-2" (click)="cancel()">
+        {{ "NEDSS.COMMON.CANCEL" | translate }}
+      </button>
+    </div>
+  </div>
+</div>

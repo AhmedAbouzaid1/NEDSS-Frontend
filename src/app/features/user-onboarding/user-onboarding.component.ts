@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { UserService } from '../home/users/Services/user.service';
@@ -9,6 +9,11 @@ import {
   onNationalIdKeyPress,
   userNationalIdError,
 } from 'src/app/core/utils/user-identity-rules';
+import {
+  PROFILE_IMAGE_ERROR_KEYS,
+  ProfileImageError,
+} from 'src/app/core/utils/profile-image';
+import { ImageCropperDialogComponent } from 'src/app/core/components/image-cropper-dialog/image-cropper-dialog.component';
 
 @Component({
   selector: 'app-user-onboarding',
@@ -25,6 +30,7 @@ export class UserOnboardingComponent {
   emailError: string = '';
   nationalIdError: string = '';
   onNationalIdKeyPress = onNationalIdKeyPress;
+  @ViewChild(ImageCropperDialogComponent) imageCropper?: ImageCropperDialogComponent;
 
   data = {
     fullName: '',
@@ -191,10 +197,14 @@ export class UserOnboardingComponent {
 
   onPhotoSelected(e: any) {
     const file = e?.target?.files?.[0];
-    if (!file || !file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = () => (this.data.profilePic = reader.result as string);
-    reader.readAsDataURL(file);
+    if (e?.target) e.target.value = '';
+    if (file) this.imageCropper?.open(file);
+  }
+
+  onImageCropFailed(err: ProfileImageError) {
+    this.translateService
+      .get(PROFILE_IMAGE_ERROR_KEYS[err] ?? PROFILE_IMAGE_ERROR_KEYS.Unreadable)
+      .subscribe((msg: string) => this.userMsg.warn(msg));
   }
 
   removePhoto() {

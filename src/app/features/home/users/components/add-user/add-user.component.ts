@@ -1,5 +1,6 @@
 import { Router, ActivatedRoute } from '@angular/router';
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { HasUnsavedChanges } from 'src/app/core/guards/unsaved-changes.guard';
 import { forkJoin } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import { SingleDropdownSettings } from 'src/app/core/constants';
@@ -13,6 +14,12 @@ import { ExportService } from '../../../../../core/services/export.service';
 import { ActiveUserService } from 'src/app/core/services/active-user.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
+  PROFILE_IMAGE_ERROR_KEYS,
+  ProfileImageError,
+} from 'src/app/core/utils/profile-image';
+import { ImageCropperDialogComponent } from 'src/app/core/components/image-cropper-dialog/image-cropper-dialog.component';
+import { ProfilePictureService } from 'src/app/core/services/profile-picture.service';
+import {
   normalizeIdentityDigits,
   onNationalIdKeyPress,
   userNationalIdError,
@@ -24,8 +31,10 @@ import {
   templateUrl: './add-user.component.html',
   styleUrls: ['./add-user.component.css'],
 })
-export class AddUserComponent {
+export class AddUserComponent implements HasUnsavedChanges {
   @ViewChild('myTableElementId', { static: false }) tableElement: ElementRef;
+  @ViewChild(ImageCropperDialogComponent) imageCropper?: ImageCropperDialogComponent;
+  pictureChanged = false;
 
   IsPrivateLab = false;
   isNew: boolean = true;
@@ -151,7 +160,8 @@ export class AddUserComponent {
     private usersRolesPermissionService: UsersRolesPermissionsService,
     public generalDataService: GeneralDataService,
     private exportService: ExportService,
-    public activeUSerService: ActiveUserService
+    public activeUSerService: ActiveUserService,
+    private profilePicture: ProfilePictureService
   ) {}
   id: any;
   ngOnInit() {
@@ -324,26 +334,34 @@ export class AddUserComponent {
     );
   }
   handleInputChange(e) {
-    var file = e.dataTransfer ? e.dataTransfer.files[0] : e.target.files[0];
-
-    var pattern = /image-*/;
-    var reader = new FileReader();
-
-    if (!file.type.match(pattern)) {
-      return;
-    }
-
-    this.loaded = false;
-
-    reader.onload = this._handleReaderLoaded.bind(this);
-    reader.readAsDataURL(file);
+    const file = e?.dataTransfer ? e.dataTransfer.files[0] : e?.target?.files?.[0];
+    if (e?.target) e.target.value = '';
+    if (file) this.imageCropper?.open(file);
   }
 
-  _handleReaderLoaded(e) {
-    var reader = e.target;
-    this.imageSrc = reader.result;
-    this.user.profilePic = this.imageSrc;
+  hasUnsavedChanges(): boolean {
+    return this.pictureChanged;
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
+  onBeforeUnload(event: BeforeUnloadEvent) {
+    if (this.pictureChanged) {
+      event.preventDefault();
+      event.returnValue = '';
+    }
+  }
+
+  onImageCropped(dataUrl: string) {
+    this.imageSrc = dataUrl;
+    this.user.profilePic = dataUrl;
+    this.pictureChanged = true;
     this.loaded = true;
+  }
+
+  onImageCropFailed(err: ProfileImageError) {
+    this.translateService
+      .get(PROFILE_IMAGE_ERROR_KEYS[err] ?? PROFILE_IMAGE_ERROR_KEYS.Unreadable)
+      .subscribe((msg: string) => this.userMsg.warn(msg));
   }
   handleImageError() {
     this.imageSrc = 'assets/upload-image.webp';
@@ -352,6 +370,7 @@ export class AddUserComponent {
     return !!this.imageSrc && this.imageSrc !== 'assets/upload-image.webp';
   }
   removeUserImage() {
+    if (this.hasUserImage) this.pictureChanged = true;
     this.imageSrc = 'assets/upload-image.webp';
     this.user.profilePic = '';
     this.imageLoaded = false;
@@ -1042,6 +1061,7 @@ export class AddUserComponent {
               return;
             }
             if (response) {
+              this.pictureChanged = false;
               this.translateService
                 .get('NEDSS.COMMON.SENT_SUCESSFULLY_Email')
                 .subscribe((res: string) => {
@@ -1125,6 +1145,7 @@ export class AddUserComponent {
         };
         this.linkCopied = false;
         this.codeCopied = false;
+        this.pictureChanged = false;
         this.showInviteDialog = true;
       },
       (error) => {
@@ -1161,6 +1182,8 @@ export class AddUserComponent {
           return;
         }
         if (response) {
+          this.profilePicture.setIfCurrentUser(this.user.id, this.user.profilePic);
+          this.pictureChanged = false;
           this.translateService
             .get('NEDSS.COMMON.UPDATE_SUCESSFULLY')
             .subscribe((res: string) => {

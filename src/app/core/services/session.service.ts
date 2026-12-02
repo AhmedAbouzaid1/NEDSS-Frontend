@@ -138,6 +138,17 @@ export class SessionService {
     } catch {}
   }
 
+  updateProfilePic(profilePic: string | null): void {
+    const s = this.getSession();
+    if (!s) {
+      return;
+    }
+    s.user = { ...(s.user ?? {}), profilePic };
+    try {
+      localStorage.setItem(SessionService.AUTH_KEY, JSON.stringify(s));
+    } catch {}
+  }
+
   clearSession(): void {
     localStorage.removeItem(SessionService.AUTH_KEY);
   }

@@ -63,6 +63,7 @@ export const DATE_FORMATS = {
     monthYearA11yLabel: 'MMMM YYYY',
   },
 };
+import { ImageCropperDialogComponent } from 'src/app/core/components/image-cropper-dialog/image-cropper-dialog.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -74,6 +75,7 @@ export const DATE_FORMATS = {
     // StringConverterPipe,
   ],
   imports: [
+    ImageCropperDialogComponent,
     NgbAccordionModule,
     BrowserModule,
     BrowserAnimationsModule,

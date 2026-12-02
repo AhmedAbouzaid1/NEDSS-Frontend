@@ -16,6 +16,7 @@ import { Subscription, finalize } from 'rxjs';
 import { UiLoadingService } from '../../services/ui-loading.service';
 import { SessionService } from '../../services/session.service';
 import { NavDrawerService } from '../../services/nav-drawer.service';
+import { ProfilePictureService } from '../../services/profile-picture.service';
 
 @Component({
   selector: 'app-navbar',
@@ -31,6 +32,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
   sigrID: string = '';
   unreadCount = 0;
   private unreadCountSub: Subscription;
+  private profilePictureSub: Subscription;
   private hubConnection: signalR.HubConnection;
   userId: number = 0;
   readonly defaultUserImage = 'assets/default-user.webp';
@@ -48,7 +50,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
     private translate: TranslateService,
     private uiLoadingService: UiLoadingService,
     private session: SessionService,
-    public drawer: NavDrawerService
+    public drawer: NavDrawerService,
+    private profilePicture: ProfilePictureService
   ) {
     this.username = JSON.parse(
       localStorage.getItem('ls.authorizationData')
@@ -156,10 +159,15 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.hubStopped = true;
     clearTimeout(this.hubRestartTimer);
     this.unreadCountSub?.unsubscribe();
+    this.profilePictureSub?.unsubscribe();
     this.hubConnection?.stop();
   }
 
   ngOnInit() {
+    this.profilePictureSub = this.profilePicture.changes.subscribe((img) => {
+      this.userImage = this.getProfileImageOrDefault(img);
+      this.hasProfileImage = this.hasValidProfileImage(img);
+    });
     this.unreadCountSub = this.notificationService.unreadCount$.subscribe(
       (count) => (this.unreadCount = count)
     );

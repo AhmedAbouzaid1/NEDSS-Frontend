@@ -171,11 +171,14 @@ export class AuthComponent {
                 //   });
 
               } else {
-                localStorage.setItem(
-                  'ls.authorizationData',
-                  JSON.stringify(res.data[0])
-                );
                 const d = res.data[0];
+                if (!this.storeSession(d)) {
+                  this.loading = false;
+                  this.translate
+                    .get('NEDSS.COMMON.SENT_FAILD')
+                    .subscribe((msg: string) => this.userMsg.error(msg));
+                  return;
+                }
                 const mustChange =
                   d.isFirstLogin == true || d.passwordExpired == true;
                 if (mustChange && res.statusCode == 200) {
@@ -205,16 +208,14 @@ export class AuthComponent {
                   this.lookupService.getAllPatientJobs();
                   this.diseaseSpecialSymptomsService.getAllDiseaseField();
                   this.lookupService.getAllDiseaseChecks();
-                  localStorage.setItem(
+                  this.trySetItem(
                     'lsOffline.authorizationData',
-                    JSON.stringify(res.data[0])
+                    JSON.stringify(this.withoutProfilePic(d))
                   );
-                  localStorage.setItem('username', form.value.username);
-                  localStorage.setItem('password', form.value.password);
+                  this.trySetItem('username', form.value.username);
+                  this.trySetItem('password', form.value.password);
                   const target = this.getReturnUrl() || '/home/welcome';
-                  this.router
-                    .navigateByUrl(target)
-                    .then(() => window.location.reload());
+                  this.navigateAndReload(target);
                   // window.open('/#/home/chart', '_self')
                 }
               }
@@ -263,6 +264,41 @@ export class AuthComponent {
         }
       }
     }
+  }
+
+  private trySetItem(key: string, value: string): boolean {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  private withoutProfilePic(data: any): any {
+    if (!data?.user?.profilePic) return data;
+    return { ...data, user: { ...data.user, profilePic: null } };
+  }
+
+  private storeSession(data: any): boolean {
+    if (this.trySetItem('ls.authorizationData', JSON.stringify(data))) {
+      return true;
+    }
+    localStorage.removeItem('lsOffline.authorizationData');
+    return this.trySetItem(
+      'ls.authorizationData',
+      JSON.stringify(this.withoutProfilePic(data))
+    );
+  }
+
+  private navigateAndReload(target: string) {
+    const hardRedirect = () => {
+      window.location.hash = target;
+      window.location.reload();
+    };
+    this.router
+      .navigateByUrl(target)
+      .then(() => window.location.reload(), hardRedirect);
   }
 
   private getUserType() {

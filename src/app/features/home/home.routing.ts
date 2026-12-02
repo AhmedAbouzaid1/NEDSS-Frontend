@@ -29,6 +29,7 @@ import { AnnouncementsComponent } from './announcements/announcements.component'
 import { AddPopulationDataComponent } from './population-data/add-population-data/add-population-data.component';
 import { AuthGuard } from 'src/app/core/guards/auth.guard.service';
 import { NavigationGuard } from 'src/app/core/guards/navigation.guard.service';
+import { UnsavedChangesGuard } from 'src/app/core/guards/unsaved-changes.guard';
 import { InvestigationPatientGuard } from 'src/app/core/guards/investigation-patient.guard.service';
 import { SearchComponent } from './search/search.component';
 import { InvestigationDetailesComponent } from './investigation/investigation-detailes/investigation-detailes.component';
@@ -921,6 +922,7 @@ const routes: Routes = [
         path: 'add-user',
         component: AddUserComponent,
         canActivate: [AuthGuard, NavigationGuard],
+        canDeactivate: [UnsavedChangesGuard],
         data: { types: [3] },
       },
       {
@@ -933,6 +935,7 @@ const routes: Routes = [
         path: 'edit-user/:id',
         component: AddUserComponent,
         canActivate: [AuthGuard, NavigationGuard],
+        canDeactivate: [UnsavedChangesGuard],
         data: { types: [3] },
       },
       {
@@ -954,6 +957,7 @@ const routes: Routes = [
       {
         path: 'profile',
         component: ProfileComponent,
+        canDeactivate: [UnsavedChangesGuard],
       },
       //END OF TESTING REGION
       {

@@ -1,12 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { ProfileService } from '../profile/profile.service';
+import { ProfilePictureService } from 'src/app/core/services/profile-picture.service';
 
 @Component({
   selector: 'app-welcome',
   templateUrl: './welcome.component.html',
   styleUrls: ['./welcome.component.css'],
 })
-export class WelcomeComponent implements OnInit {
+export class WelcomeComponent implements OnInit, OnDestroy {
+  private profilePictureSub?: Subscription;
   userName: string = '';
   levelDisplay: string = '';
   profilePic: string = '';
@@ -15,7 +18,10 @@ export class WelcomeComponent implements OnInit {
   todayFormatted: string = '';
   currentLang: string = 'ar';
 
-  constructor(private profileService: ProfileService) {}
+  constructor(
+    private profileService: ProfileService,
+    private profilePicture: ProfilePictureService
+  ) {}
 
   ngOnInit(): void {
     this.currentLang =
@@ -31,11 +37,17 @@ export class WelcomeComponent implements OnInit {
       this.userName = authData.userName || '';
       const user = authData.user || {};
       this.levelDisplay = user.incidentSourceName || user.levelName || '';
-      this.profilePic = user.profilePic || '';
       if (authData.userId) {
         this.loadProfile(authData.userId);
       }
     }
+    this.profilePictureSub = this.profilePicture.changes.subscribe(
+      (pic) => (this.profilePic = pic || '')
+    );
+  }
+
+  ngOnDestroy(): void {
+    this.profilePictureSub?.unsubscribe();
   }
 
   private formatToday(): string {

@@ -188,6 +188,7 @@ import { MonitorUnitsTeamMembersDetailsReportPDFComponent } from './reports/moni
 export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
+import { ImageCropperDialogComponent } from 'src/app/core/components/image-cropper-dialog/image-cropper-dialog.component';
 @NgModule({
   declarations: [
     PopulationIncreaseCoefficientComponent,
@@ -339,6 +340,7 @@ export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
     MonitorUnitsTeamMembersDetailsReportPDFComponent,
   ],
   imports: [
+    ImageCropperDialogComponent,
     ReactiveFormsModule,
     CommonModule,
     ExportAsModule,
