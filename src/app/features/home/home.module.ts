@@ -150,6 +150,7 @@ import { DiseaseBasedOnPatientComponent } from './reports/disease-based-on-patie
 import { GeneralReportingReportComponent } from './reports/general-reporting-report/general-reporting-report.component';
 import { SchoolsReportComponent } from './reports/schools-report/schools-report.component';
 import { ReportedCasesReportComponent } from './reports/reported-cases-report/reported-cases-report.component';
+import { UniversityReportComponent } from './reports/university-report/university-report.component';
 import { InvestigationFormsReportComponent } from './reports/investigation-forms-report/investigation-forms-report.component';
 import { DiseaseBasedOnPatientPdfComponent } from './reports/disease-based-on-patient/disease-based-on-patient-pdf/disease-based-on-patient-pdf.component';
 import { HighchartsChartModule } from 'highcharts-angular';
@@ -310,6 +311,7 @@ import { ImageCropperDialogComponent } from 'src/app/core/components/image-cropp
     GeneralReportingReportComponent,
     SchoolsReportComponent,
     ReportedCasesReportComponent,
+    UniversityReportComponent,
     DiseaseBasedOnPatientPdfComponent,
     MergeRepeatedRecordsComponent,
     MergeRecordsPerAttributeComponent,

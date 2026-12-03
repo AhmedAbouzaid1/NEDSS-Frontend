@@ -15,6 +15,7 @@ export const REPORT_PERMISSIONS: ReportPermission[] = [
   { key: 'disease-based-on-patient', labelKey: 'NEDSS.REPORTS_LABELS.DiseseBasedOnPatient', viewPageId: 111, exportPageId: 112 },
   { key: 'general-reporting-report', labelKey: 'NEDSS.REPORTS_LABELS.GeneralReportingReport', viewPageId: 100, exportPageId: 101 },
   { key: 'schools-report', labelKey: 'NEDSS.REPORTS_LABELS.SchoolsReport', viewPageId: 113, exportPageId: 114 },
+  { key: 'university-report', labelKey: 'NEDSS.REPORTS_LABELS.UniversityReport', viewPageId: 139, exportPageId: 140 },
   { key: 'reported-cases-report', labelKey: 'NEDSS.REPORTS_LABELS.ReportedCasesReport', viewPageId: 115, exportPageId: 116 },
   { key: 'investigation-forms-report', labelKey: 'NEDSS.REPORTS_LABELS.InvestigationFormsReport', viewPageId: 102, exportPageId: 99 },
   { key: 'user-report', labelKey: 'NEDSS.REPORTS_LABELS.UserReports', viewPageId: 117, exportPageId: 118 },

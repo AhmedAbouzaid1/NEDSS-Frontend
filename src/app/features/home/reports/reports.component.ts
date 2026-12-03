@@ -21,6 +21,7 @@ import { MonitorUnitsTeamMembersReportComponent } from './monitor-units-team-mem
 import { GeneralReportingReportComponent } from './general-reporting-report/general-reporting-report.component';
 import { SchoolsReportComponent } from './schools-report/schools-report.component';
 import { ReportedCasesReportComponent } from './reported-cases-report/reported-cases-report.component';
+import { UniversityReportComponent } from './university-report/university-report.component';
 import { PagePermissionService } from 'src/app/core/services/page-permission.service';
 import { MonitorUnitsTeamMembersDetailsReportComponent } from './monitor-units-team-members-details-report/monitor-units-team-members-details-report.component';
 
@@ -49,6 +50,7 @@ export class ReportsComponent implements OnInit, OnDestroy {
     { key: 'disease-based-on-patient', labelKey: 'NEDSS.REPORTS_LABELS.DiseseBasedOnPatient', component: DiseaseBasedOnPatientComponent },
     { key: 'general-reporting-report', labelKey: 'NEDSS.REPORTS_LABELS.GeneralReportingReport', component: GeneralReportingReportComponent },
     { key: 'schools-report', labelKey: 'NEDSS.REPORTS_LABELS.SchoolsReport', component: SchoolsReportComponent },
+    { key: 'university-report', labelKey: 'NEDSS.REPORTS_LABELS.UniversityReport', component: UniversityReportComponent },
     { key: 'reported-cases-report', labelKey: 'NEDSS.REPORTS_LABELS.ReportedCasesReport', component: ReportedCasesReportComponent },
     { key: 'investigation-forms-report', labelKey: 'NEDSS.REPORTS_LABELS.InvestigationFormsReport', component: InvestigationFormsReportComponent },
     { key: 'user-report', labelKey: 'NEDSS.REPORTS_LABELS.UserReports', component: UserReportComponent },
