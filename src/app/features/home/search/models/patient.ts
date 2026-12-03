@@ -29,6 +29,7 @@ export interface Patient {
   transferIncidentSourceId?: number;
   labPlaceId?: number;
   caseResultCategoryId?: number;
+  caseResultCategoryName?: string;
   diseaseSeverityId?: number;
   caseDiscoveryDate?: Date;
   firstName?: string;

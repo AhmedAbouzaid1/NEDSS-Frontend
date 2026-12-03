@@ -920,6 +920,9 @@
             {{ "NEDSS.HOME.FAST_SEARCH.Start_Disease" | translate }}
           </th>
           <th>
+            {{ "NEDSS.HOME.FAST_SEARCH.Case_Status" | translate }}
+          </th>
+          <th>
             {{ "NEDSS.HOME.FAST_SEARCH.Operations" | translate }}
           </th>
           <!-- <th class="align-items-center" *ngIf="i !== 9">
@@ -945,6 +948,14 @@
           <td>{{ element.phoneNo1 }}</td>
           <td>{{ element.caseDiscoveryDate | date : "dd/MM/yyy" }}</td>
           <td class="nd-col-wide">{{ element.diseaseGroupArabicName }}</td>
+          <td class="text-nowrap">
+            <span
+              *ngIf="element.caseResultCategoryName"
+              class="case-status-badge"
+              [ngClass]="caseStatusClass(element.caseResultCategoryId)"
+              >{{ element.caseResultCategoryName }}</span
+            >
+          </td>
           <td class="exclude-pdf mw-xc">
             <a
               (click)="GetById(element.id)"
@@ -962,7 +973,7 @@
           class="example-detail-row exclude-pdf"
           [class.example-expanded-row]="element.expanded"
         >
-          <td [attr.colspan]="columnsToDisplay.length">
+          <td colspan="12">
             <div
               class=""
               [@detailExpand]="element.expanded ? 'expanded' : 'collapsed'"

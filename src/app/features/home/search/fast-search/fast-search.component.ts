@@ -37,6 +37,7 @@ import { jsPDF } from 'jspdf';
 import { ActiveUserService } from 'src/app/core/services/active-user.service';
 import { SortEvent } from 'primeng/api';
 import { NationalityEnum } from '../../general-data/models/nationality-enum';
+import { CaseResultCategoryEnum } from '../models/case-result-category-enum';
 
 @Component({
   selector: 'app-fast-search',
@@ -1031,6 +1032,24 @@ export class FastSearchComponent implements OnInit {
       [selectedGov, selectedAdm, as, selectedDep],
       [sDate, eDate]
     );
+  }
+
+  caseStatusClass(categoryId: number | null | undefined): string {
+    switch (categoryId) {
+      case CaseResultCategoryEnum.Confirmed:
+        return 'case-status-confirmed';
+      case CaseResultCategoryEnum.Probable:
+      case CaseResultCategoryEnum.EpiLinkid:
+      case CaseResultCategoryEnum.ClinicallyCompatible:
+        return 'case-status-probable';
+      case CaseResultCategoryEnum.Suspect:
+      case CaseResultCategoryEnum.IndividualUnderObservation:
+        return 'case-status-suspect';
+      case CaseResultCategoryEnum.Excluded:
+        return 'case-status-excluded';
+      default:
+        return 'case-status-other';
+    }
   }
 
   isDate(value: any): boolean {
