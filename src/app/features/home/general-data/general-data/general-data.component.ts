@@ -230,6 +230,7 @@ export class GeneralDataComponent implements AfterViewInit, OnDestroy {
     p.isMalariaLab = false;
     p.isRegionalLab = false;
     p.isSpecialLabLab = false;
+    p.hasLabTest = null;
     p.respiratoryChoiceAvailable = false;
     p.patientDiseases = [];
     p.patientDiseasesGroups = [];

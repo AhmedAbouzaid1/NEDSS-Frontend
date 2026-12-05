@@ -589,6 +589,8 @@ export class GeneralDataService {
     this.isInfectionDateNotAfterFeverValid = true;
     this.isHospitalEntryDateOrderValid = true;
     this.isHospitalLeaveDateOrderValid = true;
+    this.isHasLabTestValid = true;
+    this.isLabPlaceValid = true;
     this.lastInvalidFieldMessage = null;
   }
 
@@ -1069,8 +1071,27 @@ export class GeneralDataService {
   isHospitalLabSelectionValid: boolean = true;
   isOtherHospitalLabNameValid: boolean = true;
   isSpecialLabNameValid: boolean = true;
+  isHasLabTestValid: boolean = true;
+  isLabPlaceValid: boolean = true;
 
   doctorNameValidationMessage: string;
+
+  hasAnyLabPlace(patient: any): boolean {
+    return !!(
+      patient?.isCentralLabLab ||
+      patient?.isHospitalLab ||
+      patient?.isGovernmentLab ||
+      patient?.isMalariaLab ||
+      patient?.isSpecialLabLab
+    );
+  }
+
+  initHasLabTest(patient: any): void {
+    if (!patient || patient.hasLabTest === true || patient.hasLabTest === false) return;
+    const isExisting = patient.id != null && String(patient.id).trim() !== '';
+    if (this.hasAnyLabPlace(patient)) patient.hasLabTest = true;
+    else patient.hasLabTest = isExisting ? false : null;
+  }
 
   initialDiagnosisIdsOf(patient: any): number[] {
     const ids = (patient?.patientDiseases ?? [])
@@ -1132,6 +1153,11 @@ export class GeneralDataService {
     this.isSpecialLabNameValid =
       !patient.isSpecialLabLab ||
       this.validateEmptyField(patient.specialLabName);
+    this.initHasLabTest(patient);
+    this.isHasLabTestValid =
+      patient.hasLabTest === true || patient.hasLabTest === false;
+    this.isLabPlaceValid =
+      patient.hasLabTest !== true || this.hasAnyLabPlace(patient);
 
     var validationResults = [
       this.isPatientHospitalNoValid,
@@ -1149,6 +1175,8 @@ export class GeneralDataService {
       this.isHospitalLabSelectionValid,
       this.isOtherHospitalLabNameValid,
       this.isSpecialLabNameValid,
+      this.isHasLabTestValid,
+      this.isLabPlaceValid,
     ];
     return validationResults.findIndex((result) => result == false);
     // return validationResults.every(result => result);
@@ -1828,6 +1856,8 @@ export class GeneralDataService {
       [this.isHospitalLabSelectionValid, 'NEDSS.HOME.GENERAL_DATA_DIAGONOSISTIC_INFO.HOSPITAL_LAB_SELECTION'],
       [this.isOtherHospitalLabNameValid, 'NEDSS.HOME.GENERAL_DATA_DIAGONOSISTIC_INFO.OTHER_HOSPITAL_NAME'],
       [this.isSpecialLabNameValid, 'NEDSS.HOME.GENERAL_DATA_DIAGONOSISTIC_INFO.DELEGATED_TO'],
+      [this.isHasLabTestValid, 'NEDSS.HOME.GENERAL_DATA_DIAGONOSISTIC_INFO.HAS_LAB_TEST'],
+      [this.isLabPlaceValid, 'NEDSS.HOME.GENERAL_DATA_DIAGONOSISTIC_INFO.PLACE_LAB'],
     ]);
   }
 

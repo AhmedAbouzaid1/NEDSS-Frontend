@@ -792,10 +792,10 @@ export class FastSearchComponent implements OnInit {
     var dts = this.filter;
     if (firstTime != null && firstTime != undefined && firstTime != false) {
       dts = {
-        incidentGovernmentId: null,
-        incidentHealthAdministrationId: null,
-        incidentSourceId: null,
-        IncidentBranchId: null,
+        incidentGovernmentId: governmentId,
+        incidentHealthAdministrationId: healthAdministrationId,
+        incidentSourceId: incidentSourceId,
+        IncidentBranchId: IncidentBranchId,
         incidentDepartmentId: null,
         incidentAreaId: null,
         startDate: null,
@@ -806,9 +806,6 @@ export class FastSearchComponent implements OnInit {
         passportNo: null,
         relativeTypeId: null,
         firstTime: true,
-        HomeGovernmentId: governmentId,
-        HomeHealthAdministrationId: healthAdministrationId,
-        HomeHealthOfficeId: incidentSourceId,
         pageIndex: 0,
         pageSize: 10,
         filterType: 1,

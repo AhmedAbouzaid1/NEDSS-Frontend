@@ -58,6 +58,7 @@ export class PatientModel {
   infectionDate!: string;
   incidentDate!: string;
   insertedByLab!: boolean;
+  hasLabTest?: boolean | null;
   isHospitalLab!: boolean;
   hospitalLabSelection?: number | null;
   otherHospitalLabName?: string | null;

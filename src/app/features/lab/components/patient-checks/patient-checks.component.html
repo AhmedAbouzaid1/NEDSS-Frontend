@@ -8,7 +8,7 @@
       <div class="col-xl-3 col-md-6 mb-2">
         <div class="form-group">
           <label for="">
-            {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.GOVERBMENT" | translate }}
+            {{ "NEDSS.LOCATION_FILTER.REPORTING_GOVERNMENT" | translate }}
           </label>
           <div *ngIf="currentLang == 'ar'">
             <!-- <select
@@ -66,7 +66,7 @@
       <div class="col-xl-3 col-md-6 mb-2">
         <div class="form-group">
           <label for="">
-            {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.HEALTHADMIN" | translate }}
+            {{ "NEDSS.LOCATION_FILTER.REPORTING_HEALTHADMIN" | translate }}
           </label>
           <div *ngIf="currentLang == 'ar'">
             <!-- <select
@@ -122,111 +122,22 @@
       <div class="col-xl-3 col-md-6 mb-2">
         <div class="form-group">
           <label for="">
-            {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.CITY" | translate }}
+            {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.INCIDENT_SOURCE" | translate }}
           </label>
-          <div *ngIf="currentLang == 'ar'">
-            <!-- <select
-              class="form-control select2 select2-hidden-accessible"
-              (change)="onCityChanged()"
-              tabindex="-1"
-              [(ngModel)]="selectedCity"
-              aria-hidden="true"
-              [ngModelOptions]="{ standalone: true }"
-            >
-              <option
-                value="item.id"
-                *ngFor="let item of cities"
-                [ngValue]="item.id"
-              >
-                {{ item.arabicName }}
-              </option>
-            </select> -->
-            <p-dropdown
-              [appDropdownLoading]="citiesLoading"
-              (onChange)="onCityChanged()"
-              [options]="cities"
-              [(ngModel)]="selectedCity"
-              optionLabel="arabicName"
-              optionValue="id"
-              autoWidth="false"
-              [style]="{ width: '100%' }"
-              name="cities"
-              [filter]="true"
-              filterBy="arabicName"
-            >
-            </p-dropdown>
-          </div>
-          <div *ngIf="currentLang == 'en'">
-            <p-dropdown
-              [appDropdownLoading]="citiesLoading"
-              (onChange)="onCityChanged()"
-              [options]="cities"
-              [(ngModel)]="selectedCity"
-              optionLabel="englishName"
-              optionValue="id"
-              autoWidth="false"
-              [style]="{ width: '100%' }"
-              name="cities"
-              [filter]="true"
-              filterBy="englishName"
-            >
-            </p-dropdown>
-          </div>
-        </div>
-      </div>
-      <div class="col-xl-3 col-md-6 mb-2">
-        <div class="form-group">
-          <label for="">
-            {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.HEALTH_OFFICE" | translate }}
-          </label>
-          <div *ngIf="currentLang == 'ar'">
-            <!-- <select
-              class="form-control select2 select2-hidden-accessible"
-              (change)="onHealthOfficeChanged()"
-              tabindex="-1"
-              [(ngModel)]="selectedHealthOffice"
-              aria-hidden="true"
-              [ngModelOptions]="{ standalone: true }"
-            >
-              <option
-                value="item.id"
-                *ngFor="let item of healthOffices"
-                [ngValue]="item.id"
-              >
-                {{ item.arabicName }}
-              </option>
-            </select> -->
-            <p-dropdown
-              [appDropdownLoading]="healthOfficesLoading"
-              (onChange)="onHealthOfficeChanged()"
-              [options]="healthOffices"
-              [(ngModel)]="selectedHealthOffice"
-              optionLabel="arabicName"
-              optionValue="id"
-              autoWidth="false"
-              [style]="{ width: '100%' }"
-              name="healthOffices"
-              [filter]="true"
-              filterBy="arabicName"
-            >
-            </p-dropdown>
-          </div>
-          <div *ngIf="currentLang == 'en'">
-            <p-dropdown
-              [appDropdownLoading]="healthOfficesLoading"
-              (onChange)="onHealthOfficeChanged()"
-              [options]="healthOffices"
-              [(ngModel)]="selectedHealthOffice"
-              optionLabel="englishName"
-              optionValue="id"
-              autoWidth="false"
-              [style]="{ width: '100%' }"
-              name="healthOffices"
-              [filter]="true"
-              filterBy="englishName"
-            >
-            </p-dropdown>
-          </div>
+          <p-dropdown
+            [appDropdownLoading]="incidentSourcesLoading"
+            (onChange)="onIncidentSourceChanged()"
+            [options]="incidentSources"
+            [(ngModel)]="selectedIncidentSource"
+            [optionLabel]="currentLang == 'en' ? 'englishName' : 'arabicName'"
+            optionValue="id"
+            autoWidth="false"
+            [style]="{ width: '100%' }"
+            name="incidentSources"
+            [filter]="true"
+            [filterBy]="currentLang == 'en' ? 'englishName' : 'arabicName'"
+          >
+          </p-dropdown>
         </div>
       </div>
       <div class="col-xl-3 col-md-6 mb-2">
@@ -627,21 +538,13 @@
             <th>
               {{ "NEDSS.INVESTIGATIONS.PATIENTDISEASES" | translate }}
             </th>
-            <th pSortableColumn="homeGovernmentName">
-              {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.GOVERBMENT" | translate }}
-              <p-sortIcon field="homeGovernmentName"></p-sortIcon>
+            <th pSortableColumn="incidentGovernmentName">
+              {{ "NEDSS.LOCATION_FILTER.REPORTING_GOVERNMENT" | translate }}
+              <p-sortIcon field="incidentGovernmentName"></p-sortIcon>
             </th>
-            <th pSortableColumn="homeHealthAdministrationName">
-              {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.HEALTHADMIN" | translate }}
-              <p-sortIcon field="homeHealthAdministrationName"></p-sortIcon>
-            </th>
-            <th pSortableColumn="homeHealthOfficeName">
-              {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.HEALTH_OFFICE" | translate }}
-              <p-sortIcon field="homeHealthOfficeName"></p-sortIcon>
-            </th>
-            <th pSortableColumn="homeCityName">
-              {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.CITY" | translate }}
-              <p-sortIcon field="homeCityName"></p-sortIcon>
+            <th pSortableColumn="incidentHealthAdministrationName">
+              {{ "NEDSS.LOCATION_FILTER.REPORTING_HEALTHADMIN" | translate }}
+              <p-sortIcon field="incidentHealthAdministrationName"></p-sortIcon>
             </th>
             <th pSortableColumn="incidentSourceName">
               {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.INCIDENT_SOURCE" | translate }}
@@ -680,12 +583,10 @@
               >
               </span>
             </td>
-            <td><span [innerHTML]="item.homeGovernmentName"> </span></td>
+            <td><span [innerHTML]="item.incidentGovernmentName"> </span></td>
             <td>
-              <span [innerHTML]="item.homeHealthAdministrationName"> </span>
+              <span [innerHTML]="item.incidentHealthAdministrationName"> </span>
             </td>
-            <td><span [innerHTML]="item.homeHealthOfficeName"> </span></td>
-            <td><span [innerHTML]="item.homeCityName"> </span></td>
             <td><span [innerHTML]="item.incidentSourceName"> </span></td>
             <td>
               <span [innerHTML]="item.caseDiscoveryDate | date : 'dd/MM/yyyy'">

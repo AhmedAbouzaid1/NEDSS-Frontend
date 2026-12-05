@@ -8,7 +8,7 @@
       <div class="col-xl-3 col-md-6 mb-2">
         <div class="form-group">
           <label for="">
-            {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.GOVERBMENT" | translate }}
+            {{ "NEDSS.LOCATION_FILTER.REPORTING_GOVERNMENT" | translate }}
           </label>
           <div *ngIf="currentLang == 'ar'">
             <select
@@ -55,7 +55,7 @@
       <div class="col-xl-3 col-md-6 mb-2">
         <div class="form-group">
           <label for="">
-            {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.HEALTHADMIN" | translate }}
+            {{ "NEDSS.LOCATION_FILTER.REPORTING_HEALTHADMIN" | translate }}
           </label>
           <div *ngIf="currentLang == 'ar'">
             <select
@@ -102,21 +102,21 @@
       <div class="col-xl-3 col-md-6 mb-2">
         <div class="form-group">
           <label for="">
-            {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.CITY" | translate }}
+            {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.INCIDENT_SOURCE" | translate }}
           </label>
           <div *ngIf="currentLang == 'ar'">
             <select
               class="form-control select2 select2-hidden-accessible"
-              (change)="onCityChanged()"
-              [appDropdownLoading]="citiesLoading"
+              (change)="onIncidentSourceChanged()"
+              [appDropdownLoading]="incidentSourcesLoading"
               tabindex="-1"
-              [(ngModel)]="selectedCity"
+              [(ngModel)]="selectedIncidentSource"
               aria-hidden="true"
               [ngModelOptions]="{ standalone: true }"
             >
               <option
                 value="item.id"
-                *ngFor="let item of cities"
+                *ngFor="let item of incidentSources"
                 [ngValue]="item.id"
               >
                 {{ item.arabicName }}
@@ -126,61 +126,16 @@
           <div *ngIf="currentLang == 'en'">
             <select
               class="form-control select2 select2-hidden-accessible"
-              (change)="onCityChanged()"
-              [appDropdownLoading]="citiesLoading"
+              (change)="onIncidentSourceChanged()"
+              [appDropdownLoading]="incidentSourcesLoading"
               tabindex="-1"
-              [(ngModel)]="selectedCity"
+              [(ngModel)]="selectedIncidentSource"
               aria-hidden="true"
               [ngModelOptions]="{ standalone: true }"
             >
               <option
                 value="item.id"
-                *ngFor="let item of cities"
-                [ngValue]="item.id"
-              >
-                {{ item.englishName }}
-              </option>
-            </select>
-          </div>
-        </div>
-      </div>
-      <div class="col-xl-3 col-md-6 mb-2">
-        <div class="form-group">
-          <label for="">
-            {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.HEALTH_OFFICE" | translate }}
-          </label>
-          <div *ngIf="currentLang == 'ar'">
-            <select
-              class="form-control select2 select2-hidden-accessible"
-              (change)="onHealthOfficeChanged()"
-              [appDropdownLoading]="healthOfficesLoading"
-              tabindex="-1"
-              [(ngModel)]="selectedHealthOffice"
-              aria-hidden="true"
-              [ngModelOptions]="{ standalone: true }"
-            >
-              <option
-                value="item.id"
-                *ngFor="let item of healthOffices"
-                [ngValue]="item.id"
-              >
-                {{ item.arabicName }}
-              </option>
-            </select>
-          </div>
-          <div *ngIf="currentLang == 'en'">
-            <select
-              class="form-control select2 select2-hidden-accessible"
-              (change)="onHealthOfficeChanged()"
-              [appDropdownLoading]="healthOfficesLoading"
-              tabindex="-1"
-              [(ngModel)]="selectedHealthOffice"
-              aria-hidden="true"
-              [ngModelOptions]="{ standalone: true }"
-            >
-              <option
-                value="item.id"
-                *ngFor="let item of healthOffices"
+                *ngFor="let item of incidentSources"
                 [ngValue]="item.id"
               >
                 {{ item.englishName }}

@@ -166,6 +166,7 @@ export class SharedDataService {
     incidentDate: null,
     insertedByLab: false,
     relationShipDegreeId: null,
+    hasLabTest: null,
     isHospitalLab: false,
     hospitalLabSelection: null,
     otherHospitalLabName: null,

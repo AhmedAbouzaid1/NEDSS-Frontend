@@ -31,11 +31,9 @@ export class PatientChecksComponent implements OnInit {
     id: null,
     patientId: null,
     nationalityId: null,
-    homeGovernmentId: null,
-    homeHealthAdministrationId: null,
-    homeCityId: null,
-    homeHealthOfficeId: null,
-    homePrincipalityId: null,
+    incidentGovernmentId: null,
+    incidentHealthAdministrationId: null,
+    incidentSourceId: null,
     fullName: null,
     nationalId: null,
     passportNo: null,
@@ -62,11 +60,8 @@ export class PatientChecksComponent implements OnInit {
   healthAdministrations!: any[];
   selectedHealthAdministration: number;
 
-  cities!: any[];
-  selectedCity: -1;
-
-  healthOffices!: any[];
-  selectedHealthOffice: number;
+  incidentSources: any[] = [];
+  selectedIncidentSource: number = -1;
 
   diseases!: any[];
   selectedDiseaseId: number = -1;
@@ -79,8 +74,7 @@ export class PatientChecksComponent implements OnInit {
   nationalitiesLoading: boolean = false;
   governmentsLoading: boolean = false;
   healthAdministrationsLoading: boolean = false;
-  citiesLoading: boolean = false;
-  healthOfficesLoading: boolean = false;
+  incidentSourcesLoading: boolean = false;
   diseasesLoading: boolean = false;
   isForeign: boolean = false;
 
@@ -142,11 +136,9 @@ export class PatientChecksComponent implements OnInit {
           id: null,
           patientId: null,
           nationalityId: null,
-          homeGovernmentId: null,
-          homeHealthAdministrationId: null,
-          homeCityId: null,
-          homeHealthOfficeId: null,
-          homePrincipalityId: null,
+          incidentGovernmentId: null,
+          incidentHealthAdministrationId: null,
+          incidentSourceId: null,
           fullName: null,
           nationalId: null,
           passportNo: null,
@@ -171,11 +163,9 @@ export class PatientChecksComponent implements OnInit {
           id: null,
           patientId: null,
           nationalityId: null,
-          homeGovernmentId: null,
-          homeHealthAdministrationId: null,
-          homeCityId: null,
-          homeHealthOfficeId: null,
-          homePrincipalityId: null,
+          incidentGovernmentId: null,
+          incidentHealthAdministrationId: null,
+          incidentSourceId: null,
           fullName: null,
           nationalId: null,
           passportNo: null,
@@ -218,47 +208,36 @@ export class PatientChecksComponent implements OnInit {
   }
 
   onGovernmentChanged() {
+    this.selectedHealthAdministration = -1;
+    this.patientsFilter.incidentHealthAdministrationId = null;
+    this.selectedIncidentSource = -1;
+    this.patientsFilter.incidentSourceId = null;
+    this.incidentSources = [];
     if (this.selectedGovernment > 0) {
-      this.selectedHealthAdministration = -1;
-      this.patientsFilter.homeGovernmentId = this.selectedGovernment;
-      this.getHealthAdministration(this.patientsFilter.homeGovernmentId);
-      this.getCities(this.patientsFilter.homeGovernmentId);
+      this.patientsFilter.incidentGovernmentId = this.selectedGovernment;
+      this.getHealthAdministration(this.selectedGovernment);
     } else {
-      this.patientsFilter.homeGovernmentId = null;
+      this.patientsFilter.incidentGovernmentId = null;
       this.healthAdministrations = [];
-      this.selectedHealthAdministration = null;
     }
   }
 
   onHealthAdministrationChanged() {
+    this.selectedIncidentSource = -1;
+    this.patientsFilter.incidentSourceId = null;
     if (this.selectedHealthAdministration > 0) {
-      this.selectedCity = -1;
-      this.patientsFilter.homeHealthAdministrationId =
+      this.patientsFilter.incidentHealthAdministrationId =
         this.selectedHealthAdministration;
-      this.getHealthOffices(this.patientsFilter.homeHealthAdministrationId);
+      this.getIncidentSources(this.selectedHealthAdministration);
     } else {
-      this.patientsFilter.homeHealthAdministrationId = null;
-      this.cities = [];
-      this.selectedCity = null;
+      this.patientsFilter.incidentHealthAdministrationId = null;
+      this.incidentSources = [];
     }
   }
 
-  onCityChanged() {
-    if (this.selectedCity > 0) {
-      this.patientsFilter.homeCityId = this.selectedCity;
-    } else {
-      this.patientsFilter.homeCityId = null;
-      this.healthOffices = [];
-      this.selectedHealthOffice = -1;
-    }
-  }
-
-  onHealthOfficeChanged() {
-    if (this.selectedHealthOffice > 0) {
-      this.patientsFilter.homeHealthOfficeId = this.selectedHealthOffice;
-    } else {
-      this.patientsFilter.homeHealthOfficeId = null;
-    }
+  onIncidentSourceChanged() {
+    this.patientsFilter.incidentSourceId =
+      this.selectedIncidentSource > 0 ? this.selectedIncidentSource : null;
   }
 
   toNullableBoolean(value: any): boolean | null {
@@ -486,55 +465,26 @@ export class PatientChecksComponent implements OnInit {
       );
   }
 
-  getCities(governmentID: any) {
-    this.citiesLoading = true;
-    this.lookupsService.getPageCitys({ governmentID: governmentID }).subscribe(
-      (result: any) => {
-        if (result != null && result != undefined) {
-          this.cities = [{ id: -1, arabicName: 'إختر', englishName: 'Select' }];
-          result.data.forEach((nat) => {
-            this.cities.push(nat);
-          });
-          this.selectedHealthOffice = -1;
-        }
-        this.citiesLoading = false;
-        this.loadingPanel = false;
-      },
-      (error) => {
-        this.citiesLoading = false;
-        this.loadingPanel = false;
-        this.translateService
-          .get('NEDSS.COMMON.INTERNAL_SERVER_ERROR')
-          .subscribe((res: string) => {
-            this.userMsg.error(res);
-          });
-      }
-    );
-  }
-
-  getHealthOffices(healthAdministrationid: any) {
-    //, reportingOrResidence: 2
-    this.healthOfficesLoading = true;
+  getIncidentSources(healthAdministrationId: any) {
+    this.incidentSourcesLoading = true;
     this.lookupsService
       .getPageIncidentSourceHospitals({
-        healthAdministrationID: healthAdministrationid,
-        forHome: true,
+        healthAdministrationID: healthAdministrationId,
+        forHome: false,
       })
       .subscribe(
         (result: any) => {
           if (result != null && result != undefined) {
-            this.healthOffices = [
+            this.incidentSources = [
               { id: -1, arabicName: 'إختر', englishName: 'Select' },
+              ...(result.data ?? []),
             ];
-            result.data.forEach((nat) => {
-              this.healthOffices.push(nat);
-            });
           }
-          this.healthOfficesLoading = false;
+          this.incidentSourcesLoading = false;
           this.loadingPanel = false;
         },
         (error) => {
-          this.healthOfficesLoading = false;
+          this.incidentSourcesLoading = false;
           this.loadingPanel = false;
           this.translateService
             .get('NEDSS.COMMON.INTERNAL_SERVER_ERROR')

@@ -10,7 +10,7 @@
             <div class="form-group">
               <label for="">
                 {{
-                  "NEDSS.HOME.GENERAL_DATA_COMPLETION.GOVERBMENT" | translate
+                  "NEDSS.LOCATION_FILTER.REPORTING_GOVERNMENT" | translate
                 }}
                 <span class="text-danger mess-color">*</span>
               </label>
@@ -27,7 +27,7 @@
                   name="governments"
                   [filter]="true"
                   filterBy="arabicName"
-                  formControlName="homeGovernmentId"
+                  formControlName="incidentGovernmentId"
                   [disabled]="
                     !activeUSerService.getAccessibleParts?.enableGovernments
                   "
@@ -64,7 +64,7 @@
                   name="governments"
                   [filter]="true"
                   filterBy="englishName"
-                  formControlName="homeGovernmentId"
+                  formControlName="incidentGovernmentId"
                   [disabled]="
                     !activeUSerService.getAccessibleParts?.enableGovernments
                   "
@@ -94,7 +94,7 @@
             <div class="form-group">
               <label for="">
                 {{
-                  "NEDSS.HOME.GENERAL_DATA_COMPLETION.HEALTHADMIN" | translate
+                  "NEDSS.LOCATION_FILTER.REPORTING_HEALTHADMIN" | translate
                 }}
                 <span class="text-danger mess-color">*</span>
               </label>
@@ -111,7 +111,7 @@
                   name="healthAdministration"
                   [filter]="true"
                   filterBy="arabicName"
-                  formControlName="homeHealthAdministrationId"
+                  formControlName="incidentHealthAdministrationId"
                   [disabled]="
                     !activeUSerService.getAccessibleParts?.enableDepartments
                   "
@@ -148,7 +148,7 @@
                   name="healthAdministration"
                   [filter]="true"
                   filterBy="englishName"
-                  formControlName="homeHealthAdministrationId"
+                  formControlName="incidentHealthAdministrationId"
                   [disabled]="
                     !activeUSerService.getAccessibleParts?.enableDepartments
                   "
@@ -780,16 +780,13 @@
             </th>
             <th>
               <span>
-                {{ "NEDSS.HOME.NOT_INFERENCE_CASES.GOVERBMENT" | translate }}
+                {{ "NEDSS.LOCATION_FILTER.REPORTING_GOVERNMENT" | translate }}
               </span>
             </th>
             <th>
               <span>
-                {{ "NEDSS.HOME.NOT_INFERENCE_CASES.HEALTHADMIN" | translate }}
+                {{ "NEDSS.LOCATION_FILTER.REPORTING_HEALTHADMIN" | translate }}
               </span>
-            </th>
-            <th>
-              {{ "NEDSS.HOME.NOT_INFERENCE_CASES.HEALTH_OFFICE" | translate }}
             </th>
             <th>
               <span>
@@ -845,7 +842,7 @@
             <td>
               <span
                 [innerHTML]="
-                  item.homeGovernmentName
+                  item.incidentGovernmentName
                     | highlighter : notInferringFilter.searchText : 'partial'
                 "
               ></span>
@@ -853,15 +850,7 @@
             <td>
               <span
                 [innerHTML]="
-                  item.homeHealthAdministrationName
-                    | highlighter : notInferringFilter.searchText : 'partial'
-                "
-              ></span>
-            </td>
-            <td>
-              <span
-                [innerHTML]="
-                  item.homeHealthOfficeName
+                  item.incidentHealthAdministrationName
                     | highlighter : notInferringFilter.searchText : 'partial'
                 "
               ></span>

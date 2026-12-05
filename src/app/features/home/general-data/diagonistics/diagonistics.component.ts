@@ -288,6 +288,7 @@ export class DiagonisticsComponent implements OnInit, OnDestroy {
 
       this.patient = patientObject;
       this.generalDataService.normalizePatientApiPayload(this.patient);
+      this.generalDataService.initHasLabTest(this.patient);
       this.updateDiseasesForDepartment();
       this.selectedFinalResultId = this.patient.finalResultId;
       if (this.selectedFinalResultId == 1) {
@@ -647,6 +648,20 @@ export class DiagonisticsComponent implements OnInit, OnDestroy {
     if (this.isRegionalLabSelected) {
       this.isRegionalLabSelected = false;
       this.patient.regionalLabId = null;
+    }
+  }
+
+  onHasLabTestChanged(): void {
+    this.generalDataService.isHasLabTestValid = true;
+    if (this.patient.hasLabTest === false) {
+      this.patient.isCentralLabLab = false;
+      this.patient.isHospitalLab = false;
+      this.patient.isGovernmentLab = false;
+      this.patient.isMalariaLab = false;
+      this.patient.isSpecialLabLab = false;
+      this.onHospitalLabSelected();
+      this.onSpecialLabSelected();
+      this.generalDataService.isLabPlaceValid = true;
     }
   }
 

@@ -143,8 +143,8 @@ export class InvestigationComponent implements OnInit {
     )?.user?.levelId;
 
     this.investigationForm = new FormGroup({
-      homeGovernmentId: new FormControl(),
-      homeHealthAdministrationId: new FormControl(),
+      incidentGovernmentId: new FormControl(),
+      incidentHealthAdministrationId: new FormControl(),
       department: new FormControl(),
       fullName: new FormControl(),
       patientId: new FormControl(),
@@ -168,8 +168,8 @@ export class InvestigationComponent implements OnInit {
       firstTime: new FormControl(false),
     });
     this.investigationFormfilter = {
-      homeGovernmentId: null,
-      homeHealthAdministrationId: null,
+      incidentGovernmentId: null,
+      incidentHealthAdministrationId: null,
       department: null,
       fullName: null,
       nationalId: null,
@@ -220,10 +220,10 @@ export class InvestigationComponent implements OnInit {
 
   disableControls() {
     if (!this.activeUSerService.getAccessibleParts?.enableGovernments)
-      this.investigationForm.controls?.homeGovernmentId?.disable();
+      this.investigationForm.controls?.incidentGovernmentId?.disable();
 
     if (!this.activeUSerService.getAccessibleParts?.enableDepartments)
-      this.investigationForm.controls?.homeHealthAdministrationId?.disable();
+      this.investigationForm.controls?.incidentHealthAdministrationId?.disable();
   }
 
   validate(): boolean {
@@ -280,17 +280,17 @@ export class InvestigationComponent implements OnInit {
       }
 
       if (this.selectedGovernment != null && this.selectedGovernment != -1) {
-        formObj.homeGovernmentId = this.selectedGovernment;
+        formObj.incidentGovernmentId = this.selectedGovernment;
       } else {
-        formObj.homeGovernmentId = null;
+        formObj.incidentGovernmentId = null;
       }
       if (
         this.selectedHealthAdministration != null &&
         this.selectedHealthAdministration != -1
       ) {
-        formObj.homeHealthAdministrationId = this.selectedHealthAdministration;
+        formObj.incidentHealthAdministrationId = this.selectedHealthAdministration;
       } else {
-        formObj.homeHealthAdministrationId = null;
+        formObj.incidentHealthAdministrationId = null;
       }
 
       delete formObj.department;
@@ -323,12 +323,12 @@ export class InvestigationComponent implements OnInit {
 
     } else {
       formObj = {
-        homeGovernmentId: null,
+        incidentGovernmentId: null,
         caseResultCategoryId: null,
         selectedDiseaseId: null,
         selectedDiseaseGroupId: null,
         selectedDepartment: null,
-        homeHealthAdministrationId: null,
+        incidentHealthAdministrationId: null,
         finalResultId: null,
         patientDiseases: [],
         pageSize: 10,
