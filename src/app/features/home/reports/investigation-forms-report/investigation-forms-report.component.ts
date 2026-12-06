@@ -15,6 +15,7 @@ import {
   InvestigationFormsReportData,
   InvestigationFormsReportFilter,
   InvestigationFormsReportItem,
+  InvestigationReportEndpoint,
 } from './investigation-form-field.model';
 import { ExportColumn, InvestigationFormsExcelService } from './investigation-forms-excel.service';
 import { InvestigationFormsReportService } from './investigation-forms-report.service';
@@ -39,6 +40,10 @@ interface Option {
 })
 export class InvestigationFormsReportComponent implements OnInit, OnDestroy {
   private readonly reportDateRange = inject(ReportDateRangeService);
+  readonly titleKey: string = 'NEDSS.REPORTS_LABELS.InvestigationFormsReport';
+  protected readonly reportKey: string = 'investigation-forms-report';
+  protected readonly endpoint: InvestigationReportEndpoint = 'InvestigationForms';
+  protected readonly filePrefix: string = 'investigation-forms';
   readonly reportLocationType = ReportLocationType;
   readonly pageSizes = [10, 25, 50, 100];
   readonly multipleDropdownSettings = { ...MultipleDropdownSettings, enableCheckAll: false };
@@ -93,7 +98,7 @@ export class InvestigationFormsReportComponent implements OnInit, OnDestroy {
 
   constructor(
     private reportService: InvestigationFormsReportService,
-    private excelService: InvestigationFormsExcelService,
+    protected excelService: InvestigationFormsExcelService,
     private lookups: LookupsGetterService,
     private translate: TranslateService,
     private userMsg: UserMessageService,
@@ -111,7 +116,7 @@ export class InvestigationFormsReportComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.isArabic = (localStorage.getItem('ls.currentLang') || 'ar') === 'ar';
     this.dir = this.isArabic ? 'rtl' : 'ltr';
-    this.canExport = this.pagePermission.canExportReport('investigation-forms-report');
+    this.canExport = this.pagePermission.canExportReport(this.reportKey);
     this.statusOptions = (['STATUS_ALL', 'STATUS_DONE', 'STATUS_NOT_DONE'] as const).map((key, i) => ({
       id: (['all', 'done', 'notDone'] as StatusFilter[])[i],
       arabicName: this.translate.instant(`NEDSS.INVESTIGATION_FORMS_REPORT.${key}`),
@@ -232,7 +237,7 @@ export class InvestigationFormsReportComponent implements OnInit, OnDestroy {
     if (!this.appliedFilter || !this.report?.totalCount) return;
     this.exporting = true;
     this.reportService
-      .getExportData({ ...this.appliedFilter, pageIndex: 1, pageSize: this.report.totalCount })
+      .getExportData({ ...this.appliedFilter, pageIndex: 1, pageSize: this.report.totalCount }, this.endpoint)
       .pipe(finalize(() => (this.exporting = false)))
       .subscribe({
         next: (res) => {
@@ -241,7 +246,11 @@ export class InvestigationFormsReportComponent implements OnInit, OnDestroy {
             this.warn('NO_DATA');
             return;
           }
-          this.excelService.export(data, { filters: this.appliedFilterDescription });
+          this.excelService.export(data, {
+            filters: this.appliedFilterDescription,
+            extraColumns: this.extraColumns(data.items),
+            filePrefix: this.filePrefix,
+          });
           if (data.items.length < data.totalCount) {
             this.userMsg.warn(this.t('EXPORT_TRUNCATED', { count: data.items.length, total: data.totalCount }));
           }
@@ -255,7 +264,7 @@ export class InvestigationFormsReportComponent implements OnInit, OnDestroy {
     this.pageRequest?.unsubscribe();
     this.loading = true;
     this.pageRequest = this.reportService
-      .getReport({ ...this.appliedFilter, pageIndex: this.pageIndex, pageSize: this.pageSize })
+      .getReport({ ...this.appliedFilter, pageIndex: this.pageIndex, pageSize: this.pageSize }, this.endpoint)
       .pipe(finalize(() => (this.loading = false)))
       .subscribe({
         next: (res) => this.setReport(res?.data ?? null),
@@ -275,13 +284,21 @@ export class InvestigationFormsReportComponent implements OnInit, OnDestroy {
       return;
     }
     const previousItems = this.columnsCache?.router === report.router ? this.columnsCache.items : [];
-    const sampleItems = [...previousItems, ...report.items.filter((item) => !!item.form)];
+    const sampleItems = [...previousItems, ...report.items.filter((item) => this.isSampleItem(item))];
     this.columnsCache = { router: report.router, items: sampleItems };
     const formColumns = this.excelService.buildFormColumns({ ...report, items: sampleItems });
-    const columns = [...this.excelService.patientColumns(), ...formColumns];
+    const columns = [...this.excelService.patientColumns(), ...formColumns, ...this.extraColumns(sampleItems)];
     this.columns = columns;
     this.groupSpans = this.excelService.groupSpans(columns);
     this.rows = report.items.map((item) => columns.map((c) => c.value(item)));
+  }
+
+  protected isSampleItem(item: InvestigationFormsReportItem): boolean {
+    return !!item.form;
+  }
+
+  protected extraColumns(_items: InvestigationFormsReportItem[]): ExportColumn[] {
+    return [];
   }
 
   private buildFilter(): InvestigationFormsReportFilter {
@@ -317,7 +334,7 @@ export class InvestigationFormsReportComponent implements OnInit, OnDestroy {
   private loadDiseaseGroups(): void {
     this.diseaseGroupsLoading = true;
     this.reportService
-      .getDiseaseGroups()
+      .getDiseaseGroups(this.endpoint)
       .pipe(finalize(() => (this.diseaseGroupsLoading = false)))
       .subscribe({
         next: (res) => (this.diseaseGroups = res?.data ?? []),

@@ -18,6 +18,7 @@ export const REPORT_PERMISSIONS: ReportPermission[] = [
   { key: 'university-report', labelKey: 'NEDSS.REPORTS_LABELS.UniversityReport', viewPageId: 139, exportPageId: 140 },
   { key: 'reported-cases-report', labelKey: 'NEDSS.REPORTS_LABELS.ReportedCasesReport', viewPageId: 115, exportPageId: 116 },
   { key: 'investigation-forms-report', labelKey: 'NEDSS.REPORTS_LABELS.InvestigationFormsReport', viewPageId: 102, exportPageId: 99 },
+  { key: 'investigation-lab-report', labelKey: 'NEDSS.REPORTS_LABELS.InvestigationLabReport', viewPageId: 141, exportPageId: 142 },
   { key: 'user-report', labelKey: 'NEDSS.REPORTS_LABELS.UserReports', viewPageId: 117, exportPageId: 118 },
   { key: 'zero-reporting-report', labelKey: 'NEDSS.REPORTS_LABELS.ZeroReportingReport', viewPageId: 119, exportPageId: 120 },
   { key: 'immediate-reporting-report', labelKey: 'NEDSS.REPORTS_LABELS.ImmediateReportingReport', viewPageId: 121, exportPageId: 122 },

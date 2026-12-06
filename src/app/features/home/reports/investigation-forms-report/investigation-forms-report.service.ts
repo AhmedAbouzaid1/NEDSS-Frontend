@@ -6,6 +6,7 @@ import {
   InvestigationFormsDiseaseGroup,
   InvestigationFormsReportData,
   InvestigationFormsReportFilter,
+  InvestigationReportEndpoint,
 } from './investigation-form-field.model';
 
 interface ApiResponse<T> {
@@ -20,15 +21,15 @@ export class InvestigationFormsReportService {
 
   constructor(private api: BaseAPIService) {}
 
-  getDiseaseGroups(): Observable<ApiResponse<InvestigationFormsDiseaseGroup[]>> {
-    return this.api.get(this.baseUrl + 'GetInvestigationFormsReportDiseaseGroups') as Observable<any>;
+  getDiseaseGroups(endpoint: InvestigationReportEndpoint = 'InvestigationForms'): Observable<ApiResponse<InvestigationFormsDiseaseGroup[]>> {
+    return this.api.get(`${this.baseUrl}Get${endpoint}ReportDiseaseGroups`) as Observable<any>;
   }
 
-  getReport(filter: InvestigationFormsReportFilter): Observable<ApiResponse<InvestigationFormsReportData>> {
-    return this.api.post(this.baseUrl + 'GetInvestigationFormsReport', filter, false) as Observable<any>;
+  getReport(filter: InvestigationFormsReportFilter, endpoint: InvestigationReportEndpoint = 'InvestigationForms'): Observable<ApiResponse<InvestigationFormsReportData>> {
+    return this.api.post(`${this.baseUrl}Get${endpoint}Report`, filter, false) as Observable<any>;
   }
 
-  getExportData(filter: InvestigationFormsReportFilter): Observable<ApiResponse<InvestigationFormsReportData>> {
-    return this.api.post(this.baseUrl + 'GetInvestigationFormsReportExportData', filter, false) as Observable<any>;
+  getExportData(filter: InvestigationFormsReportFilter, endpoint: InvestigationReportEndpoint = 'InvestigationForms'): Observable<ApiResponse<InvestigationFormsReportData>> {
+    return this.api.post(`${this.baseUrl}Get${endpoint}ReportExportData`, filter, false) as Observable<any>;
   }
 }

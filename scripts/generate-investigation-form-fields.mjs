@@ -8,7 +8,8 @@ const formsDir = path.join(root, 'src/app/features/home/investigation/complete-i
 const routingFile = path.join(root, 'src/app/features/home/home.routing.ts');
 const outFile = path.join(root, 'src/app/features/home/reports/investigation-forms-report/investigation-form-fields.generated.ts');
 
-const FIELD_TAGS = new Set(['input', 'select', 'textarea', 'p-dropdown', 'p-multiselect', 'ng-multiselect-dropdown', 'app-date-field', 'p-calendar', 'mat-select']);
+const MENINGITIS_LAB_FORM_KEY = 'meningitis-lab';
+const FIELD_TAGS =new Set(['input', 'select', 'textarea', 'p-dropdown', 'p-multiselect', 'ng-multiselect-dropdown', 'app-date-field', 'p-calendar', 'mat-select']);
 const SKIP_INPUT_TYPES = new Set(['button', 'submit', 'reset', 'hidden', 'file', 'image']);
 const MAJOR_SECTION_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'legend']);
 const SKIP_TEXT_TAGS = new Set(['button', 'small', 'option', 'script', 'style']);
@@ -543,6 +544,9 @@ function main() {
     const tsPath = ts ? path.join(dir, ts) : '';
     forms[folder] = extractForm(path.join(dir, html), tsPath ? readConstantRefs(tsPath) : {}, readLocalOptions(tsPath), readJsonAliases(tsPath));
   }
+  const menLabDir = path.join(root, 'src/app/features/lab/components/add-lab-test/meningitis-checks-form');
+  const menLabTs = path.join(menLabDir, 'meningitis-checks-form.component.ts');
+  forms[MENINGITIS_LAB_FORM_KEY] = extractForm(path.join(menLabDir, 'meningitis-checks-form.component.html'), readConstantRefs(menLabTs), readLocalOptions(menLabTs), readJsonAliases(menLabTs));
 
   const routerToForm = Object.fromEntries(Object.entries(routers).sort(([a], [b]) => a.localeCompare(b)));
   const out = [

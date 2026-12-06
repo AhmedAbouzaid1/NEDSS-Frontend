@@ -25884,5 +25884,644 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
         "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH.VACCINATION_STATUS"
       ]
     }
+  ],
+  "meningitis-lab": [
+    {
+      "key": "hasChronicDiseases",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CHRONIC_DISEASES_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CHRONIC_DISEASES_TITLE"
+      ],
+      "options": {
+        "yes": [
+          "NEDSS.COMMON.YES"
+        ],
+        "no": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "chronicDisease",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CHRONIC_DISEASES_IF_YES"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CHRONIC_DISEASES_TITLE"
+      ]
+    },
+    {
+      "key": "chronicDiseaseOtherText",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CHRONIC_DISEASES_OTHER_LABEL"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CHRONIC_DISEASES_TITLE"
+      ]
+    },
+    {
+      "key": "lumbarPuncture",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LUMBAR_PUNCTURE_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LAB_RESULTS_TITLE"
+      ],
+      "options": {
+        "done": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LUMBAR_PUNCTURE.done"
+        ],
+        "notDone": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LUMBAR_PUNCTURE.notDone"
+        ]
+      }
+    },
+    {
+      "key": "lumbarPuncturePlace",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LUMBAR_PUNCTURE_PLACE"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PUNCTURE_INFO_TITLE"
+      ]
+    },
+    {
+      "key": "lumbarPunctureDate",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LUMBAR_PUNCTURE_DATE"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PUNCTURE_INFO_TITLE"
+      ]
+    },
+    {
+      "key": "allTestsInsideHospital",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ALL_TESTS_INSIDE_HOSPITAL_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PUNCTURE_INFO_TITLE"
+      ],
+      "options": {
+        "yes": [
+          "NEDSS.COMMON.YES"
+        ],
+        "no": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "appearance",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.APPEARANCE_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.EXTERNAL_LAB_TYPE_TITLE"
+      ]
+    },
+    {
+      "key": "lpNotDoneCause",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LP_NOT_DONE_TITLE"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LP_NOT_DONE_TITLE"
+      ]
+    },
+    {
+      "key": "lpNotDoneCauseOtherText",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LP_NOT_DONE_OTHER"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LP_NOT_DONE_TITLE"
+      ]
+    },
+    {
+      "key": "randomBloodGlucoseLevel",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.RANDOM_BLOOD_GLUCOSE"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CHEMISTRY_TITLE"
+      ]
+    },
+    {
+      "key": "proteinDone",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PROTEIN_DONE_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CHEMISTRY_TITLE"
+      ],
+      "options": {
+        "yes": [
+          "NEDSS.COMMON.YES"
+        ],
+        "no": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "protein",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PROTEIN"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CHEMISTRY_TITLE"
+      ]
+    },
+    {
+      "key": "glucoseDone",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GLUCOSE_DONE_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CHEMISTRY_TITLE"
+      ],
+      "options": {
+        "yes": [
+          "NEDSS.COMMON.YES"
+        ],
+        "no": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "glucose",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GLUCOSE"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CHEMISTRY_TITLE"
+      ]
+    },
+    {
+      "key": "cellCountDone",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CELL_COUNT_DONE_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CELL_COUNT_TITLE"
+      ],
+      "options": {
+        "yes": [
+          "NEDSS.COMMON.YES"
+        ],
+        "no": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "cellCount",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CELL_COUNT"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CELL_COUNT_TITLE"
+      ]
+    },
+    {
+      "key": "lymphPercent",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LYMPH_PERCENT"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CELL_COUNT_TITLE"
+      ]
+    },
+    {
+      "key": "neutPercent",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.NEUT_PERCENT"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CELL_COUNT_TITLE"
+      ]
+    },
+    {
+      "key": "eosinophilPercent",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.EOSINOPHIL_PERCENT"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CELL_COUNT_TITLE"
+      ]
+    },
+    {
+      "key": "monocytePercent",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.MONOCYTE_PERCENT"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CELL_COUNT_TITLE"
+      ]
+    },
+    {
+      "key": "rbc",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.RBC"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CELL_COUNT_TITLE"
+      ]
+    },
+    {
+      "key": "pln",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PLN"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CELL_COUNT_TITLE"
+      ]
+    },
+    {
+      "key": "gramStainDone",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GRAM_STAIN_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.STAIN_CULTURE_PCR_TITLE"
+      ],
+      "options": {
+        "yes": [
+          "NEDSS.COMMON.YES"
+        ],
+        "no": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "gramStainResult",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GRAM_STAIN_RESULT_TITLE"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GRAM_STAIN_RESULT_TITLE"
+      ]
+    },
+    {
+      "key": "gramStainOtherText",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.IF_OTHER"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GRAM_STAIN_RESULT_TITLE"
+      ]
+    },
+    {
+      "key": "znDone",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ZN_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GRAM_STAIN_RESULT_TITLE"
+      ],
+      "options": {
+        "yes": [
+          "NEDSS.COMMON.YES"
+        ],
+        "no": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "znResult",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ZN_RESULT_TITLE"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ZN_RESULT_TITLE"
+      ],
+      "options": {
+        "negative": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.NEGATIVE"
+        ],
+        "positive": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.POSITIVE"
+        ]
+      }
+    },
+    {
+      "key": "genexpertDone",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GENEXPERT_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ZN_RESULT_TITLE"
+      ],
+      "options": {
+        "yes": [
+          "NEDSS.COMMON.YES"
+        ],
+        "no": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "genexpertResult",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GENEXPERT_RESULT_TITLE"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GENEXPERT_RESULT_TITLE"
+      ],
+      "options": {
+        "negative": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.NEGATIVE"
+        ],
+        "positive": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.POSITIVE"
+        ]
+      }
+    },
+    {
+      "key": "indiaInkDone",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.INDIA_INK_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GENEXPERT_RESULT_TITLE"
+      ],
+      "options": {
+        "yes": [
+          "NEDSS.COMMON.YES"
+        ],
+        "no": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "indiaInkResult",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.INDIA_INK_RESULT_TITLE"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.INDIA_INK_RESULT_TITLE"
+      ],
+      "options": {
+        "negative": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.NEGATIVE"
+        ],
+        "positive": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.POSITIVE"
+        ]
+      }
+    },
+    {
+      "key": "csfCultureDone",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CSF_CULTURE_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.INDIA_INK_RESULT_TITLE"
+      ],
+      "options": {
+        "yes": [
+          "NEDSS.COMMON.YES"
+        ],
+        "no": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "csfCultureResult",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CSF_CULTURE_TITLE"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CSF_CULTURE_TITLE"
+      ]
+    },
+    {
+      "key": "csfCultureOtherText",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.IF_OTHER"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CSF_CULTURE_TITLE"
+      ]
+    },
+    {
+      "key": "bloodCultureDone",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.BLOOD_CULTURE_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CSF_CULTURE_TITLE"
+      ],
+      "options": {
+        "yes": [
+          "NEDSS.COMMON.YES"
+        ],
+        "no": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "bloodCultureResult",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.BLOOD_CULTURE_TITLE"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.BLOOD_CULTURE_TITLE"
+      ]
+    },
+    {
+      "key": "bloodCultureOtherText",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.IF_OTHER"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.BLOOD_CULTURE_TITLE"
+      ]
+    },
+    {
+      "key": "pcrDone",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PCR_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.BLOOD_CULTURE_TITLE"
+      ],
+      "options": {
+        "yes": [
+          "NEDSS.COMMON.YES"
+        ],
+        "no": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "pcrResult",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PCR_RESULT_TITLE"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PCR_RESULT_TITLE"
+      ]
+    },
+    {
+      "key": "pcrOtherText",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.IF_OTHER"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PCR_RESULT_TITLE"
+      ]
+    },
+    {
+      "key": "viralPcrDone",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PCR_RESULT_TITLE"
+      ],
+      "options": {
+        "yes": [
+          "NEDSS.COMMON.YES"
+        ],
+        "no": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "viralPcrResult",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT_TITLE"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT_TITLE"
+      ]
+    },
+    {
+      "key": "viralPcrOtherText",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.IF_OTHER"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT_TITLE"
+      ]
+    },
+    {
+      "key": "ctDone",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CT_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CT_TITLE"
+      ],
+      "options": {
+        "yes": [
+          "NEDSS.COMMON.YES"
+        ],
+        "no": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "ctResult",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CT_RESULT_TITLE"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CT_RESULT_TITLE"
+      ]
+    },
+    {
+      "key": "mriDone",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.MRI_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.MRI_TITLE"
+      ],
+      "options": {
+        "yes": [
+          "NEDSS.COMMON.YES"
+        ],
+        "no": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "mriResult",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.MRI_RESULT_TITLE"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.MRI_RESULT_TITLE"
+      ]
+    },
+    {
+      "key": "complicationsExist",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.COMPLICATIONS_EXIST_QUESTION"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.COMPLICATIONS_TITLE"
+      ],
+      "options": {
+        "yes": [
+          "NEDSS.COMMON.YES"
+        ],
+        "no": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "complicationDate",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.COMPLICATION_DATE_LABEL"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.COMPLICATIONS_TITLE"
+      ]
+    },
+    {
+      "key": "finalDiagnosis",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS_AUTO_HINT"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS_TITLE"
+      ]
+    },
+    {
+      "key": "finalDiagnosisOther",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS_OTHER_LABEL"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS_TITLE"
+      ]
+    },
+    {
+      "key": "finalDiagnosisOtherText",
+      "label": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS_OTHER_TEXT"
+      ],
+      "section": [
+        "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS_TITLE"
+      ]
+    }
   ]
 };

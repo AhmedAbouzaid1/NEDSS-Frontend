@@ -152,6 +152,7 @@ import { SchoolsReportComponent } from './reports/schools-report/schools-report.
 import { ReportedCasesReportComponent } from './reports/reported-cases-report/reported-cases-report.component';
 import { UniversityReportComponent } from './reports/university-report/university-report.component';
 import { InvestigationFormsReportComponent } from './reports/investigation-forms-report/investigation-forms-report.component';
+import { InvestigationLabReportComponent } from './reports/investigation-lab-report/investigation-lab-report.component';
 import { DiseaseBasedOnPatientPdfComponent } from './reports/disease-based-on-patient/disease-based-on-patient-pdf/disease-based-on-patient-pdf.component';
 import { HighchartsChartModule } from 'highcharts-angular';
 import { DayFirstDateModule } from 'src/app/core/shared/day-first-date.module';
@@ -308,6 +309,7 @@ import { ImageCropperDialogComponent } from 'src/app/core/components/image-cropp
     AccumelateDiseaseByAgePipe,
     DiseaseBasedOnPatientComponent,
     InvestigationFormsReportComponent,
+    InvestigationLabReportComponent,
     GeneralReportingReportComponent,
     SchoolsReportComponent,
     ReportedCasesReportComponent,

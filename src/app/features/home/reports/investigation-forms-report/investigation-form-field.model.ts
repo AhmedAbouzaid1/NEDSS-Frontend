@@ -3,6 +3,7 @@ export interface InvestigationFormField {
   label: string[];
   section: string[];
   options?: Record<string, string[]>;
+  optionPrefix?: string;
   optionsRef?: string;
   array?: boolean;
   aliases?: string[];
@@ -44,7 +45,41 @@ export interface InvestigationFormsReportItem {
   investigationCompletePercentage: number | null;
   hasForm: boolean;
   form?: Record<string, any> | null;
+  lab?: InvestigationLabReportLab | null;
 }
+
+export interface InvestigationLabReportTest {
+  getSampleDate: string | null;
+  sample: string | null;
+  sampleSendDate: string | null;
+  sampleDeliveryDate: string | null;
+  labNumber: string | null;
+  test: string | null;
+  result: string | null;
+  labResultDate: string | null;
+  genotype: string | null;
+  geneticNumber: string | null;
+  labDensity: number | null;
+}
+
+export interface InvestigationLabReportLab {
+  isCentralLab: boolean | null;
+  isHospitalLab: boolean | null;
+  hospitalLabSelection: number | null;
+  otherHospitalLabName: string | null;
+  isGovernmentLab: boolean | null;
+  isMalariaLab: boolean | null;
+  isRegionalLab: boolean | null;
+  regionalLabName: string | null;
+  isSpecialLab: boolean | null;
+  specialLabGovernmentName: string | null;
+  specialLabHealthAdministrationName: string | null;
+  specialLabName: string | null;
+  tests: InvestigationLabReportTest[];
+  meningitisCheck: Record<string, any> | null;
+}
+
+export type InvestigationReportEndpoint = 'InvestigationForms' | 'InvestigationLab';
 
 export interface InvestigationFormsReportData {
   diseaseGroupId: number;

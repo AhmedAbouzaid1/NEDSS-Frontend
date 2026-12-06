@@ -14,6 +14,8 @@ export interface ExportColumn {
 
 export interface InvestigationFormsExportMeta {
   filters: [string, string][];
+  extraColumns?: ExportColumn[];
+  filePrefix?: string;
 }
 
 const MAX_CELL_LENGTH = 32000;
@@ -37,7 +39,23 @@ export class InvestigationFormsExcelService {
 
   buildFormColumns(report: InvestigationFormsReportData): ExportColumn[] {
     const fields = INVESTIGATION_FORM_FIELDS[InvestigationFormsExcelService.formFolderFor(report.router) ?? ''] ?? [];
-    return this.formColumns(report.items, fields, this.buildLookup(fields));
+    return this.fieldColumns(report.items, fields, (item) => item.form, '', this.t('FORM_DATA'));
+  }
+
+  fieldColumns(
+    items: InvestigationFormsReportItem[],
+    fields: InvestigationFormField[],
+    source: (item: InvestigationFormsReportItem) => Record<string, any> | null | undefined,
+    keyPrefix: string,
+    fallbackGroup: string,
+    groupPrefix = ''
+  ): ExportColumn[] {
+    const lookup = this.buildLookup(fields);
+    return this.formColumns(items, fields, lookup, source, fallbackGroup).map((column) => ({
+      ...column,
+      key: keyPrefix + column.key,
+      group: groupPrefix && column.group !== fallbackGroup ? `${groupPrefix} - ${column.group}` : column.group,
+    }));
   }
 
   patientColumns(): ExportColumn[] {
@@ -82,7 +100,7 @@ export class InvestigationFormsExcelService {
   export(report: InvestigationFormsReportData, meta: InvestigationFormsExportMeta): void {
     const isAr = this.isArabic;
     let index = 0;
-    const columns: ExportColumn[] = [{ key: '#', group: '', header: '#', value: () => ++index }, ...this.buildColumns(report)];
+    const columns: ExportColumn[] = [{ key: '#', group: '', header: '#', value: () => ++index }, ...this.buildColumns(report), ...(meta.extraColumns ?? [])];
 
     const groupRow = columns.map((c) => c.group);
     const headerRow = columns.map((c) => c.header);
@@ -103,27 +121,33 @@ export class InvestigationFormsExcelService {
     XLSX.utils.book_append_sheet(wb, info, isAr ? 'معايير البحث' : 'Criteria');
 
     const stamp = new Date().toISOString().slice(0, 10);
-    XLSX.writeFile(wb, `investigation-forms-${this.fileSlug(report.router)}-${stamp}.xlsx`);
+    XLSX.writeFile(wb, `${meta.filePrefix ?? 'investigation-forms'}-${this.fileSlug(report.router)}-${stamp}.xlsx`);
   }
 
   private get isArabic(): boolean {
     return (this.translate.currentLang || localStorage.getItem('ls.currentLang') || 'ar') === 'ar';
   }
 
-  private t(key: string, params?: object): string {
+  t(key: string, params?: object): string {
     return this.translate.instant(`NEDSS.INVESTIGATION_FORMS_REPORT.${key}`, params);
   }
 
-  private tokens(tokens: string[] | undefined): string {
+  tokens(tokens: string[] | undefined): string {
     return (tokens ?? []).map((token) => this.translate.instant(token)).filter((text) => !!text && `${text}`.trim()).join(' - ');
   }
 
-  private formColumns(items: InvestigationFormsReportItem[], fields: InvestigationFormField[], lookup: (key: string) => InvestigationFormField | undefined): ExportColumn[] {
+  private formColumns(
+    items: InvestigationFormsReportItem[],
+    fields: InvestigationFormField[],
+    lookup: (key: string) => InvestigationFormField | undefined,
+    source: (item: InvestigationFormsReportItem) => Record<string, any> | null | undefined,
+    fallbackGroup: string
+  ): ExportColumn[] {
     const dataKeys: string[] = [];
     const seen = new Set<string>();
     const nonEmpty = new Set<string>();
     for (const item of items) {
-      for (const [key, value] of Object.entries(item.form ?? {})) {
+      for (const [key, value] of Object.entries(source(item) ?? {})) {
         if (IGNORED_FORM_KEYS.has(key.toLowerCase())) continue;
         if (!seen.has(key)) {
           seen.add(key);
@@ -143,12 +167,11 @@ export class InvestigationFormsExcelService {
         return fa - fb || a.i - b.i;
       });
 
-    const formGroup = this.t('FORM_DATA');
     return mapped.map(({ key, field }) => ({
       key,
-      group: field?.section?.length ? this.tokens(field.section) : formGroup,
+      group: field?.section?.length ? this.tokens(field.section) : fallbackGroup,
       header: (field && this.tokens(field.label)) || this.humanize(key),
-      value: (item: InvestigationFormsReportItem) => this.clip(this.formatValue(item.form?.[key], field, lookup)),
+      value: (item: InvestigationFormsReportItem) => this.clip(this.formatValue(source(item)?.[key], field, lookup)),
     }));
   }
 
@@ -245,6 +268,9 @@ export class InvestigationFormsExcelService {
         if (hit) return this.isArabic ? hit.arabicName ?? hit.englishName : hit.englishName ?? hit.arabicName;
       }
     }
+    if (field.optionPrefix && typeof value !== 'boolean') {
+      return this.tokens([field.optionPrefix + key]);
+    }
     return undefined;
   }
 
@@ -306,7 +332,7 @@ export class InvestigationFormsExcelService {
     return Math.min(60, Math.max(12, Math.ceil(header.length * 0.6), longest + 2));
   }
 
-  private formatDate(value: string | null | undefined): string {
+  formatDate(value: string | null | undefined): string {
     if (!value) return '';
     const date = new Date(value);
     if (isNaN(date.getTime())) return `${value}`;
@@ -322,7 +348,7 @@ export class InvestigationFormsExcelService {
       .replace(/^./, (c) => c.toUpperCase());
   }
 
-  private isEmpty(value: any): boolean {
+  isEmpty(value: any): boolean {
     if (value === null || value === undefined) return true;
     if (typeof value === 'string') {
       const t = value.trim();

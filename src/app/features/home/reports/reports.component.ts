@@ -8,6 +8,7 @@ import { DiseaseBasedOnDiagnosisComponent } from './disease-based-on-diagnosis/d
 import { DiseaseBasedOnAgeComponent } from './disease-based-on-age/disease-based-on-age.component';
 import { DiseaseBasedOnPatientComponent } from './disease-based-on-patient/disease-based-on-patient.component';
 import { InvestigationFormsReportComponent } from './investigation-forms-report/investigation-forms-report.component';
+import { InvestigationLabReportComponent } from './investigation-lab-report/investigation-lab-report.component';
 import { UserReportComponent } from './user-report/user-report.component';
 import { ZeroReportingReportComponent } from './zero-reporting-report/zero-reporting-report.component';
 import { ImmediateReportingReportComponent } from './immediate-reporting-report/immediate-reporting-report.component';
@@ -53,6 +54,7 @@ export class ReportsComponent implements OnInit, OnDestroy {
     { key: 'university-report', labelKey: 'NEDSS.REPORTS_LABELS.UniversityReport', component: UniversityReportComponent },
     { key: 'reported-cases-report', labelKey: 'NEDSS.REPORTS_LABELS.ReportedCasesReport', component: ReportedCasesReportComponent },
     { key: 'investigation-forms-report', labelKey: 'NEDSS.REPORTS_LABELS.InvestigationFormsReport', component: InvestigationFormsReportComponent },
+    { key: 'investigation-lab-report', labelKey: 'NEDSS.REPORTS_LABELS.InvestigationLabReport', component: InvestigationLabReportComponent },
     { key: 'user-report', labelKey: 'NEDSS.REPORTS_LABELS.UserReports', component: UserReportComponent },
     { key: 'zero-reporting-report', labelKey: 'NEDSS.REPORTS_LABELS.ZeroReportingReport', component: ZeroReportingReportComponent },
     { key: 'immediate-reporting-report', labelKey: 'NEDSS.REPORTS_LABELS.ImmediateReportingReport', component: ImmediateReportingReportComponent },
