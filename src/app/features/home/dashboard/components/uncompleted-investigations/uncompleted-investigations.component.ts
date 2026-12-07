@@ -53,6 +53,10 @@ export class UncompletedInvestigationsComponent {
     id: null
   };
   levelId: any;
+
+  get scopesByReportingOrResidence(): boolean {
+    return [3, 4, 8].includes(Number(this.levelId));
+  }
   dvalue: any;
   diseases!: any[];
   governments!: any[];
@@ -146,7 +150,7 @@ export class UncompletedInvestigationsComponent {
             this.governments.push(gov);
           });
           if (result.data.length > 0) {
-            this.selectedGovernmentId = (this.levelId != 1) ? JSON.parse(localStorage.getItem('ls.authorizationData')).user.govenmentId : -1;
+            this.selectedGovernmentId = (this.levelId != 1 && !this.scopesByReportingOrResidence) ? JSON.parse(localStorage.getItem('ls.authorizationData')).user.govenmentId : -1;
             if (this.selectedGovernmentId != null) {
               this.governmentSelected();
             } else {
@@ -207,7 +211,7 @@ export class UncompletedInvestigationsComponent {
             result.data.forEach(gov => {
               this.healthAdministrations.push(gov);
             });
-            this.selectedHealthAdministrationId = (this.levelId != 1 && this.levelId != 2) ? JSON.parse(localStorage.getItem('ls.authorizationData')).user.healthAdministrationId : -1;
+            this.selectedHealthAdministrationId = (this.levelId != 1 && this.levelId != 2 && !this.scopesByReportingOrResidence) ? JSON.parse(localStorage.getItem('ls.authorizationData')).user.healthAdministrationId : -1;
             if (this.selectedHealthAdministrationId != null) {
               this.healthAdministrationSelected();
             }
@@ -271,7 +275,7 @@ export class UncompletedInvestigationsComponent {
             result.data.forEach(gov => {
               this.incidentSources.push(gov);
             });
-            this.selectedIncidentSourceId = (this.levelId != 1 && this.levelId != 2 && this.levelId != 3) ? JSON.parse(localStorage.getItem('ls.authorizationData')).user.incidentSourceId : -1;
+            this.selectedIncidentSourceId = (this.levelId != 1 && this.levelId != 2 && this.levelId != 3 && !this.scopesByReportingOrResidence) ? JSON.parse(localStorage.getItem('ls.authorizationData')).user.incidentSourceId : -1;
             if (this.selectedIncidentSourceId != null) {
               this.onIncidentSourceChanged();
             }

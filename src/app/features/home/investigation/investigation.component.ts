@@ -205,7 +205,6 @@ export class InvestigationComponent implements OnInit {
       });
 
     this.generalDataService.cardIdValidationMessage = '';
-    this.disableControls();
   }
 
   getLookups() {
@@ -216,14 +215,6 @@ export class InvestigationComponent implements OnInit {
     this.getCaseCategory();
     this.getFinalDiagonistics();
     // this.findPatient();
-  }
-
-  disableControls() {
-    if (!this.activeUSerService.getAccessibleParts?.enableGovernments)
-      this.investigationForm.controls?.incidentGovernmentId?.disable();
-
-    if (!this.activeUSerService.getAccessibleParts?.enableDepartments)
-      this.investigationForm.controls?.incidentHealthAdministrationId?.disable();
   }
 
   validate(): boolean {
@@ -534,16 +525,7 @@ export class InvestigationComponent implements OnInit {
           //  this.selectedGovernment = this.patient.incidentGovernmentId;
           //  this.getHealthAdministration(this.patient.incidentGovernmentId);
           //}
-          if (result.data.length > 0) {
-            this.selectedGovernment = JSON.parse(
-              localStorage.getItem('ls.authorizationData')
-            ).user.govenmentId;
-            if (this.selectedGovernment != null) {
-              this.onGovernmentChanged();
-            } else {
-              this.selectedGovernment = -1;
-            }
-          }
+          this.selectedGovernment = -1;
         }
         this.loadingPanel = false;
       },
@@ -606,17 +588,7 @@ export class InvestigationComponent implements OnInit {
             //} else {
             //  this.selectedHealthAdministration = -1;
             //}
-            setTimeout(() => {
-              this.selectedHealthAdministration = JSON.parse(
-                localStorage.getItem('ls.authorizationData')
-              ).user.healthAdministrationId;
-
-              if (this.selectedHealthAdministration != null) {
-                this.onHealthAdministrationChanged();
-              } else {
-                this.selectedHealthAdministration = -1;
-              }
-            }, 200);
+            this.selectedHealthAdministration = -1;
           }
           this.loadingPanel = false;
         },
