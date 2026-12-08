@@ -63,8 +63,13 @@
               </label>
               <ng-multiselect-dropdown [settings]="diagnosticsMultipleDropdownSettings" [data]="diseases"
                 [(ngModel)]="selectedDiseases" (onSelect)="onDiseasesChanged()" (onDeSelect)="onDiseasesChanged()"
-                (onSelectAll)="onDiseasesSelectAll($event)" (onDeSelectAll)="onDiseasesDSelectAll()">
+                (onSelectAll)="onDiseasesSelectAll($event)" (onDeSelectAll)="onDiseasesDSelectAll()"
+                [disabled]="isInitialDiagnosisLocked">
               </ng-multiselect-dropdown>
+              <small *ngIf="isInitialDiagnosisLocked" class="form-text text-muted d-block">
+                <i class="bi bi-lock" aria-hidden="true"></i>
+                لا يمكن تعديل التشخيص المبدئي لوجود نتيجة نهائية للفحص المعملي
+              </small>
               <small *ngIf="generalDataService.showValidationErrors && !generalDataService.isPatientDiseasesValid" class="form-text text-danger mess-color">
                 {{ "NEDSS.COMMON.FILEDREQUIRED" | translate }}
               </small>

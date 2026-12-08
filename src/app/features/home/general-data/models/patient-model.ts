@@ -67,6 +67,7 @@ export class PatientModel {
   isMalariaLab?: boolean;
   respiratoryDiagnosisTypes?: string | null;
   respiratoryChoiceAvailable?: boolean;
+  initialDiagnosisLocked?: boolean;
   isRegionalLab!: boolean;
   regionalLabId!: number;
   isSpecialLabLab!: boolean;

@@ -378,6 +378,27 @@
 
       <button
         type="button"
+        *ngIf="postSaveFromEdit"
+        class="post-save__option"
+        (click)="goToSearch()"
+      >
+        <span class="post-save__icon post-save__icon--search">
+          <i class="bi bi-search"></i>
+        </span>
+        <span class="post-save__text">
+          <span class="post-save__option-title">{{
+            "NEDSS.HOME.GENERAL_DATA_COMPLETION.POST_SAVE.BACK_TO_SEARCH" | translate
+          }}</span>
+          <span class="post-save__option-desc">{{
+            "NEDSS.HOME.GENERAL_DATA_COMPLETION.POST_SAVE.BACK_TO_SEARCH_DESC"
+              | translate
+          }}</span>
+        </span>
+        <i class="bi bi-chevron-left post-save__chevron"></i>
+      </button>
+
+      <button
+        type="button"
         class="post-save__option"
         (click)="goToHome()"
       >

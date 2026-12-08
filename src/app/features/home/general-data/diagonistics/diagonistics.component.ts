@@ -171,6 +171,14 @@ export class DiagonisticsComponent implements OnInit, OnDestroy {
   selectedSpecialLab: any;
   selectedSpecialLabId: number = -1;
 
+  get isInitialDiagnosisLocked(): boolean {
+    return (
+      !!this.patient?.id &&
+      !!this.patient?.initialDiagnosisLocked &&
+      !this.legacyInitialDiagnosisNames
+    );
+  }
+
   loadingPanel: boolean = false;
   finalResultsLoading: boolean = false;
   transferGovernmentsLoading: boolean = false;

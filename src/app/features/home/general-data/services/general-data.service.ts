@@ -83,6 +83,7 @@ export class GeneralDataService {
       ['isSpecialLabLab', 'IsSpecialLabLab'],
       ['respiratoryDiagnosisTypes', 'RespiratoryDiagnosisTypes'],
       ['respiratoryChoiceAvailable', 'RespiratoryChoiceAvailable'],
+      ['initialDiagnosisLocked', 'InitialDiagnosisLocked'],
     ];
     for (const [camel, pascal] of pairs) {
       alias(d, camel, pascal);

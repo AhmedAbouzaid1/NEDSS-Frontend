@@ -36,6 +36,7 @@ export class GeneralDataComponent implements AfterViewInit, OnDestroy {
   private readonly INVESTIGATION_PAGE_ID = 10;
   private readonly GENERAL_DATA_PAGE_ID = 2;
   postSaveDialogVisible = false;
+  postSaveFromEdit = false;
   savedPatientId: number | null = null;
   canEnterLabSample = false;
   canFillInvestigation = false;
@@ -754,6 +755,7 @@ export class GeneralDataComponent implements AfterViewInit, OnDestroy {
                 //   '/#/home/general-data/incident-info?clear=1';
               }
               this.savedPatientId = response?.data?.id ?? null;
+              this.postSaveFromEdit = false;
               this.openPostSaveDialog();
             },
             (error) => {
@@ -767,6 +769,9 @@ export class GeneralDataComponent implements AfterViewInit, OnDestroy {
           );
         } else {
           this.updating = true;
+          const updatedPatientId = this.patient.id;
+          const updatedInitialDiagnosisIds =
+            this.generalDataService.initialDiagnosisIdsOf(this.patient);
           this.generalDataService.update(this.patient).subscribe(
             (response: any) => {
               if (response) {
@@ -800,9 +805,10 @@ export class GeneralDataComponent implements AfterViewInit, OnDestroy {
                         !this.sharedDataService.ShowSentinel) ||
                       (this.completedTabs >= 6 &&
                         this.sharedDataService.ShowSentinel);
-                    this.router.navigate(['home', 'search', 'fast-search']);
-                    //window.location.href = '/#/home/chart';
-                    //this.router.navigate(['home', 'chart']) ;
+                    this.savedPatientId = updatedPatientId;
+                    this.lastSavedInitialDiagnosisIds = updatedInitialDiagnosisIds;
+                    this.postSaveFromEdit = true;
+                    this.openPostSaveDialog();
                   });
               }
 
@@ -899,6 +905,11 @@ export class GeneralDataComponent implements AfterViewInit, OnDestroy {
               ?.scrollIntoView({ behavior: 'smooth' })
           );
       });
+  }
+
+  goToSearch() {
+    this.postSaveDialogVisible = false;
+    this.router.navigate(['home', 'search', 'fast-search']);
   }
 
   goToHome() {
