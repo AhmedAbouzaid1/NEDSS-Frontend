@@ -17,6 +17,9 @@ import { from } from 'rxjs';
 import { concatMap, finalize, toArray } from 'rxjs/operators';
 import { normalizeArabicForSearch } from 'src/app/core/shared/utilis/arabic-text';
 import { BrucellaSerumIds, brucellaSecondSerumError, isBrucellaSecondSerum } from '../../models/brucella-lab-rules';
+import { PagePermissionService } from 'src/app/core/services/page-permission.service';
+
+const GENERAL_DATA_PAGE_ID = 2;
 
 declare const bootstrap: any;
 
@@ -111,8 +114,24 @@ export class AddLabTestComponent {
     private datePipe: DatePipe,
     private lookupsService: LookupsGetterService,
     private notificationService: NotificationService,
-    private generalDataService: GeneralDataService
+    private generalDataService: GeneralDataService,
+    private router: Router,
+    private pagePermission: PagePermissionService
   ) {}
+
+  get canOpenGeneralData(): boolean {
+    return (
+      !!this.id &&
+      this.router.url.startsWith('/home/') &&
+      this.pagePermission.canAccessPage(GENERAL_DATA_PAGE_ID)
+    );
+  }
+
+  openGeneralData() {
+    this.router.navigate(['/home/general-data'], {
+      queryParams: { pid: this.id },
+    });
+  }
 
   ngOnInit() {
     this.loadingPanel = true;

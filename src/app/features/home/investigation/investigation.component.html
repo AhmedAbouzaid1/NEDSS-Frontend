@@ -799,6 +799,10 @@
               <!-- <p-sortIcon field="nationalId"></p-sortIcon> -->
             </th>
 
+            <th>
+              {{ "NEDSS.HOME.FAST_SEARCH.Case_Status" | translate }}
+            </th>
+
             <th class="exclude-pdf">
               <span>
                 {{
@@ -885,6 +889,15 @@
                     | highlighter : notInferringFilter.searchText : 'partial'
                 "
               ></span>
+            </td>
+
+            <td class="text-nowrap">
+              <span
+                *ngIf="item.caseResultCategoryName"
+                class="case-status-badge"
+                [ngClass]="caseStatusClass(item.caseResultCategoryId)"
+                >{{ item.caseResultCategoryName }}</span
+              >
             </td>
 
             <td class="exclude-pdf">

@@ -1,8 +1,17 @@
 <div class="row mt-4" appReadOnlyForm>
   <div class="col-lg-8">
     <div class="card shadow color rounded">
-      <div class="card-header bg text-light fwb">
-        {{ "NEDSS.LAB_VIEW.ADD_PATIENT.PATIENT_DATA" | translate }}
+      <div class="card-header bg text-light fwb d-flex align-items-center justify-content-between gap-2 flex-wrap">
+        <span>{{ "NEDSS.LAB_VIEW.ADD_PATIENT.PATIENT_DATA" | translate }}</span>
+        <button
+          *ngIf="canOpenGeneralData"
+          type="button"
+          class="btn btn-sm edit-general-data-btn"
+          (click)="openGeneralData()"
+        >
+          <span class="bi bi-pencil-square"></span>
+          {{ "NEDSS.LAB_VIEW.ADD_PATIENT.EDIT_GENERAL_DATA" | translate }}
+        </button>
       </div>
       <div class="card-body bg-dark-mode">
         <div class="row">

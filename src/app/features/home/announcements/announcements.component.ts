@@ -1,12 +1,12 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AnnouncmentServiceService } from './announcmentService.service';
 import { TranslateService } from '@ngx-translate/core';
 import { UserMessageService } from 'src/app/core/services/user.message.service';
 import { ExportService } from '../../../core/services/export.service';
 import { ExportAsConfig } from 'ngx-export-as';
 import { AttachemntApiService } from 'src/app/core/services/attachemnt-api.service';
-import { finalize, firstValueFrom, from } from 'rxjs';
+import { Subject, debounceTime, distinctUntilChanged, finalize, firstValueFrom, from, takeUntil } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import * as FileSaver from 'file-saver';
 import { LevelsEnum } from '../users/models/levels.enum';
@@ -16,7 +16,7 @@ import { LevelsEnum } from '../users/models/levels.enum';
   templateUrl: './announcements.component.html',
   styleUrls: ['./announcements.component.css']
 })
-export class AnnouncementsComponent implements OnInit {
+export class AnnouncementsComponent implements OnInit, OnDestroy {
   @ViewChild('myTableElementId', { static: false }) tableElement: ElementRef;
   screenName: string;
 
@@ -49,6 +49,8 @@ export class AnnouncementsComponent implements OnInit {
     elementIdOrContent: this.currentConfig, // the id of html/table element
   };
 
+  readonly limits = { subject: 250, body: 4000, subjectTypeOther: 100 };
+
   underDeleting = {
     subject: '',
     id: null
@@ -61,8 +63,11 @@ export class AnnouncementsComponent implements OnInit {
   pages: number = 0;
   paginator = {
     pageSize: 10,
-    pageIndex: 0
+    pageIndex: 0,
+    searchText: ''
   }
+  private readonly searchInput$ = new Subject<string>();
+  private readonly destroy$ = new Subject<void>();
   oldFiles: any[] = [];
   readonly noticeType = 6;
   readonly today = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
@@ -73,10 +78,10 @@ export class AnnouncementsComponent implements OnInit {
     let incidentInfoLink = document.getElementById('incidentInfo') as HTMLElement;
     incidentInfoLink?.classList.remove('active');
     this.addAnounceForm = new FormGroup({
-      subject: new FormControl(),
-      body: new FormControl(),
+      subject: new FormControl(null, Validators.maxLength(250)),
+      body: new FormControl(null, Validators.maxLength(4000)),
       subjectType: new FormControl(),
-      subjectTypeOther: new FormControl(),
+      subjectTypeOther: new FormControl(null, Validators.maxLength(100)),
       expireDateTime: new FormControl(),
       id: new FormControl(),
 
@@ -105,6 +110,23 @@ export class AnnouncementsComponent implements OnInit {
       localStorage.getItem('ls.authorizationData')
     )?.user?.levelId == LevelsEnum.Central;
 
+    this.searchInput$
+      .pipe(debounceTime(400), distinctUntilChanged(), takeUntil(this.destroy$))
+      .subscribe((text) => {
+        this.paginator.searchText = text;
+        this.paginator.pageIndex = 0;
+        this.first = 0;
+        this.getAllAnounncments();
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  onSearch(value: string) {
+    this.searchInput$.next((value || '').trim());
   }
 
 
@@ -126,13 +148,13 @@ export class AnnouncementsComponent implements OnInit {
   validateAddAnnouncement(): boolean {
     this.isSubjectTitleValid = (this.addAnounceForm.value.subject !== null && this.addAnounceForm.value.subject.trim() !== '' && this.addAnounceForm.value.subject !== undefined);
     this.isSubjectTypeValid = (this.addAnounceForm.value.subjectType !== null && this.addAnounceForm.value.subjectType !== undefined);
-    return this.isSubjectTitleValid && this.isSubjectTypeValid;
+    return this.isSubjectTitleValid && this.isSubjectTypeValid && this.addAnounceForm.valid;
   }
 
   async addAnnouncment() {
     if (!this.validateAddAnnouncement()) {
-      this.translate.get('NEDSS.COMMON.SENT_FAILD').subscribe((res: string) => {
-        this.userMsg.error(res);
+      this.translate.get('NEDSS.COMMON.FILL_REQUIRED').subscribe((res: string) => {
+        this.userMsg.warn(res);
       });
     }
     else {
@@ -195,8 +217,8 @@ export class AnnouncementsComponent implements OnInit {
   getAllAnounncments() {
     this.announcementService.getAllAnnouncment(this.paginator).subscribe(
       (res) => {
-        this.announcments = res;
-        this.pages = this.announcments?.[0]?.totalCount;
+        this.announcments = res ?? [];
+        this.pages = this.announcments?.[0]?.totalCount ?? 0;
         this.last = this.paginator.pageIndex * this.paginator.pageSize;
       }
     )
@@ -249,6 +271,7 @@ export class AnnouncementsComponent implements OnInit {
     //document.getElementById("jump_to_this_location").scrollIntoView({ behavior: 'smooth' });;
   }
   typeChange() {
+    this.isSubjectTypeValid = true;
     this.addAnounceForm.patchValue({
       subjectTypeOther: null,
       expireDateTime: null

@@ -18,6 +18,7 @@ import { ExportService } from '../../../core/services/export.service';
 import { ExportAsConfig } from 'ngx-export-as';
 import { ActiveUserService } from 'src/app/core/services/active-user.service';
 import { finalize } from 'rxjs/operators';
+import { caseStatusClass } from '../search/models/case-result-category-enum';
 
 @Component({
   selector: 'app-investigation',
@@ -25,6 +26,7 @@ import { finalize } from 'rxjs/operators';
   styleUrls: ['./investigation.component.css'],
 })
 export class InvestigationComponent implements OnInit {
+  readonly caseStatusClass = caseStatusClass;
   currentLang: string;
   dir: string;
   delay: boolean = false;

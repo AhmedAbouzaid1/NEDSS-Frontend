@@ -881,9 +881,8 @@
             {{ "NEDSS.EVENTS.CREATED_DATE" | translate }}
             <p-sortIcon field="createdDate" class="exclude-pdf"></p-sortIcon>
           </th>
-          <th pSortableColumn="nationality">
-            {{ "NEDSS.HOME.FAST_SEARCH.Nationality" | translate }}
-            <p-sortIcon field="nationality" class="exclude-pdf"></p-sortIcon>
+          <th>
+            {{ "NEDSS.HOME.FAST_SEARCH.Case_Discovery_Date" | translate }}
           </th>
           <th pSortableColumn="nationalId">
             {{ "NEDSS.HOME.FAST_SEARCH.National_Id" | translate }}
@@ -914,10 +913,10 @@
             {{ "NEDSS.HOME.FAST_SEARCH.Phone_No1" | translate }}
           </th>
           <th>
-            {{ "NEDSS.HOME.FAST_SEARCH.Case_Discovery_Date" | translate }}
+            {{ "NEDSS.HOME.FAST_SEARCH.Start_Disease" | translate }}
           </th>
           <th>
-            {{ "NEDSS.HOME.FAST_SEARCH.Start_Disease" | translate }}
+            {{ "NEDSS.HOME.FAST_SEARCH.Final_Disease" | translate }}
           </th>
           <th>
             {{ "NEDSS.HOME.FAST_SEARCH.Case_Status" | translate }}
@@ -940,14 +939,14 @@
         >
           <td>{{ element.fullName }}</td>
           <td class="text-nowrap">{{ element?.createdDate | dateTime12h : currentLang }}</td>
-          <td>{{ element.nationality }}</td>
+          <td>{{ element.caseDiscoveryDate | date : "dd/MM/yyy" }}</td>
           <td>{{ element.nationalId }}</td>
           <td>{{ element.incidentGovernmentName }}</td>
           <td>{{ element.incidentHealthAdministrationName }}</td>
           <td>{{ element.incidentSourceName }}</td>
           <td>{{ element.phoneNo1 }}</td>
-          <td>{{ element.caseDiscoveryDate | date : "dd/MM/yyy" }}</td>
           <td class="nd-col-wide">{{ element.diseaseGroupArabicName }}</td>
+          <td class="nd-col-wide">{{ element.finalDiagnosis }}</td>
           <td class="text-nowrap">
             <span
               *ngIf="element.caseResultCategoryName"
