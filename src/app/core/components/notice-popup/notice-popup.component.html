@@ -1,0 +1,62 @@
+<p-dialog [visible]="visible" [modal]="true" [draggable]="false" [resizable]="false" [showHeader]="false"
+  [closable]="false" [closeOnEscape]="false" [dismissableMask]="false" styleClass="notice-dialog"
+  [style]="{ width: '560px', maxWidth: '94vw' }" [breakpoints]="{ '600px': '94vw' }">
+  <div class="notice" *ngIf="current as n" [dir]="lang === 'ar' ? 'rtl' : 'ltr'">
+    <div class="notice__hero">
+      <div class="notice__icon">
+        <i class="bi bi-megaphone-fill" aria-hidden="true"></i>
+      </div>
+      <div class="notice__hero-text">
+        <span class="notice__kicker">{{ "NEDSS.ANNOUNCEMENTS.NOTICE" | translate }}</span>
+        <span class="notice__count" *ngIf="notices.length > 1">{{ index + 1 }} / {{ notices.length }}</span>
+      </div>
+      <button type="button" class="notice__close" (click)="later()"
+        [attr.aria-label]="'NEDSS.ANNOUNCEMENTS.NOTICE_LATER' | translate">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="notice__content">
+      <h3 class="notice__title">{{ n.subject }}</h3>
+      <div class="notice__meta" *ngIf="n.createdDate">
+        <i class="bi bi-calendar3" aria-hidden="true"></i>
+        {{ "NEDSS.ANNOUNCEMENTS.NOTICE_PUBLISHED" | translate }} {{ n.createdDate | date: 'dd/MM/yyyy' }}
+      </div>
+      <div class="notice__body" *ngIf="n.body">{{ n.body }}</div>
+
+      <div class="notice__files" *ngIf="n.filesUrls?.length">
+        <span class="notice__files-label">{{ "NEDSS.ANNOUNCEMENTS.ATTACHES" | translate }}</span>
+        <div class="notice__file-list">
+          <a *ngFor="let url of n.filesUrls" class="notice__file" [href]="url" target="_blank" rel="noopener">
+            <i class="bi bi-paperclip" aria-hidden="true"></i>
+            <span>{{ url | attachemntName }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice__footer">
+      <div class="notice__nav" *ngIf="notices.length > 1">
+        <button type="button" class="notice__nav-btn" (click)="prev()" [disabled]="index === 0"
+          [attr.aria-label]="'NEDSS.ANNOUNCEMENTS.NOTICE_PREV' | translate">
+          <i class="bi" [ngClass]="lang === 'ar' ? 'bi-chevron-right' : 'bi-chevron-left'" aria-hidden="true"></i>
+        </button>
+        <span *ngFor="let x of notices; let i = index" class="notice__dot" [class.notice__dot--active]="i === index"
+          (click)="goTo(i)"></span>
+        <button type="button" class="notice__nav-btn" (click)="next()" [disabled]="index === notices.length - 1"
+          [attr.aria-label]="'NEDSS.ANNOUNCEMENTS.NOTICE_NEXT' | translate">
+          <i class="bi" [ngClass]="lang === 'ar' ? 'bi-chevron-left' : 'bi-chevron-right'" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="notice__actions">
+        <button type="button" class="notice__later" (click)="later()">
+          {{ "NEDSS.ANNOUNCEMENTS.NOTICE_LATER" | translate }}
+        </button>
+        <button type="button" class="notice__ack" (click)="acknowledge()" [disabled]="acknowledging">
+          <i class="bi bi-check2-circle" aria-hidden="true"></i>
+          {{ "NEDSS.ANNOUNCEMENTS.NOTICE_ACK" | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</p-dialog>

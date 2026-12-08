@@ -64,6 +64,7 @@ export const DATE_FORMATS = {
   },
 };
 import { ImageCropperDialogComponent } from 'src/app/core/components/image-cropper-dialog/image-cropper-dialog.component';
+import { NoticePopupComponent } from 'src/app/core/components/notice-popup/notice-popup.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -76,6 +77,7 @@ import { ImageCropperDialogComponent } from 'src/app/core/components/image-cropp
   ],
   imports: [
     ImageCropperDialogComponent,
+    NoticePopupComponent,
     NgbAccordionModule,
     BrowserModule,
     BrowserAnimationsModule,

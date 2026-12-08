@@ -64,6 +64,8 @@ export class AnnouncementsComponent implements OnInit {
     pageIndex: 0
   }
   oldFiles: any[] = [];
+  readonly noticeType = 6;
+  readonly today = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
   constructor(private announcementService: AnnouncmentServiceService,
     private exportService: ExportService, private translate: TranslateService,
     private userMsg: UserMessageService, private attahcmentService: AttachemntApiService, private http: HttpClient) {
@@ -75,6 +77,7 @@ export class AnnouncementsComponent implements OnInit {
       body: new FormControl(),
       subjectType: new FormControl(),
       subjectTypeOther: new FormControl(),
+      expireDateTime: new FormControl(),
       id: new FormControl(),
 
     })
@@ -144,7 +147,11 @@ export class AnnouncementsComponent implements OnInit {
           files_result = res?.data;
         }
       }
-      let obj = { ...this.addAnounceForm.value, filesUrls: [...this.oldFiles, ...files_result] }
+      let obj = {
+        ...this.addAnounceForm.value,
+        expireDateTime: this.addAnounceForm.value.subjectType == this.noticeType ? this.addAnounceForm.value.expireDateTime || null : null,
+        filesUrls: [...this.oldFiles, ...files_result]
+      }
       if (this.currentManualId != null) {
         this.addAnounceForm.value.id = this.currentManualId
         this.updateAnnouncement(obj);
@@ -228,6 +235,7 @@ export class AnnouncementsComponent implements OnInit {
       body: annon.body,
       subjectType: annon.subjectType,
       subjectTypeOther: annon.subjectTypeOther + "",
+      expireDateTime: annon.expireDateTime ? String(annon.expireDateTime).substring(0, 10) : null,
       id: annon.id
     })
     this.currentManualId = annon.id
@@ -242,7 +250,8 @@ export class AnnouncementsComponent implements OnInit {
   }
   typeChange() {
     this.addAnounceForm.patchValue({
-      subjectTypeOther: null
+      subjectTypeOther: null,
+      expireDateTime: null
     });
   }
 

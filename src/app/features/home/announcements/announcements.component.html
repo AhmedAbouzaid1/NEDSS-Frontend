@@ -79,6 +79,11 @@
                   (change)="typeChange()" />
                 {{ "NEDSS.ANNOUNCEMENTS.NOTES" | translate }}
               </label>
+              <label for="">
+                <input type="radio" name="subjectType" [value]="6" formControlName="subjectType"
+                  (change)="typeChange()" />
+                {{ "NEDSS.ANNOUNCEMENTS.NOTICE" | translate }}
+              </label>
               <label>
                 <input type="radio" name="subjectType" [value]="5" formControlName="subjectType" />
                 {{ "NEDSS.ANNOUNCEMENTS.OTHERS" | translate }}
@@ -95,6 +100,19 @@
             <small *ngIf="!isSubjectTypeValid" class="form-text text-danger mess-color">
               {{ "NEDSS.COMMON.FILEDREQUIRED" | translate }}
             </small>
+          </div>
+        </div>
+        <div class="col-12 mt-4" *ngIf="addAnounceForm.value.subjectType == noticeType">
+          <div class="notice-config">
+            <div class="notice-config__info">
+              <i class="bi bi-megaphone-fill" aria-hidden="true"></i>
+              <span>{{ "NEDSS.ANNOUNCEMENTS.NOTICE_HINT" | translate }}</span>
+            </div>
+            <div class="notice-config__date">
+              <label class="fwb">{{ "NEDSS.ANNOUNCEMENTS.NOTICE_EXPIRE" | translate }}</label>
+              <app-date-field formControlName="expireDateTime" [min]="today" max="2100-12-31"></app-date-field>
+              <small class="form-text text-muted d-block">{{ "NEDSS.ANNOUNCEMENTS.NOTICE_EXPIRE_HINT" | translate }}</small>
+            </div>
           </div>
         </div>
         <div class="col-12 mt-5">
@@ -143,6 +161,7 @@
             <th>{{ "NEDSS.ANNOUNCEMENTS.SUBJECT_TITLE" | translate }}</th>
             <th>{{ "NEDSS.ANNOUNCEMENTS.DISCRIPTION" | translate }}</th>
             <th>{{ "NEDSS.ANNOUNCEMENTS.ATTACHES" | translate }}</th>
+            <th>{{ "NEDSS.ANNOUNCEMENTS.NOTICE_EXPIRE" | translate }}</th>
             <th class="exclude-pdf" *ngIf="isSuperAdminAndCentral">
               {{ "NEDSS.ANNOUNCEMENTS.ACTIONS" | translate }}
             </th>
@@ -150,7 +169,13 @@
         </thead>
         <tbody>
           <tr *ngFor="let annon of announcments">
-            <td>{{ annon.subjectTypeName }}</td>
+            <td>
+              <span *ngIf="annon.subjectType == noticeType" class="notice-badge">
+                <i class="bi bi-megaphone-fill" aria-hidden="true"></i>
+                {{ annon.subjectTypeName }}
+              </span>
+              <ng-container *ngIf="annon.subjectType != noticeType">{{ annon.subjectTypeName }}</ng-container>
+            </td>
             <td>{{ annon.subject }}</td>
             <td>{{ annon.body }}</td>
             <td class="mw_500">
@@ -161,6 +186,12 @@
                   <p>{{item | attachemntName}}</p>
                 </a>
               </div>
+            </td>
+            <td>
+              <ng-container *ngIf="annon.subjectType == noticeType">
+                <span *ngIf="annon.expireDateTime">{{ annon.expireDateTime | date: 'dd/MM/yyyy' }}</span>
+                <span *ngIf="!annon.expireDateTime" class="text-muted">{{ "NEDSS.ANNOUNCEMENTS.NOTICE_NO_EXPIRE" | translate }}</span>
+              </ng-container>
             </td>
             <td *ngIf="isSuperAdminAndCentral" class="exclude-pdf mw-xc">
               <a appWriteAction (click)="EditAnnoun(annon)" class="text-primary pi pi-pencil px-3"></a>
