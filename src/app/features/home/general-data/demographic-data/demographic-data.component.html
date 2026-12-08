@@ -344,12 +344,12 @@
           </label>
           <input type="text" name="workAddress" [(ngModel)]="patient.workAddress" #workAddress="ngModel" pInputText
             (blur)="
-              generalDataService.isAdressValid =
-                generalDataService.validateAddress(patient.workAddress, false)
+              generalDataService.isWorkAddressValid =
+                generalDataService.validateWorkAddress(patient.workAddress)
             " class="w-100" />
         </div>
-        <small *ngIf="generalDataService.showValidationErrors && !generalDataService.isAdressValid" class="form-text text-danger mess-color">
-          {{ generalDataService.addressValidationMessage | translate }}
+        <small *ngIf="!generalDataService.isWorkAddressValid" class="form-text text-danger mess-color">
+          {{ "NEDSS.LAB_VIEW.ADD_PATIENT.INVALID_Address" | translate }}
         </small>
       </div>
 

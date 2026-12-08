@@ -570,6 +570,7 @@ export class GeneralDataService {
     this.isHomeCityValid = true;
     this.isHomeHealthOfficeIdValid = true;
     this.isAdressValid = true;
+    this.isWorkAddressValid = true;
     this.isFeverDurationValid = true;
     this.isFeverDateValid = true;
     this.isFeverMaxTemperatureValid = true;
@@ -882,6 +883,7 @@ export class GeneralDataService {
   isHomeCityValid: boolean = true;
   isHomeHealthOfficeIdValid: boolean = true;
   isAdressValid: boolean = true;
+  isWorkAddressValid: boolean = true;
 
   addressValidationMessage: string;
   notesValidationMessage: string;
@@ -927,6 +929,11 @@ export class GeneralDataService {
       }
     }
     return true;
+  }
+
+  validateWorkAddress(value): boolean {
+    if (value == null || String(value).trim() === '') return true;
+    return new RegExp('^(?![0-9]+$).{5,100}$').test(value);
   }
 
   validateNotes(notes, isRequired): boolean {
