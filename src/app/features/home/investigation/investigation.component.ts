@@ -197,12 +197,15 @@ export class InvestigationComponent implements OnInit {
       .get('NEDSS.INVESTIGATIONS.ITEM_INVESTIGATIONS')
       .subscribe((res) => (this.screenName = res));
 
+    const scopeSuffix = this.levelId == 4 ? '_ADMIN' : this.levelId == 8 ? '_SOURCE' : '';
+    const insideKey = `NEDSS.INVESTIGATIONS.REPORTING_SCOPE_INSIDE${scopeSuffix}`;
+    const outsideKey = `NEDSS.INVESTIGATIONS.REPORTING_SCOPE_OUTSIDE${scopeSuffix}`;
     this.translateService
-      .get(['NEDSS.INVESTIGATIONS.REPORTING_SCOPE_INSIDE', 'NEDSS.INVESTIGATIONS.REPORTING_SCOPE_OUTSIDE'])
+      .get([insideKey, outsideKey])
       .subscribe((res) => {
         this.reportingScopes = [
-          { id: 1, label: res['NEDSS.INVESTIGATIONS.REPORTING_SCOPE_INSIDE'] },
-          { id: 2, label: res['NEDSS.INVESTIGATIONS.REPORTING_SCOPE_OUTSIDE'] },
+          { id: 1, label: res[insideKey] },
+          { id: 2, label: res[outsideKey] },
         ];
       });
 

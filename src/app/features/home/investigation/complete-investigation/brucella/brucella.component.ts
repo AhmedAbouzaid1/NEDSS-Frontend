@@ -117,7 +117,7 @@ export class BrucellaComponent implements OnInit {
   casesSameSymptoms = AnswerOptions;
   antibioticsBeforeReport = AnswerOptions;
   healthFacilitiesBeforeReport = AnswerOptions;
-  private readonly freeTextControls = ['labName', 'labPlace', 'exposureDetails', 'antibioticsNames', 'healthFacilitiesDetails'];
+  private readonly freeTextControls = ['labName', 'labPlace', 'exposureDetails', 'antibioticsNames'];
   consumingUnpasteurizedDairy = AnswerOptions;
   veterinarianInformed = AnswerOptions;
   Places = place;
@@ -169,7 +169,7 @@ export class BrucellaComponent implements OnInit {
       antibioticsBeforeReport: new FormControl(),
       antibioticsNames: new FormControl(),
       healthFacilitiesBeforeReport: new FormControl(),
-      healthFacilitiesDetails: new FormControl(),
+      healthFacilityVisits: new FormArray([]),
       casesSameSymptoms: new FormControl(),
       placeOrLab: new FormControl(),
       patientID: new FormControl(this.currentId),
@@ -178,6 +178,51 @@ export class BrucellaComponent implements OnInit {
 
     //this.brucellaData.controls['completePercentage'].disable();
     //this.controlsCount = this.calculateCompletePercentage();
+
+    this.brucellaData.get('healthFacilitiesBeforeReport').valueChanges.subscribe(value => {
+      if (value == 1) {
+        if (this.healthFacilityVisitRows.length === 0) {
+          this.healthFacilityVisitRows.push(this.createHealthFacilityVisitRow());
+        }
+      } else if (this.healthFacilityVisitRows.length > 0) {
+        this.healthFacilityVisitRows.clear();
+      }
+      this.calculateCompletionPercentage();
+    });
+  }
+
+  get healthFacilityVisitRows(): FormArray {
+    return this.brucellaData.get('healthFacilityVisits') as FormArray;
+  }
+
+  createHealthFacilityVisitRow(data?: any): FormGroup {
+    const visitDate = data?.visitDate ?? data?.VisitDate;
+    return new FormGroup({
+      healthFacilityName: new FormControl(data?.healthFacilityName ?? data?.HealthFacilityName ?? null),
+      visitDate: new FormControl(visitDate ? String(visitDate).substring(0, 10) : null),
+      notes: new FormControl(data?.notes ?? data?.Notes ?? null),
+    });
+  }
+
+  addHealthFacilityVisitRow(): void {
+    this.healthFacilityVisitRows.push(this.createHealthFacilityVisitRow());
+    this.calculateCompletionPercentage();
+  }
+
+  removeHealthFacilityVisitRow(index: number): void {
+    this.healthFacilityVisitRows.removeAt(index);
+    this.calculateCompletionPercentage();
+  }
+
+  private patchHealthFacilityVisits(v: any): void {
+    const rows = this.healthFacilityVisitRows;
+    rows.clear();
+    const list = v?.healthFacilityVisits ?? v?.HealthFacilityVisits ?? [];
+    if (list.length > 0) {
+      list.forEach((item: any) => rows.push(this.createHealthFacilityVisitRow(item)));
+    } else if (this.brucellaData.get('healthFacilitiesBeforeReport').value == 1) {
+      rows.push(this.createHealthFacilityVisitRow());
+    }
   }
 
   ngOnInit() {
@@ -209,6 +254,7 @@ export class BrucellaComponent implements OnInit {
           // if (v.sampleResultDay7 == null) { v.sampleResultDay7 = 2; }
           // if (v.sampleResultDay14 == null) { v.sampleResultDay14 = 2; }
           this.brucellaData.patchValue(res.data);
+          this.patchHealthFacilityVisits(res.data);
           this.oldFiles = res?.data?.filesUrls ? [...res.data.filesUrls] : [];
           //this.controlsCount = this.calculateCompletePercentage();
           //this.brucellaData.value.completePercentage = this.controlsCount;
@@ -316,7 +362,7 @@ export class BrucellaComponent implements OnInit {
       else if (typeof value.value === 'boolean'){
         value.value.toString();
       }
-      else if (value.value != null && !isNaN(+value.value) && typeof value.value !== 'boolean' && !this.freeTextControls.includes(key)) {
+      else if (value.value != null && !Array.isArray(value.value) && !isNaN(+value.value) && typeof value.value !== 'boolean' && !this.freeTextControls.includes(key)) {
         value.setValue(parseInt(value.value.toString()));
       }
     });
@@ -353,7 +399,14 @@ export class BrucellaComponent implements OnInit {
         return;
       }
     }
-    let payload = { ...this.brucellaData.value, filesUrls: [...this.oldFiles, ...files_result] };
+    const healthFacilityVisits = (this.brucellaData.value.healthFacilityVisits || [])
+      .filter((r: any) => r.healthFacilityName || r.visitDate || r.notes)
+      .map((r: any) => ({
+        healthFacilityName: r.healthFacilityName || null,
+        visitDate: r.visitDate || null,
+        notes: r.notes || null,
+      }));
+    let payload = { ...this.brucellaData.value, healthFacilityVisits, filesUrls: [...this.oldFiles, ...files_result] };
 
     if (this.brucellaData.value.id != null) {
       this.investigationService.updateBrucella(payload).subscribe(
@@ -419,7 +472,14 @@ export class BrucellaComponent implements OnInit {
         this.allControllesCount = totalFields;
     
         Object.keys(data).forEach((key) => {
-            if (!excludedFields.includes(key) && data[key] !== null && data[key] !== '') {
+            if (excludedFields.includes(key)) {
+                return;
+            }
+            if (Array.isArray(data[key])) {
+                if (data[key].some((r: any) => r && Object.values(r).some(x => x !== null && x !== ''))) {
+                    this.allFilledControlsCount++;
+                }
+            } else if (data[key] !== null && data[key] !== '') {
                 this.allFilledControlsCount++;
             }
         });

@@ -189,11 +189,36 @@
           </select>
         </div>
       </div>
-      <div class="col-lg-6 inv-field-cell" [appShowIf]="brucellaData.get('healthFacilitiesBeforeReport')?.value == 1">
-        <div class="form-group">
-          <label for="">{{ "NEDSS.COMPLETE_INVESTEGATION.BRUCELLA.IF_YES_HEALTH_FACILITIES_DETAILS" | translate }}</label>
-          <input type="text" maxlength="500" class="form-control" (blur)="calculateCompletionPercentage()" name="healthFacilitiesDetails"
-            formControlName="healthFacilitiesDetails" />
+      <div class="col-12" *ngIf="brucellaData.get('healthFacilitiesBeforeReport')?.value == 1">
+        <div formArrayName="healthFacilityVisits" class="brucella-table-block">
+          <div class="table-responsive">
+            <table class="table table-bordered mb-2 brucella-table">
+              <thead>
+                <tr>
+                  <th>{{ "NEDSS.COMPLETE_INVESTEGATION.BRUCELLA.FACILITY_NAME" | translate }}</th>
+                  <th>{{ "NEDSS.COMPLETE_INVESTEGATION.BRUCELLA.VISIT_DATE" | translate }}</th>
+                  <th>{{ "NEDSS.COMPLETE_INVESTEGATION.BRUCELLA.NOTES" | translate }}</th>
+                  <th class="brucella-table__actions">#</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of healthFacilityVisitRows.controls; let idx = index" [formGroupName]="idx">
+                  <td><input formControlName="healthFacilityName" type="text" maxlength="500" class="form-control"
+                      (blur)="calculateCompletionPercentage()" /></td>
+                  <td><app-date-field formControlName="visitDate" (blurred)="calculateCompletionPercentage()"></app-date-field></td>
+                  <td><input formControlName="notes" type="text" maxlength="500" class="form-control"
+                      (blur)="calculateCompletionPercentage()" /></td>
+                  <td class="brucella-table__actions">
+                    <button type="button" class="btn btn-danger" (click)="removeHealthFacilityVisitRow(idx)">
+                      <i class="fa fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="btn fw-bold px-4 text-white brucella-table__add"
+            (click)="addHealthFacilityVisitRow()">{{ "NEDSS.COMPLETE_INVESTEGATION.BRUCELLA.ADD_ROW" | translate }}</button>
         </div>
       </div>
       <div class="col-lg-6 inv-field-cell">

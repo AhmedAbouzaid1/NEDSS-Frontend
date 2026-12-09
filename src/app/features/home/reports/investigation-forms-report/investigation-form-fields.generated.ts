@@ -4449,9 +4449,37 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       "optionsRef": "AnswerOptions"
     },
     {
-      "key": "healthFacilitiesDetails",
+      "key": "healthFacilityVisits",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.BRUCELLA.IF_YES_HEALTH_FACILITIES_DETAILS"
+        "NEDSS.COMPLETE_INVESTEGATION.Risk_Factors"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.Risk_Factors"
+      ],
+      "array": true
+    },
+    {
+      "key": "healthFacilityName",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.BRUCELLA.FACILITY_NAME"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.Risk_Factors"
+      ]
+    },
+    {
+      "key": "visitDate",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.BRUCELLA.VISIT_DATE"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.Risk_Factors"
+      ]
+    },
+    {
+      "key": "notes",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.BRUCELLA.NOTES"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.Risk_Factors"
