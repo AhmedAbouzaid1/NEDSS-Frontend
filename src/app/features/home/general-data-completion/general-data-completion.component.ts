@@ -227,7 +227,7 @@ export class GeneralDataCompletionComponent {
           isNullMobile: true,
           isNullGetSampleDate: true,
           isNullHospitalEntryDate: true,
-          isNullTestResult: true,
+          isNullTestResult: false,
           isNullPatientJobId: true,
           isNullTestResultDate: true,
           isNullHospitalLeaveDate: true,
@@ -582,6 +582,27 @@ export class GeneralDataCompletionComponent {
     }
   }
   showCheckbox = false;
+  resultsLabMode = false;
+
+  onTestResultToggled() {
+    const f = this.generalDataCompletionFilter;
+    if (f.isNullTestResult) {
+      f.isNullNationalIdOrPassport = false;
+      f.isNullMaritalStatusId = false;
+      f.isNullInfectionDate = false;
+      f.isNullTestCheck = false;
+      f.isNullMobile = false;
+      f.isNullGetSampleDate = false;
+      f.isNullHospitalEntryDate = false;
+      f.isNullPatientJobId = false;
+      f.isNullTestResultDate = false;
+      f.isNullHospitalLeaveDate = false;
+      f.isNullLivingAddress = false;
+      f.isNullDiseaseSeverity = false;
+      f.isNullFinalResult = false;
+    }
+    this.complete();
+  }
 
   showCheckboxes() {
     this.showCheckbox = !this.showCheckbox;
@@ -598,6 +619,7 @@ export class GeneralDataCompletionComponent {
         (result: any) => {
           this.loadError = false;
           if (result != null && result != undefined) {
+            this.resultsLabMode = dts.isNullTestResult === true;
             this.generalDataCompletions = result?.data ?? [];
             if (
               this.generalDataCompletions != undefined &&
@@ -721,9 +743,11 @@ export class GeneralDataCompletionComponent {
 
   getById(id: number) {
     const url = this.router.serializeUrl(
-      this.router.createUrlTree(['/home/general-data'], {
-        queryParams: { pid: id },
-      })
+      this.resultsLabMode
+        ? this.router.createUrlTree(['/home/add-checks', id])
+        : this.router.createUrlTree(['/home/general-data'], {
+            queryParams: { pid: id },
+          })
     );
     window.open(this.location.prepareExternalUrl(url), '_blank');
   }
