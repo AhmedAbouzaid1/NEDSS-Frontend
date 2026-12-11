@@ -55,6 +55,7 @@ export class DiseaseSpecialSymptomsComponent {
   isEdit: boolean = false;
 
   @ViewChild('searchInput', { static: true }) searchInput!: ElementRef;
+  @ViewChild('diseaseFieldForm') diseaseFieldNgForm?: NgForm;
   currentLang: string = 'ar';
   diseaseGroupQuestionTypeList = DiseaseGroupQuestionTypeList;
 
@@ -127,10 +128,8 @@ export class DiseaseSpecialSymptomsComponent {
   onDiseaseChange($event: any) {
     this.diseaseSelected = $event.value;
     this.getFields();
-    this.diseasesFieldForm = {};
-    this.isListShow = false;
     this.isEdit = false;
-    this.diseasesFieldForm.diseaseGroupId = this.diseaseSelected;
+    this.clearFieldForm();
   }
 
   getFields() {
@@ -243,8 +242,7 @@ export class DiseaseSpecialSymptomsComponent {
       (result: any) => {
         this.userMsg.success("");
         this.getFields();
-        this.diseasesFieldForm = {};
-        this.diseasesFieldForm.diseaseGroupId = this.diseaseSelected;
+        this.clearFieldForm();
       },
       (error) => this.showSaveError(error, 'NEDSS.COMMON.failaddField')
     );
@@ -254,12 +252,19 @@ export class DiseaseSpecialSymptomsComponent {
       (result: any) => {
         this.userMsg.success("");
         this.getFields();
-        this.diseasesFieldForm = {};
         this.isEdit = false;
-        this.diseasesFieldForm.diseaseGroupId = this.diseaseSelected;
+        this.clearFieldForm();
       },
       (error) => this.showSaveError(error, 'NEDSS.COMMON.faileditField')
     );
+  }
+  private clearFieldForm() {
+    this.diseaseFieldNgForm?.resetForm();
+    this.diseasesFieldForm = { diseaseGroupId: this.diseaseSelected };
+    this.isListShow = false;
+    this.resetRepeaterFields();
+    this.isEditAnswer = false;
+    this.resetAnswersTable();
   }
   private showSaveError(error: any, fallbackKey: string) {
     const body = error?.error;

@@ -102,9 +102,21 @@ export class RabiesComponent implements OnInit {
   };
 
   readonly serumTypes = [
+    { value: '3', key: 'SERUM_TYPE_IMMUNOGLOBULIN' },
+    { value: '4', key: 'SERUM_TYPE_RABISHIELD' },
+    { value: '5', key: 'SERUM_TYPE_TONYRAB' },
+  ];
+
+  private readonly legacySerumTypes = [
     { value: '1', key: 'SERUM_TYPE_HUMAN' },
     { value: '2', key: 'SERUM_TYPE_EQUINE' },
   ];
+
+  get serumTypeOptions() {
+    const current = String(this.rabiesForm?.get('serumType')?.value ?? '');
+    const legacy = this.legacySerumTypes.find((t) => t.value === current);
+    return legacy ? [...this.serumTypes, legacy] : this.serumTypes;
+  }
 
   private restoreIncidentAdminId: number | null = null;
   private restoreIncidentOfficeId: number | null = null;

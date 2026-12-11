@@ -86,7 +86,14 @@
                                         <label for="">
                                             {{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ANIMAL_TYPE" | translate }}
                                         </label>
-                                        <input formControlName="followD1MixingType" type="text" class="form-control">
+                                        <select formControlName="followD1MixingType" class="form-control">
+                                            <option value="1">{{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ANIMAL_BUFFALO" | translate }}</option>
+                                            <option value="2">{{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ANIMAL_COWS" | translate }}</option>
+                                            <option value="3">{{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ANIMAL_SHEEP" | translate }}</option>
+                                            <option value="4">{{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ANIMAL_GOATS" | translate }}</option>
+                                            <option value="5">{{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ANIMAL_CAMELS" | translate }}</option>
+                                            <option *ngIf="legacyAnimalType as legacy" [value]="legacy">{{ legacy }}</option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>
@@ -193,6 +200,99 @@
                                 </div>
                             </div>
                         </div>
+
+                        <div class="col-12 card card-body bg-dark-mode rounded-2 mx-2 mb-4 card-alt">
+                            <div class="row">
+                                <div class="col-12 title fs-6 fwb"><i class="bi bi-globe inv-heading-icon" aria-hidden="true"></i>
+                                    {{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.TRAVEL_AND_FACILITIES" | translate }}
+                                </div>
+                                <div class="col-lg-6 inv-field-cell">
+                                    <div class="form-group">
+                                        <label for="">
+                                            {{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.FROM_ENDEMIC_COUNTRY" | translate }}
+                                        </label>
+                                        <select formControlName="fromEndemicCountry" class="form-control">
+                                            <option value="1">{{ "NEDSS.COMMON.YES" | translate }}</option>
+                                            <option value="2">{{ "NEDSS.COMMON.NO" | translate }}</option>
+                                            <option value="3">{{ "NEDSS.REPORTS.UnKnown" | translate }}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 inv-field-cell" [appShowIf]="riftValley.get('fromEndemicCountry')?.value == 1">
+                                    <div class="form-group">
+                                        <label for="">
+                                            {{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ENDEMIC_COUNTRY_NAME" | translate }}
+                                        </label>
+                                        <input formControlName="endemicCountryName" type="text" maxlength="200" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 inv-field-cell" [appShowIf]="riftValley.get('fromEndemicCountry')?.value == 1">
+                                    <div class="form-group">
+                                        <label for="">
+                                            {{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ENDEMIC_COUNTRY_ARRIVAL_DATE" | translate }}
+                                        </label>
+                                        <app-date-field formControlName="endemicCountryArrivalDate"></app-date-field>
+                                    </div>
+                                </div>
+                                <div class="col-12"></div>
+                                <div class="col-lg-6 inv-field-cell">
+                                    <div class="form-group">
+                                        <label for="">
+                                            {{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.HEALTH_FACILITIES_BEFORE_REPORT" | translate }}
+                                        </label>
+                                        <select formControlName="healthFacilitiesBeforeReport" class="form-control">
+                                            <option value="1">{{ "NEDSS.COMMON.YES" | translate }}</option>
+                                            <option value="2">{{ "NEDSS.COMMON.NO" | translate }}</option>
+                                            <option value="3">{{ "NEDSS.REPORTS.UnKnown" | translate }}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-12" *ngIf="riftValley.get('healthFacilitiesBeforeReport')?.value == 1">
+                                    <label class="form-group">
+                                        {{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.HEALTH_FACILITIES_DETAILS" | translate }}
+                                    </label>
+                                    <div formArrayName="healthFacilityVisits" class="rift-table-block">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered mb-2 rift-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>{{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.FACILITY_NAME" | translate }}</th>
+                                                        <th>{{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.VISIT_DATE" | translate }}</th>
+                                                        <th>{{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.NOTES" | translate }}</th>
+                                                        <th class="rift-table__actions">#</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let row of healthFacilityVisitRows.controls; let idx = index" [formGroupName]="idx">
+                                                        <td><input formControlName="healthFacilityName" type="text" maxlength="500" class="form-control" /></td>
+                                                        <td><app-date-field formControlName="visitDate"></app-date-field></td>
+                                                        <td><input formControlName="notes" type="text" maxlength="500" class="form-control" /></td>
+                                                        <td class="rift-table__actions">
+                                                            <button type="button" class="btn btn-danger" (click)="removeHealthFacilityVisitRow(idx)">
+                                                                <i class="fa fa-trash"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <button type="button" class="btn fw-bold px-4 text-white rift-table__add"
+                                            (click)="addHealthFacilityVisitRow()">{{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ADD_ROW" | translate }}</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 card card-body bg-dark-mode rounded-2 mx-2 mb-4 card-alt">
+                            <div class="row">
+                                <div class="col-12 title fs-6 fwb"><i class="bi bi-paperclip inv-heading-icon" aria-hidden="true"></i>
+                                    {{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ATTACHMENTS" | translate }}
+                                </div>
+                                <div class="col-lg-6 inv-field-cell">
+                                    <ng-container *ngTemplateOutlet="attachmentBlock; context: { group: bittenPersonsAttachments, label: 'BITTEN_PERSONS_LIST_UPLOAD_BTN', title: 'BITTEN_PERSONS_LIST_AND_ATTACH' }"></ng-container>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="card-footer text-start">
@@ -205,9 +305,9 @@
     </div>
 </form>
 
-<ng-template #attachmentBlock let-group="group" let-label="label">
+<ng-template #attachmentBlock let-group="group" let-label="label" let-title="title">
     <div class="form-group">
-        <label for="">{{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.IF_YES_ATTACH" | translate }}</label>
+        <label for="">{{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY." + (title || "IF_YES_ATTACH") | translate }}</label>
         <button type="button" (click)="fileInput.click()" class="rift-attach-upload-btn mb-2">
             {{ "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY." + label | translate }}
         </button>

@@ -3258,8 +3258,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "name",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.CONTACT_NAME",
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.CONTACT_NAME"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.BLOODY_DIARRHEA.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -3269,8 +3268,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "age",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.AGE",
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.AGE"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.BLOODY_DIARRHEA.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -3280,8 +3278,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "telephone",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.PHONE_NUMBER",
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.PHONE_NUMBER"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.BLOODY_DIARRHEA.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -3291,8 +3288,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "contactType",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.CONTACT_TYPE",
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.CONTACT_TYPE"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.BLOODY_DIARRHEA.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -3303,8 +3299,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "relationship",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.RELATIONSHIP_TO_CASE",
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.RELATIONSHIP_TO_CASE"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.BLOODY_DIARRHEA.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -4655,7 +4650,8 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.CHOLERA.EPIDEMIOLOGICAL_INVESTIGATION",
         "NEDSS.COMPLETE_INVESTEGATION.CHOLERA.CONTACTS_FOLLOW_UP"
-      ]
+      ],
+      "optionsRef": "contactType"
     },
     {
       "key": "relationship",
@@ -5860,8 +5856,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "name",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.CONTACT_NAME",
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.CONTACT_NAME"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -5871,8 +5866,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "age",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.AGE",
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.AGE"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -5882,8 +5876,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "telephone",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.PHONE_NUMBER",
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.PHONE_NUMBER"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -5893,8 +5886,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "contactType",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.CONTACT_TYPE",
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.CONTACT_TYPE"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -5905,8 +5897,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "relationship",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.RELATIONSHIP_TO_CASE",
-        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.RELATIONSHIP_TO_CASE"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.DIARRHEA.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -6987,8 +6978,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "name",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.NAME",
-        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.NAME"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.TITLE"
@@ -6997,8 +6987,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "age",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.AGE",
-        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.AGE"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.TITLE"
@@ -7007,8 +6996,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "relationship",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.RELATIONSHIP",
-        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.RELATIONSHIP"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.TITLE"
@@ -7066,11 +7054,81 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       }
     },
     {
-      "key": "actionsTaken",
+      "key": "dose1",
       "label": [
         "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.VACCINATION_STATUS",
-        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.DOSE_2",
-        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.DOSE_1"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.TITLE"
+      ],
+      "options": {
+        "1": [
+          "NEDSS.COMMON.YES"
+        ],
+        "2": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "dose2",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.VACCINATION_STATUS",
+        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.DOSE_2"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.TITLE"
+      ],
+      "options": {
+        "1": [
+          "NEDSS.COMMON.YES"
+        ],
+        "2": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "dose3",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.VACCINATION_STATUS",
+        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.DOSE_3"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.TITLE"
+      ],
+      "options": {
+        "1": [
+          "NEDSS.COMMON.YES"
+        ],
+        "2": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "booster",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.VACCINATION_STATUS",
+        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.BOOSTER"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.TITLE"
+      ],
+      "options": {
+        "1": [
+          "NEDSS.COMMON.YES"
+        ],
+        "2": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "actionsTaken",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.ACTIONS_TAKEN"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.DIPHTHERIA_CONTACTS.TITLE"
@@ -9630,7 +9688,15 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "birthCertComplete",
@@ -9639,7 +9705,15 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "yes": [
+          "✓"
+        ],
+        "no": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "zeroStatus",
@@ -9649,7 +9723,18 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "(✓)"
+        ],
+        "3": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "zeroReview",
@@ -9659,7 +9744,15 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "bcgStatus",
@@ -9669,7 +9762,18 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "(✓)"
+        ],
+        "3": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "bcgReview",
@@ -9679,7 +9783,15 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "firstStatus",
@@ -9689,7 +9801,18 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "(✓)"
+        ],
+        "3": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "firstReview",
@@ -9699,7 +9822,15 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "secondStatus",
@@ -9709,7 +9840,18 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "(✓)"
+        ],
+        "3": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "secondReview",
@@ -9719,7 +9861,15 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "thirdStatus",
@@ -9729,7 +9879,18 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "(✓)"
+        ],
+        "3": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "thirdReview",
@@ -9739,7 +9900,15 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "fourthStatus",
@@ -9749,7 +9918,18 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "(✓)"
+        ],
+        "3": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "fourthReview",
@@ -9759,7 +9939,15 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "fifthStatus",
@@ -9769,7 +9957,18 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "(✓)"
+        ],
+        "3": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "fifthReview",
@@ -9779,7 +9978,15 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "boosterStatus",
@@ -9789,7 +9996,18 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "(✓)"
+        ],
+        "3": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "boosterReview",
@@ -9799,7 +10017,15 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "المسح الميداني - 30 طفل"
-      ]
+      ],
+      "options": {
+        "1": [
+          "✓"
+        ],
+        "2": [
+          "✗"
+        ]
+      }
     },
     {
       "key": "survey30ExecutorName",
@@ -15341,8 +15567,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "name",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.HEPATITIS_CONTACTS.CONTACT_NAME",
-        "NEDSS.COMPLETE_INVESTEGATION.HEPATITIS_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.HEPATITIS_CONTACTS.CONTACT_NAME"
       ],
       "section": [
         "التقصي الوبائي",
@@ -15352,8 +15577,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "age",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.HEPATITIS_CONTACTS.AGE",
-        "NEDSS.COMPLETE_INVESTEGATION.HEPATITIS_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.HEPATITIS_CONTACTS.AGE"
       ],
       "section": [
         "التقصي الوبائي",
@@ -15363,8 +15587,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "telephone",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.HEPATITIS_CONTACTS.PHONE_NUMBER",
-        "NEDSS.COMPLETE_INVESTEGATION.HEPATITIS_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.HEPATITIS_CONTACTS.PHONE_NUMBER"
       ],
       "section": [
         "التقصي الوبائي",
@@ -15385,8 +15608,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "relationship",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.HEPATITIS_CONTACTS.RELATIONSHIP_TO_CASE",
-        "NEDSS.COMPLETE_INVESTEGATION.HEPATITIS_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.HEPATITIS_CONTACTS.RELATIONSHIP_TO_CASE"
       ],
       "section": [
         "التقصي الوبائي",
@@ -16321,7 +16543,8 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.LEPER.CONTACTS_SECTION"
-      ]
+      ],
+      "optionsRef": "contactsBeenDosed"
     },
     {
       "key": "dateDoseContacts",
@@ -19652,8 +19875,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "name",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.BOTULISM_CONTACTS.CONTACT_NAME",
-        "NEDSS.COMPLETE_INVESTEGATION.BOTULISM_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.BOTULISM_CONTACTS.CONTACT_NAME"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -19663,8 +19885,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "age",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.BOTULISM_CONTACTS.AGE",
-        "NEDSS.COMPLETE_INVESTEGATION.BOTULISM_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.BOTULISM_CONTACTS.AGE"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -19674,8 +19895,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "telephone",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.BOTULISM_CONTACTS.PHONE_NUMBER",
-        "NEDSS.COMPLETE_INVESTEGATION.BOTULISM_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.BOTULISM_CONTACTS.PHONE_NUMBER"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -19703,8 +19923,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "relationship",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.BOTULISM_CONTACTS.RELATIONSHIP_TO_CASE",
-        "NEDSS.COMPLETE_INVESTEGATION.BOTULISM_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.BOTULISM_CONTACTS.RELATIONSHIP_TO_CASE"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -21815,7 +22034,51 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.Complete_Investigation.rabies.SURVEY_SECTION_TITLE"
-      ]
+      ],
+      "options": {
+        "1": [
+          "NEDSS.Complete_Investigation.rabies.ANIMAL_CAT"
+        ],
+        "2": [
+          "NEDSS.Complete_Investigation.rabies.ANIMAL_DOG"
+        ],
+        "3": [
+          "NEDSS.Complete_Investigation.rabies.ANIMAL_HORSE"
+        ],
+        "4": [
+          "NEDSS.Complete_Investigation.rabies.ANIMAL_CATTLE"
+        ],
+        "5": [
+          "NEDSS.Complete_Investigation.rabies.ANIMAL_DONKEY"
+        ],
+        "6": [
+          "NEDSS.Complete_Investigation.rabies.ANIMAL_RODENTS"
+        ],
+        "7": [
+          "NEDSS.Complete_Investigation.rabies.ANIMAL_FOX_WOLF"
+        ],
+        "8": [
+          "NEDSS.Complete_Investigation.rabies.ANIMAL_CAMEL"
+        ],
+        "9": [
+          "NEDSS.Complete_Investigation.rabies.ANIMAL_BAT"
+        ],
+        "10": [
+          "NEDSS.Complete_Investigation.rabies.ANIMAL_MONKEY"
+        ],
+        "11": [
+          "NEDSS.Complete_Investigation.rabies.ANIMAL_SUSPECTED_HUMAN"
+        ],
+        "12": [
+          "NEDSS.Complete_Investigation.rabies.ANIMAL_BIG_CATS"
+        ],
+        "13": [
+          "NEDSS.Complete_Investigation.rabies.ANIMAL_HEDGEHOG"
+        ],
+        "14": [
+          "NEDSS.Complete_Investigation.rabies.ANIMAL_OTHER"
+        ]
+      }
     },
     {
       "key": "kindOfAnimal",
@@ -21879,7 +22142,39 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.Complete_Investigation.rabies.BITE_TABLE_TITLE"
-      ]
+      ],
+      "options": {
+        "1": [
+          "NEDSS.Complete_Investigation.rabies.WOUND_LOC_RIGHT_HAND"
+        ],
+        "2": [
+          "NEDSS.Complete_Investigation.rabies.WOUND_LOC_LEFT_HAND"
+        ],
+        "3": [
+          "NEDSS.Complete_Investigation.rabies.WOUND_LOC_RIGHT_LEG"
+        ],
+        "4": [
+          "NEDSS.Complete_Investigation.rabies.WOUND_LOC_LEFT_LEG"
+        ],
+        "5": [
+          "NEDSS.Complete_Investigation.rabies.WOUND_LOC_HEAD"
+        ],
+        "6": [
+          "NEDSS.Complete_Investigation.rabies.WOUND_LOC_NECK"
+        ],
+        "7": [
+          "NEDSS.Complete_Investigation.rabies.WOUND_LOC_CHEST"
+        ],
+        "8": [
+          "NEDSS.Complete_Investigation.rabies.WOUND_LOC_ABDOMEN"
+        ],
+        "9": [
+          "NEDSS.Complete_Investigation.rabies.WOUND_LOC_BACK"
+        ],
+        "10": [
+          "NEDSS.Complete_Investigation.rabies.WOUND_LOC_GENITALS"
+        ]
+      }
     },
     {
       "key": "woundType",
@@ -21888,7 +22183,18 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.Complete_Investigation.rabies.BITE_TABLE_TITLE"
-      ]
+      ],
+      "options": {
+        "1": [
+          "NEDSS.Complete_Investigation.rabies.WOUND_TYPE_SCRATCH"
+        ],
+        "2": [
+          "NEDSS.Complete_Investigation.rabies.WOUND_TYPE_BITE"
+        ],
+        "3": [
+          "NEDSS.Complete_Investigation.rabies.WOUND_TYPE_MUCOUS"
+        ]
+      }
     },
     {
       "key": "biteDescription",
@@ -21897,7 +22203,30 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.Complete_Investigation.rabies.BITE_TABLE_TITLE"
-      ]
+      ],
+      "options": {
+        "1": [
+          "NEDSS.Complete_Investigation.rabies.BITE_DESC_SUPERFICIAL"
+        ],
+        "2": [
+          "NEDSS.Complete_Investigation.rabies.BITE_DESC_DEEP"
+        ],
+        "3": [
+          "NEDSS.Complete_Investigation.rabies.BITE_DESC_LACERATION"
+        ],
+        "5": [
+          "NEDSS.Complete_Investigation.rabies.WOUND_DESC_SCRATCH_BLEEDING"
+        ],
+        "6": [
+          "NEDSS.Complete_Investigation.rabies.WOUND_DESC_SCRATCH_NO_BLEEDING"
+        ],
+        "7": [
+          "NEDSS.Complete_Investigation.rabies.WOUND_TYPE_MUCOUS"
+        ],
+        "8": [
+          "NEDSS.Complete_Investigation.rabies.BITE_DESC_INCISED"
+        ]
+      }
     },
     {
       "key": "patientFacilityVisits",
@@ -22148,7 +22477,24 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.Complete_Investigation.rabies.PREVENTIVE_MEASURES_SECTION"
-      ]
+      ],
+      "options": {
+        "1": [
+          "NEDSS.Complete_Investigation.rabies.SERUM_TYPE_HUMAN"
+        ],
+        "2": [
+          "NEDSS.Complete_Investigation.rabies.SERUM_TYPE_EQUINE"
+        ],
+        "3": [
+          "NEDSS.Complete_Investigation.rabies.SERUM_TYPE_IMMUNOGLOBULIN"
+        ],
+        "4": [
+          "NEDSS.Complete_Investigation.rabies.SERUM_TYPE_RABISHIELD"
+        ],
+        "5": [
+          "NEDSS.Complete_Investigation.rabies.SERUM_TYPE_TONYRAB"
+        ]
+      }
     },
     {
       "key": "patientWeight",
@@ -22490,7 +22836,24 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.QUESTIONNAIRE",
         "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ANIMAL_EXPOSURE"
-      ]
+      ],
+      "options": {
+        "1": [
+          "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ANIMAL_BUFFALO"
+        ],
+        "2": [
+          "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ANIMAL_COWS"
+        ],
+        "3": [
+          "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ANIMAL_SHEEP"
+        ],
+        "4": [
+          "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ANIMAL_GOATS"
+        ],
+        "5": [
+          "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ANIMAL_CAMELS"
+        ]
+      }
     },
     {
       "key": "painEyeSocket",
@@ -22605,6 +22968,109 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.QUESTIONNAIRE",
         "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.PATIENT_HISTORY"
+      ]
+    },
+    {
+      "key": "fromEndemicCountry",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.FROM_ENDEMIC_COUNTRY"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.QUESTIONNAIRE",
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.TRAVEL_AND_FACILITIES"
+      ],
+      "options": {
+        "1": [
+          "NEDSS.COMMON.YES"
+        ],
+        "2": [
+          "NEDSS.COMMON.NO"
+        ],
+        "3": [
+          "NEDSS.REPORTS.UnKnown"
+        ]
+      }
+    },
+    {
+      "key": "endemicCountryName",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ENDEMIC_COUNTRY_NAME"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.QUESTIONNAIRE",
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.TRAVEL_AND_FACILITIES"
+      ]
+    },
+    {
+      "key": "endemicCountryArrivalDate",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.ENDEMIC_COUNTRY_ARRIVAL_DATE"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.QUESTIONNAIRE",
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.TRAVEL_AND_FACILITIES"
+      ]
+    },
+    {
+      "key": "healthFacilitiesBeforeReport",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.HEALTH_FACILITIES_BEFORE_REPORT"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.QUESTIONNAIRE",
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.TRAVEL_AND_FACILITIES"
+      ],
+      "options": {
+        "1": [
+          "NEDSS.COMMON.YES"
+        ],
+        "2": [
+          "NEDSS.COMMON.NO"
+        ],
+        "3": [
+          "NEDSS.REPORTS.UnKnown"
+        ]
+      }
+    },
+    {
+      "key": "healthFacilityVisits",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.TRAVEL_AND_FACILITIES"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.QUESTIONNAIRE",
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.TRAVEL_AND_FACILITIES"
+      ],
+      "array": true
+    },
+    {
+      "key": "healthFacilityName",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.FACILITY_NAME"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.QUESTIONNAIRE",
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.TRAVEL_AND_FACILITIES"
+      ]
+    },
+    {
+      "key": "visitDate",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.VISIT_DATE"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.QUESTIONNAIRE",
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.TRAVEL_AND_FACILITIES"
+      ]
+    },
+    {
+      "key": "notes",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.NOTES"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.QUESTIONNAIRE",
+        "NEDSS.COMPLETE_INVESTEGATION.RIFT_VALLEY.TRAVEL_AND_FACILITIES"
       ]
     }
   ],
@@ -24031,7 +24497,39 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.TUBERCULOSIS.CLINICAL_CONDITION_TITLE"
-      ]
+      ],
+      "options": {
+        "1": [
+          "NEDSS.COMPLETE_INVESTEGATION.TUBERCULOSIS.TYPE_PULMONARY"
+        ],
+        "2": [
+          "NEDSS.COMPLETE_INVESTEGATION.TUBERCULOSIS.TYPE_EXTRAPULMONARY"
+        ],
+        "3": [
+          "NEDSS.COMPLETE_INVESTEGATION.TUBERCULOSIS.TYPE_PLEURAL_EFFUSION"
+        ],
+        "4": [
+          "NEDSS.COMPLETE_INVESTEGATION.TUBERCULOSIS.TYPE_LYMPH_NODES"
+        ],
+        "5": [
+          "NEDSS.COMPLETE_INVESTEGATION.TUBERCULOSIS.TYPE_URINARY"
+        ],
+        "6": [
+          "NEDSS.COMPLETE_INVESTEGATION.TUBERCULOSIS.TYPE_BONE"
+        ],
+        "7": [
+          "NEDSS.COMPLETE_INVESTEGATION.TUBERCULOSIS.TYPE_MENINGEAL"
+        ],
+        "8": [
+          "NEDSS.COMPLETE_INVESTEGATION.TUBERCULOSIS.TYPE_INTESTINAL"
+        ],
+        "9": [
+          "NEDSS.COMPLETE_INVESTEGATION.TUBERCULOSIS.TYPE_GENITAL"
+        ],
+        "10": [
+          "NEDSS.COMPLETE_INVESTEGATION.TUBERCULOSIS.TYPE_OTHER"
+        ]
+      }
     },
     {
       "key": "anotherCaseTuberculosis",
@@ -24147,7 +24645,21 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.TUBERCULOSIS.CLINICAL_CONDITION_TITLE"
-      ]
+      ],
+      "options": {
+        "1": [
+          "NEDSS.COMPLETE_INVESTEGATION.TUBERCULOSIS.TREATMENT_INH"
+        ],
+        "2": [
+          "NEDSS.COMPLETE_INVESTEGATION.TUBERCULOSIS.TREATMENT_RIFAMPICIN"
+        ],
+        "3": [
+          "NEDSS.COMPLETE_INVESTEGATION.TUBERCULOSIS.TREATMENT_PZA"
+        ],
+        "4": [
+          "NEDSS.COMPLETE_INVESTEGATION.TUBERCULOSIS.TREATMENT_ETHAMBUTOL"
+        ]
+      }
     },
     {
       "key": "treatmentStartDate",
@@ -24521,8 +25033,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "name",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.TYPHOID_CONTACTS.CONTACT_NAME",
-        "NEDSS.COMPLETE_INVESTEGATION.TYPHOID_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.TYPHOID_CONTACTS.CONTACT_NAME"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.TYPHOID.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -24532,8 +25043,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "age",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.TYPHOID_CONTACTS.AGE",
-        "NEDSS.COMPLETE_INVESTEGATION.TYPHOID_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.TYPHOID_CONTACTS.AGE"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.TYPHOID.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -24543,8 +25053,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "telephone",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.TYPHOID_CONTACTS.PHONE_NUMBER",
-        "NEDSS.COMPLETE_INVESTEGATION.TYPHOID_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.TYPHOID_CONTACTS.PHONE_NUMBER"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.TYPHOID.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -24565,8 +25074,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "relationship",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.TYPHOID_CONTACTS.RELATIONSHIP_TO_CASE",
-        "NEDSS.COMPLETE_INVESTEGATION.TYPHOID_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.TYPHOID_CONTACTS.RELATIONSHIP_TO_CASE"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.TYPHOID.EPIDEMIOLOGICAL_INVESTIGATION",
@@ -25690,8 +26198,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "name",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.NAME",
-        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.NAME"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.TITLE"
@@ -25700,8 +26207,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "age",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.AGE",
-        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.AGE"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.TITLE"
@@ -25710,8 +26216,7 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
     {
       "key": "relationship",
       "label": [
-        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.RELATIONSHIP",
-        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.RELATIONSHIP"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.TITLE"
@@ -25786,11 +26291,81 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       }
     },
     {
-      "key": "actionsTaken",
+      "key": "dose1",
       "label": [
         "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.VACCINATION_STATUS",
-        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.DOSE_2",
-        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.NO_CONTACTS"
+        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.DOSE_1"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.TITLE"
+      ],
+      "options": {
+        "1": [
+          "NEDSS.COMMON.YES"
+        ],
+        "2": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "dose2",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.VACCINATION_STATUS",
+        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.DOSE_2"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.TITLE"
+      ],
+      "options": {
+        "1": [
+          "NEDSS.COMMON.YES"
+        ],
+        "2": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "dose3",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.VACCINATION_STATUS",
+        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.DOSE_3"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.TITLE"
+      ],
+      "options": {
+        "1": [
+          "NEDSS.COMMON.YES"
+        ],
+        "2": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "booster",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.VACCINATION_STATUS",
+        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.BOOSTER"
+      ],
+      "section": [
+        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.TITLE"
+      ],
+      "options": {
+        "1": [
+          "NEDSS.COMMON.YES"
+        ],
+        "2": [
+          "NEDSS.COMMON.NO"
+        ]
+      }
+    },
+    {
+      "key": "actionsTaken",
+      "label": [
+        "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.ACTIONS_TAKEN"
       ],
       "section": [
         "NEDSS.COMPLETE_INVESTEGATION.WHOOPING_COUGH_CONTACTS.TITLE"
@@ -26008,7 +26583,24 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.EXTERNAL_LAB_TYPE_TITLE"
-      ]
+      ],
+      "options": {
+        "clear": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.APPEARANCE.clear"
+        ],
+        "turbid": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.APPEARANCE.turbid"
+        ],
+        "bloody": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.APPEARANCE.bloody"
+        ],
+        "hazy": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.APPEARANCE.hazy"
+        ],
+        "other": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.APPEARANCE.other"
+        ]
+      }
     },
     {
       "key": "lpNotDoneCause",
@@ -26017,7 +26609,30 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LP_NOT_DONE_TITLE"
-      ]
+      ],
+      "options": {
+        "coma": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LP_NOT_DONE_CAUSE.coma"
+        ],
+        "fail": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LP_NOT_DONE_CAUSE.fail"
+        ],
+        "badGeneralCondition": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LP_NOT_DONE_CAUSE.badGeneralCondition"
+        ],
+        "severeHeadache": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LP_NOT_DONE_CAUSE.severeHeadache"
+        ],
+        "obesity": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LP_NOT_DONE_CAUSE.obesity"
+        ],
+        "congenitalAnomalies": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LP_NOT_DONE_CAUSE.congenitalAnomalies"
+        ],
+        "other": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.LP_NOT_DONE_CAUSE.other"
+        ]
+      }
     },
     {
       "key": "lpNotDoneCauseOtherText",
@@ -26193,7 +26808,36 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GRAM_STAIN_RESULT_TITLE"
-      ]
+      ],
+      "options": {
+        "gmPositiveCocciClusters": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GRAM_STAIN.gmPositiveCocciClusters"
+        ],
+        "gmPositiveCocciPairs": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GRAM_STAIN.gmPositiveCocciPairs"
+        ],
+        "gmNegativeRods": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GRAM_STAIN.gmNegativeRods"
+        ],
+        "gmNegativeCocobacilli": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GRAM_STAIN.gmNegativeCocobacilli"
+        ],
+        "gmNegativeDiplococci": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GRAM_STAIN.gmNegativeDiplococci"
+        ],
+        "noOrganism": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GRAM_STAIN.noOrganism"
+        ],
+        "gmPositiveBuddingYeast": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GRAM_STAIN.gmPositiveBuddingYeast"
+        ],
+        "fungalHyphae": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GRAM_STAIN.fungalHyphae"
+        ],
+        "other": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.GRAM_STAIN.other"
+        ]
+      }
     },
     {
       "key": "gramStainOtherText",
@@ -26330,7 +26974,63 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CSF_CULTURE_TITLE"
-      ]
+      ],
+      "options": {
+        "pseudomonasAeruginosa": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.pseudomonasAeruginosa"
+        ],
+        "sAureus": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.sAureus"
+        ],
+        "hInfluenzae": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.hInfluenzae"
+        ],
+        "sPneumoniae": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.sPneumoniae"
+        ],
+        "nMeningitidis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.nMeningitidis"
+        ],
+        "listeriaMonocytogenes": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.listeriaMonocytogenes"
+        ],
+        "sAgalactiae": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.sAgalactiae"
+        ],
+        "salmonella": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.salmonella"
+        ],
+        "eColi": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.eColi"
+        ],
+        "klebsiella": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.klebsiella"
+        ],
+        "others": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.others"
+        ],
+        "cryptococcus": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.cryptococcus"
+        ],
+        "gmPositiveBuddingYeast": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.gmPositiveBuddingYeast"
+        ],
+        "fungalHyphae": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.fungalHyphae"
+        ],
+        "mrsa": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.mrsa"
+        ],
+        "acinetobacter": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.acinetobacter"
+        ],
+        "cons": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.cons"
+        ],
+        "noGrowth": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.noGrowth"
+        ]
+      }
     },
     {
       "key": "csfCultureOtherText",
@@ -26365,7 +27065,63 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.BLOOD_CULTURE_TITLE"
-      ]
+      ],
+      "options": {
+        "pseudomonasAeruginosa": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.pseudomonasAeruginosa"
+        ],
+        "sAureus": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.sAureus"
+        ],
+        "hInfluenzae": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.hInfluenzae"
+        ],
+        "sPneumoniae": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.sPneumoniae"
+        ],
+        "nMeningitidis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.nMeningitidis"
+        ],
+        "listeriaMonocytogenes": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.listeriaMonocytogenes"
+        ],
+        "sAgalactiae": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.sAgalactiae"
+        ],
+        "salmonella": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.salmonella"
+        ],
+        "eColi": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.eColi"
+        ],
+        "klebsiella": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.klebsiella"
+        ],
+        "others": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.others"
+        ],
+        "cryptococcus": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.cryptococcus"
+        ],
+        "gmPositiveBuddingYeast": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.gmPositiveBuddingYeast"
+        ],
+        "fungalHyphae": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.fungalHyphae"
+        ],
+        "mrsa": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.mrsa"
+        ],
+        "acinetobacter": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.acinetobacter"
+        ],
+        "cons": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.cons"
+        ],
+        "noGrowth": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.ORGANISMS.noGrowth"
+        ]
+      }
     },
     {
       "key": "bloodCultureOtherText",
@@ -26400,7 +27156,24 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PCR_RESULT_TITLE"
-      ]
+      ],
+      "options": {
+        "nMeningitidis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PCR_RESULT.nMeningitidis"
+        ],
+        "sPneumoniae": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PCR_RESULT.sPneumoniae"
+        ],
+        "hInfluenzae": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PCR_RESULT.hInfluenzae"
+        ],
+        "negative": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PCR_RESULT.negative"
+        ],
+        "other": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.PCR_RESULT.other"
+        ]
+      }
     },
     {
       "key": "pcrOtherText",
@@ -26435,7 +27208,54 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT_TITLE"
-      ]
+      ],
+      "options": {
+        "ebv": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT.ebv"
+        ],
+        "enterovirus": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT.enterovirus"
+        ],
+        "herpesSimplexVirus": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT.herpesSimplexVirus"
+        ],
+        "humanHerpesVirus": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT.humanHerpesVirus"
+        ],
+        "adenovirus": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT.adenovirus"
+        ],
+        "b19": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT.b19"
+        ],
+        "cytomegalovirus": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT.cytomegalovirus"
+        ],
+        "varicellaZosterVirus": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT.varicellaZosterVirus"
+        ],
+        "mumpsVirus": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT.mumpsVirus"
+        ],
+        "parechovirus": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT.parechovirus"
+        ],
+        "measles": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT.measles"
+        ],
+        "arbovirus": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT.arbovirus"
+        ],
+        "rubella": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT.rubella"
+        ],
+        "negative": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT.negative"
+        ],
+        "other": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.VIRAL_PCR_RESULT.other"
+        ]
+      }
     },
     {
       "key": "viralPcrOtherText",
@@ -26470,7 +27290,15 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CT_RESULT_TITLE"
-      ]
+      ],
+      "options": {
+        "probableEncephalitis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CT_RESULT.probableEncephalitis"
+        ],
+        "freeEncephalitis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.CT_RESULT.freeEncephalitis"
+        ]
+      }
     },
     {
       "key": "mriDone",
@@ -26496,7 +27324,15 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.MRI_RESULT_TITLE"
-      ]
+      ],
+      "options": {
+        "probableEncephalitis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.MRI_RESULT.probableEncephalitis"
+        ],
+        "freeEncephalitis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.MRI_RESULT.freeEncephalitis"
+        ]
+      }
     },
     {
       "key": "complicationsExist",
@@ -26531,7 +27367,48 @@ export const INVESTIGATION_FORM_FIELDS: Record<string, InvestigationFormField[]>
       ],
       "section": [
         "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS_TITLE"
-      ]
+      ],
+      "options": {
+        "confirmedViralBacterialMeningitis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS.confirmedViralBacterialMeningitis"
+        ],
+        "confirmedNonViralBacterialMeningitis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS.confirmedNonViralBacterialMeningitis"
+        ],
+        "probableViralBacterialMeningitis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS.probableViralBacterialMeningitis"
+        ],
+        "probableNonViralBacterialMeningitis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS.probableNonViralBacterialMeningitis"
+        ],
+        "confirmedViralMeningitis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS.confirmedViralMeningitis"
+        ],
+        "probableViralMeningitis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS.probableViralMeningitis"
+        ],
+        "confirmedViralEncephalitis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS.confirmedViralEncephalitis"
+        ],
+        "probableViralEncephalitis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS.probableViralEncephalitis"
+        ],
+        "probableUnclassifiedBacterialMeningitis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS.probableUnclassifiedBacterialMeningitis"
+        ],
+        "meningoEncephalitis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS.meningoEncephalitis"
+        ],
+        "fungalMeningitis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS.fungalMeningitis"
+        ],
+        "tuberculousMeningitis": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS.tuberculousMeningitis"
+        ],
+        "other": [
+          "NEDSS.LAB_VIEW.MENINGITIS_CHECKS.FINAL_DIAGNOSIS.other"
+        ]
+      }
     },
     {
       "key": "finalDiagnosisOther",

@@ -1,6 +1,6 @@
 <div class="row mt-4" appReadOnlyForm>
-  <div class="col-lg-8">
-    <div class="card shadow color rounded">
+  <div class="col-xl-7 col-lg-12 mb-4 mb-xl-0">
+    <div class="card shadow color rounded h-100">
       <div class="card-header bg text-light fwb d-flex align-items-center justify-content-between gap-2 flex-wrap">
         <span>{{ "NEDSS.LAB_VIEW.ADD_PATIENT.PATIENT_DATA" | translate }}</span>
         <button
@@ -13,100 +13,79 @@
           {{ "NEDSS.LAB_VIEW.ADD_PATIENT.EDIT_GENERAL_DATA" | translate }}
         </button>
       </div>
-      <div class="card-body bg-dark-mode">
-        <div class="row">
-          <div class="col-lg-6">
-            <div class="row">
-              <div class="col-4 color-d-1">
-                {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.PATIENT_NAME" | translate }}
-              </div>
-              <div class="col-8 fwb">{{ patient?.fullName }}</div>
-            </div>
+      <div class="card-body bg-dark-mode info-body">
+        <div class="info-grid info-grid--4">
+          <div class="info-item">
+            <span class="info-label">{{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.PATIENT_NAME" | translate }}</span>
+            <span class="info-value">{{ patient?.fullName || "—" }}</span>
           </div>
-          <div class="col-lg-6">
-            <div class="row">
-              <div class="col-4 color-d-1">
-                {{ "NEDSS.LAB_VIEW.ADD_PATIENT.NATIONAL_ID" | translate }}
-              </div>
-              <div class="col-8 fwb">{{ patient?.nationalId }}</div>
-            </div>
+          <div class="info-item">
+            <span class="info-label">{{ "NEDSS.LAB_VIEW.ADD_PATIENT.NATIONAL_ID" | translate }}</span>
+            <span class="info-value">{{ patient?.nationalId || "—" }}</span>
           </div>
-          <div class="col-lg-6">
-            <div class="row">
-              <div class="col-4 color-d-1">
-                {{ "NEDSS.LAB_VIEW.ADD_PATIENT.GOVERBMENT" | translate }}
-              </div>
-              <div class="col-8 fwb">{{ patient?.homeGovernment }}</div>
-            </div>
+          <div class="info-item">
+            <span class="info-label">{{ "NEDSS.LAB_VIEW.ADD_PATIENT.GOVERBMENT" | translate }}</span>
+            <span class="info-value">{{ patient?.homeGovernment || "—" }}</span>
           </div>
-          <div class="col-lg-6">
-            <div class="row">
-              <div class="col-4 color-d-1">
-                {{ "NEDSS.LAB_VIEW.ADD_PATIENT.ADMINISTRATION" | translate }}
-              </div>
-              <div class="col-8 fwb">
-                {{ patient?.homeHealthAdministration }}
-              </div>
-            </div>
+          <div class="info-item">
+            <span class="info-label">{{ "NEDSS.LAB_VIEW.ADD_PATIENT.ADMINISTRATION" | translate }}</span>
+            <span class="info-value">{{ patient?.homeHealthAdministration || "—" }}</span>
           </div>
-          <div class="col-lg-6">
-            <div class="row">
-              <div class="col-4 color-d-1">
-                {{ "NEDSS.LAB_VIEW.ADD_PATIENT.HEALTH_OFFICE" | translate }}
-              </div>
-              <div class="col-8 fwb">{{ patient?.homeHealthOffice }}</div>
-            </div>
+          <div class="info-item">
+            <span class="info-label">{{ "NEDSS.LAB_VIEW.ADD_PATIENT.HEALTH_OFFICE" | translate }}</span>
+            <span class="info-value">{{ patient?.homeHealthOffice || "—" }}</span>
           </div>
-          <div class="col-lg-6">
-            <div class="row">
-              <div class="col-4 color-d-1">
-                {{ "NEDSS.LAB_VIEW.ADD_PATIENT.CITY" | translate }}
-              </div>
-              <div class="col-8 fwb">{{ patient?.homeCity }}</div>
-            </div>
+          <div class="info-item">
+            <span class="info-label">{{ "NEDSS.LAB_VIEW.ADD_PATIENT.CITY" | translate }}</span>
+            <span class="info-value">{{ patient?.homeCity || "—" }}</span>
           </div>
-          <div class="col-lg-6">
-            <div class="row">
-              <div class="col-4 color-d-1">
-                {{ "NEDSS.LAB_VIEW.ADD_PATIENT.NATIONALITY" | translate }}
-              </div>
-              <div class="col-8 fwb">{{ patient?.nationality }}</div>
-            </div>
+          <div class="info-item">
+            <span class="info-label">{{ "NEDSS.LAB_VIEW.ADD_PATIENT.NATIONALITY" | translate }}</span>
+            <span class="info-value">{{ patient?.nationality || "—" }}</span>
           </div>
-          <div class="col-lg-6">
-            <div class="row">
-              <div class="col-4 color-d-1">
-                {{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.MOBILE" | translate }}
-              </div>
-              <div class="col-8 fwb">{{ patient?.phoneNo1 }}</div>
-            </div>
+          <div class="info-item">
+            <span class="info-label">{{ "NEDSS.LAB_VIEW.PATIENT_CHECKS.MOBILE" | translate }}</span>
+            <span class="info-value">{{ patient?.phoneNo1 || "—" }}</span>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <div class="col-lg-4">
-    <div class="card shadow color rounded">
+  <div class="col-xl-5 col-lg-12">
+    <div class="card shadow color rounded h-100">
       <div class="card-header bg text-light fwb">
         {{ "NEDSS.LAB_VIEW.ADD_PATIENT.PRIMARY_CHECK" | translate }}
       </div>
-      <div class="card-body bg-dark-mode">
-        <div class="row">
-          <div class="col-5 color-d-1 mt-2">
-            {{ "NEDSS.LAB_VIEW.ADD_PATIENT.PRIMARY_DISEASE" | translate }}
+      <div class="card-body bg-dark-mode info-body">
+        <div class="info-grid info-grid--3">
+          <div class="info-item">
+            <span class="info-label">{{ "NEDSS.LAB_VIEW.ADD_PATIENT.PRIMARY_DISEASE" | translate }}</span>
+            <span class="info-value">{{ patient?.patientDiseases || "—" }}</span>
           </div>
-          <div class="col-7 fwb mt-2">{{ patient?.patientDiseases }}</div>
-          <div class="col-5 color-d-1 mt-2">
-            {{ "NEDSS.LAB_VIEW.ADD_PATIENT.CASE_RESULT_CATEGORY" | translate }}
+          <div class="info-item">
+            <span class="info-label">{{ "NEDSS.LAB_VIEW.ADD_PATIENT.CASE_RESULT_CATEGORY" | translate }}</span>
+            <span class="info-value">{{ !patient?.caseStatus ? "اشتباه" : patient?.caseStatus }}{{ patient?.finalDiagnosis ? ' (' + patient.finalDiagnosis + ')' : '' }}</span>
           </div>
-          <div class="col-7 fwb mt-2">
-            {{ !patient?.caseStatus ? "اشتباه" : patient?.caseStatus }}{{ patient?.finalDiagnosis ? ' (' + patient.finalDiagnosis + ')' : '' }}
+          <div class="info-item">
+            <span class="info-label">{{ "NEDSS.LAB_VIEW.ADD_PATIENT.INFECTION_DATE" | translate }}</span>
+            <span class="info-value">{{ (patient?.infectionDate | date : "yyyy-MM-dd") || "—" }}</span>
           </div>
-          <div class="col-5 color-d-1 mt-2">
-            {{ "NEDSS.LAB_VIEW.ADD_PATIENT.INFECTION_DATE" | translate }}
+          <div class="info-item">
+            <span class="info-label">{{ "NEDSS.LAB_VIEW.ADD_PATIENT.CASE_DISCOVERY_DATE" | translate }}</span>
+            <span class="info-value">{{ (patient?.caseDiscoveryDate | date : "yyyy-MM-dd") || "—" }}</span>
           </div>
-          <div class="col-7 fwb mt-2">{{ patient?.infectionDate | date : "yyyy-MM-dd" }}</div>
+          <div class="info-item">
+            <span class="info-label">{{ "NEDSS.LAB_VIEW.ADD_PATIENT.AGE" | translate }}</span>
+            <span class="info-value"><ng-container *ngIf="patient?.age != null; else noValue">{{ patient.age }}
+                <ng-container [ngSwitch]="patient?.ageTypeId">
+                  <span *ngSwitchCase="1">{{ "NEDSS.LAB_VIEW.ADD_PATIENT.AGE_DAYS" | translate }}</span>
+                  <span *ngSwitchCase="2">{{ "NEDSS.LAB_VIEW.ADD_PATIENT.AGE_MONTHS" | translate }}</span>
+                  <span *ngSwitchCase="3">{{ "NEDSS.LAB_VIEW.ADD_PATIENT.AGE_YEARS" | translate }}</span>
+                </ng-container>
+              </ng-container></span>
+          </div>
         </div>
+        <ng-template #noValue>—</ng-template>
       </div>
     </div>
   </div>

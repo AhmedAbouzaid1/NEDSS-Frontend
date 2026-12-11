@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { UserMessageService } from 'src/app/core/services/user.message.service';
 import { InvestigationService } from '../../services/investigation.service';
@@ -7,7 +7,7 @@ import { AttachemntApiService } from 'src/app/core/services/attachemnt-api.servi
 import { firstValueFrom } from 'rxjs';
 
 export interface RiftAttachmentGroup {
-  key: 'authoritiesNotificationAttachmentUrls' | 'animalDeathsVetNotificationAttachmentUrls' | 'caseVetNotificationAttachmentUrls';
+  key: 'authoritiesNotificationAttachmentUrls' | 'animalDeathsVetNotificationAttachmentUrls' | 'caseVetNotificationAttachmentUrls' | 'bittenPersonsAttachmentUrls';
   oldFiles: string[];
   pendingFiles: File[];
 }
@@ -29,9 +29,10 @@ export class RiftValleyComponent implements OnInit {
   authoritiesAttachments: RiftAttachmentGroup = { key: 'authoritiesNotificationAttachmentUrls', oldFiles: [], pendingFiles: [] };
   animalDeathsVetAttachments: RiftAttachmentGroup = { key: 'animalDeathsVetNotificationAttachmentUrls', oldFiles: [], pendingFiles: [] };
   caseVetAttachments: RiftAttachmentGroup = { key: 'caseVetNotificationAttachmentUrls', oldFiles: [], pendingFiles: [] };
+  bittenPersonsAttachments: RiftAttachmentGroup = { key: 'bittenPersonsAttachmentUrls', oldFiles: [], pendingFiles: [] };
 
   private get attachmentGroups(): RiftAttachmentGroup[] {
-    return [this.authoritiesAttachments, this.animalDeathsVetAttachments, this.caseVetAttachments];
+    return [this.authoritiesAttachments, this.animalDeathsVetAttachments, this.caseVetAttachments, this.bittenPersonsAttachments];
   }
 
   constructor(
@@ -114,6 +115,44 @@ export class RiftValleyComponent implements OnInit {
     }
   }
 
+  get legacyAnimalType(): string | null {
+    const value = this.riftValley?.get('followD1MixingType')?.value;
+    if (value == null || String(value).trim() === '') return null;
+    return ['1', '2', '3', '4', '5'].includes(String(value)) ? null : String(value);
+  }
+
+  get healthFacilityVisitRows(): FormArray {
+    return this.riftValley.get('healthFacilityVisits') as FormArray;
+  }
+
+  createHealthFacilityVisitRow(data?: any): FormGroup {
+    const visitDate = data?.visitDate ?? data?.VisitDate;
+    return new FormGroup({
+      healthFacilityName: new FormControl(data?.healthFacilityName ?? data?.HealthFacilityName ?? null),
+      visitDate: new FormControl(visitDate ? String(visitDate).substring(0, 10) : null),
+      notes: new FormControl(data?.notes ?? data?.Notes ?? null),
+    });
+  }
+
+  addHealthFacilityVisitRow(): void {
+    this.healthFacilityVisitRows.push(this.createHealthFacilityVisitRow());
+  }
+
+  removeHealthFacilityVisitRow(index: number): void {
+    this.healthFacilityVisitRows.removeAt(index);
+  }
+
+  private patchHealthFacilityVisits(data: any): void {
+    const rows = this.healthFacilityVisitRows;
+    rows.clear();
+    const list = data?.healthFacilityVisits ?? data?.HealthFacilityVisits ?? [];
+    if (list.length > 0) {
+      list.forEach((item: any) => rows.push(this.createHealthFacilityVisitRow(item)));
+    } else if (this.riftValley.get('healthFacilitiesBeforeReport').value == 1) {
+      rows.push(this.createHealthFacilityVisitRow());
+    }
+  }
+
   ngOnInit() {
     this.patientName = [
       this.investigationService.patient.firstName,
@@ -135,6 +174,11 @@ export class RiftValleyComponent implements OnInit {
       hemorrhagicRash: new FormControl(),
       bloodyVomiting: new FormControl(),
       followD1RelationshipSituation: new FormControl(),
+      fromEndemicCountry: new FormControl(),
+      endemicCountryName: new FormControl(),
+      endemicCountryArrivalDate: new FormControl(),
+      healthFacilitiesBeforeReport: new FormControl(),
+      healthFacilityVisits: new FormArray([]),
       patientID: new FormControl(),
       diseaseGroupId: new FormControl(this.investigationService.diseaseGroupID),
       investigationCompletePercentage: new FormControl(),
@@ -142,6 +186,15 @@ export class RiftValleyComponent implements OnInit {
     });
 
     this.riftValley.valueChanges.subscribe(() => this.calculateCompletionPercentage());
+    this.riftValley.get('healthFacilitiesBeforeReport').valueChanges.subscribe((value) => {
+      if (value == 1) {
+        if (this.healthFacilityVisitRows.length === 0) {
+          this.healthFacilityVisitRows.push(this.createHealthFacilityVisitRow());
+        }
+      } else if (this.healthFacilityVisitRows.length > 0) {
+        this.healthFacilityVisitRows.clear();
+      }
+    });
     this.currentId = this.investigationService.currentid;
     this.riftValley.controls['patientID'].setValue(this.currentId);
     this.riftValley.controls['diseaseGroupId'].setValue(this.investigationService.diseaseGroupID);
@@ -149,7 +202,12 @@ export class RiftValleyComponent implements OnInit {
     this.investigationService.getByIdRiftValley(this.currentId).subscribe(
       (res) => {
         const data = res.data;
-        this.riftValley.patchValue(data || {});
+        const { healthFacilityVisits, ...rest } = data || {};
+        this.riftValley.patchValue({
+          ...rest,
+          endemicCountryArrivalDate: rest?.endemicCountryArrivalDate ? String(rest.endemicCountryArrivalDate).substring(0, 10) : null,
+        });
+        this.patchHealthFacilityVisits(data);
         this.attachmentGroups.forEach((group) => {
           const pascal = group.key.charAt(0).toUpperCase() + group.key.slice(1);
           group.oldFiles = [...(data?.[group.key] ?? data?.[pascal] ?? [])];
@@ -209,7 +267,14 @@ export class RiftValleyComponent implements OnInit {
         : parseFloat(((this.allFilledControlsCount / this.allControllesCount) * 100).toFixed(2))
     );
 
-    const payload = { ...this.riftValley.value, ...attachmentPayload };
+    const healthFacilityVisits = (this.riftValley.value.healthFacilityVisits || [])
+      .filter((r: any) => r.healthFacilityName || r.visitDate || r.notes)
+      .map((r: any) => ({
+        healthFacilityName: r.healthFacilityName || null,
+        visitDate: r.visitDate || null,
+        notes: r.notes || null,
+      }));
+    const payload = { ...this.riftValley.value, healthFacilityVisits, ...attachmentPayload };
     if (payload.id != null) {
       this.investigationService.updateRiftValley(payload).subscribe(onSaved, () => { });
     } else {
@@ -220,7 +285,7 @@ export class RiftValleyComponent implements OnInit {
   calculateCompletionPercentage() {
     this.allFilledControlsCount = 0;
     const data = this.riftValley?.value ?? {};
-    const excludedFields = ['id', 'patientID', 'diseaseGroupId', 'investigationCompletePercentage', 'createdDate'];
+    const excludedFields = ['id', 'patientID', 'diseaseGroupId', 'investigationCompletePercentage', 'createdDate', 'healthFacilityVisits'];
     this.allControllesCount = Object.keys(data).filter((key) => !excludedFields.includes(key)).length;
 
     Object.keys(data).forEach((key) => {

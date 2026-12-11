@@ -38,10 +38,41 @@ function readConstantRefs(tsFile) {
     m[1].split(',').map(s => s.trim()).filter(Boolean).forEach(s => constants.add(s.split(/\s+as\s+/).pop()));
   }
   const refs = {};
-  for (const m of src.matchAll(/^\s*(?:public\s+|private\s+|readonly\s+)*([A-Za-z_]\w*)\s*(?::[^=;\n]+)?=\s*([A-Za-z_]\w*)\s*;/gm)) {
+  for (const m of src.matchAll(/^\s*(?:public\s+|private\s+|readonly\s+)*([A-Za-z_]\w*)\s*(?::[^=;\n]+)?=\s*([A-Za-z_]\w*)(?:\s*\.\s*(?:filter|map)\s*\([\s\S]*?\))?\s*;/gm)) {
     if (constants.has(m[2])) refs[m[1]] = m[2];
   }
   return refs;
+}
+
+function parseOptionObjects(body) {
+  const labels = {};
+  const keys = {};
+  for (const o of body.matchAll(/\{([^{}]*)\}/g)) {
+    const value = o[1].match(/\b(?:id|value)\s*:\s*(?:'([^']*)'|"([^"]*)"|(-?\d+(?:\.\d+)?)|(true|false))/);
+    if (!value) continue;
+    const v = value[1] ?? value[2] ?? value[3] ?? value[4];
+    const text = o[1].match(/\b(?:arabicName|label|name)\s*:\s*(?:'([^']*)'|"([^"]*)")/);
+    const translateKey = o[1].match(/\bkey\s*:\s*(?:'([^']*)'|"([^"]*)")/);
+    const label = text ? cleanText(text[1] ?? text[2]) : '';
+    if (label && labels[v] === undefined) labels[v] = [label];
+    else if (translateKey && keys[v] === undefined) keys[v] = translateKey[1] ?? translateKey[2];
+  }
+  return Object.keys(labels).length || Object.keys(keys).length ? { labels, keys } : undefined;
+}
+
+function parseStringList(body) {
+  if (body.includes('{')) return undefined;
+  const items = [...body.matchAll(/'([^']*)'|"([^"]*)"/g)].map(x => x[1] ?? x[2]);
+  return items.length ? { labels: {}, keys: {}, strings: items } : undefined;
+}
+
+function blockAfter(src, openIndex) {
+  let depth = 0;
+  for (let i = openIndex; i < src.length; i++) {
+    if (src[i] === '{') depth++;
+    else if (src[i] === '}' && --depth === 0) return src.slice(openIndex + 1, i);
+  }
+  return '';
 }
 
 function readLocalOptions(tsFile) {
@@ -49,18 +80,92 @@ function readLocalOptions(tsFile) {
   const src = fs.readFileSync(tsFile, 'utf8');
   const lists = {};
   for (const m of src.matchAll(/^\s*(?:public\s+|private\s+|readonly\s+)*([A-Za-z_]\w*)\s*(?::[^=;\n]+)?=\s*\[([\s\S]*?)\]\s*;/gm)) {
-    const options = {};
-    for (const o of m[2].matchAll(/\{([^{}]*)\}/g)) {
-      const value = o[1].match(/\b(?:id|value)\s*:\s*(?:'([^']*)'|"([^"]*)"|(-?\d+(?:\.\d+)?)|(true|false))/);
-      const text = o[1].match(/\b(?:arabicName|label|name)\s*:\s*(?:'([^']*)'|"([^"]*)")/);
-      if (!value || !text) continue;
-      const key = value[1] ?? value[2] ?? value[3] ?? value[4];
-      const label = cleanText(text[1] ?? text[2]);
-      if (label) options[key] = [label];
+    const parsed = parseOptionObjects(m[2]) ?? parseStringList(m[2]);
+    if (parsed) lists[m[1]] = parsed;
+  }
+  const siblingLists = {};
+  for (const f of fs.readdirSync(path.dirname(tsFile)).filter(f => f.endsWith('.ts') && !f.endsWith('.spec.ts') && path.join(path.dirname(tsFile), f) !== tsFile)) {
+    const sib = fs.readFileSync(path.join(path.dirname(tsFile), f), 'utf8');
+    for (const m of sib.matchAll(/export\s+const\s+([A-Za-z_]\w*)\s*(?::[^=\n]+)?=\s*\[([\s\S]*?)\]/g)) {
+      const parsed = parseStringList(m[2]);
+      if (parsed) siblingLists[m[1]] = parsed;
     }
-    if (Object.keys(options).length) lists[m[1]] = options;
+  }
+  for (const m of src.matchAll(/^\s*(?:public\s+|private\s+|readonly\s+)*([A-Za-z_]\w*)\s*(?::[^=;\n]+)?=\s*([A-Za-z_]\w*)\s*;/gm)) {
+    if (!lists[m[1]] && siblingLists[m[2]]) lists[m[1]] = siblingLists[m[2]];
+  }
+  for (const m of src.matchAll(/this\.([A-Za-z_]\w*)\s*=\s*this\.([A-Za-z_]\w*)\.([A-Za-z_]\w*)\.map\(\(\s*\w+\s*,\s*\w+\s*\)\s*=>\s*\(\{[\s\S]*?value:\s*\w+\s*\+\s*1/g)) {
+    const holder = src.match(new RegExp(`\\b${m[2]}\\s*=\\s*\\{`));
+    if (!holder) continue;
+    const arr = blockAfter(src, holder.index + holder[0].length - 1).match(new RegExp(`\\b${m[3]}\\s*:\\s*\\[([\\s\\S]*?)\\]`));
+    const prefix = [...src.slice(0, m.index).matchAll(/=\s*'(NEDSS\.[^']+)'/g)].pop()?.[1];
+    if (!arr || !prefix) continue;
+    const items = [...arr[1].matchAll(/'([^']+)'|"([^"]+)"/g)].map(x => x[1] ?? x[2]);
+    lists[m[1]] = { labels: Object.fromEntries(items.map((k, i) => [String(i + 1), [`${prefix}.${k}`]])), keys: {} };
+  }
+  for (const m of src.matchAll(/^\s*(?:public\s+|private\s+|readonly\s+)*([A-Za-z_]\w*)\s*(?::[^=\n]+)?=\s*\{/gm)) {
+    if (lists[m[1]]) continue;
+    const parsed = parseOptionObjects(blockAfter(src, m.index + m[0].length - 1));
+    if (parsed) lists[m[1]] = parsed;
+  }
+  for (const m of src.matchAll(/^\s*(?:public\s+|private\s+)?(?:get\s+)?([A-Za-z_]\w*)\s*\([^)]*\)\s*(?::[^\n]*)?\{[ \t]*$/gm)) {
+    if (lists[m[1]] || /^(if|for|while|switch|catch|function|constructor)$/.test(m[1])) continue;
+    const body = blockAfter(src, m.index + m[0].length - 1);
+    const merged = { labels: {}, keys: {} };
+    for (const ref of body.matchAll(/this\.([A-Za-z_]\w*)/g)) {
+      const list = lists[ref[1]];
+      if (!list) continue;
+      merged.labels = { ...list.labels, ...merged.labels };
+      merged.keys = { ...list.keys, ...merged.keys };
+    }
+    if (Object.keys(merged.labels).length || Object.keys(merged.keys).length) lists[m[1]] = merged;
   }
   return lists;
+}
+
+function optionKeyPrefix(nodes) {
+  for (const n of nodes) {
+    if (n instanceof ng.TmplAstBoundText) {
+      const m = (n.value?.source || '').match(/['"]([^'"]+)['"]\s*\+\s*[A-Za-z_]\w*(\.key\b)?/);
+      if (m) return { prefix: m[1], bare: !m[2] };
+    } else if (n instanceof ng.TmplAstElement || n instanceof ng.TmplAstTemplate) {
+      const nested = optionKeyPrefix(n.children || []);
+      if (nested) return nested;
+    }
+  }
+  return undefined;
+}
+
+function localOptionsFor(list, binding) {
+  const options = { ...list.labels };
+  if (binding && !binding.bare) {
+    for (const [v, key] of Object.entries(list.keys)) {
+      if (options[v] === undefined) options[v] = [binding.prefix + key];
+    }
+  }
+  if (binding?.bare) {
+    for (const s of list.strings || []) {
+      if (options[s] === undefined) options[s] = [binding.prefix + s];
+    }
+  }
+  return Object.keys(options).length ? options : undefined;
+}
+
+function radioKeyIn(nodes) {
+  for (const n of nodes) {
+    if (n instanceof ng.TmplAstElement) {
+      if (n.name.toLowerCase() === 'input' && (attr(n, 'type') || '').toLowerCase() === 'radio') {
+        const key = fieldKey(n);
+        if (key) return key;
+      }
+      const nested = radioKeyIn(n.children);
+      if (nested) return nested;
+    } else if (n instanceof ng.TmplAstTemplate) {
+      const nested = radioKeyIn(n.children);
+      if (nested) return nested;
+    }
+  }
+  return undefined;
 }
 
 function readJsonAliases(tsFile) {
@@ -230,7 +335,7 @@ function templateForOf(tpl) {
   const bound = (tpl.templateAttrs || []).find(a => a.name === 'ngForOf');
   if (!bound) return undefined;
   const src = (bound.value?.source || '').trim();
-  const m = src.match(/of\s+([A-Za-z_]\w*)/) || src.match(/^([A-Za-z_]\w*)/);
+  const m = src.match(/of\s+(?:this\.)?([A-Za-z_]\w*)/) || src.match(/^(?:this\.)?([A-Za-z_]\w*)/);
   return m ? m[1] : undefined;
 }
 
@@ -264,12 +369,16 @@ function extractForm(htmlFile, constantRefs, localOptions = {}, jsonAliases = {}
         if (n instanceof ng.TmplAstTemplate) {
           const ref = templateForOf(n);
           if (ref && constantRefs[ref]) field.optionsRef = constantRefs[ref];
-          else if (ref && localOptions[ref]) field.options = { ...localOptions[ref], ...(field.options || {}) };
+          else if (ref && localOptions[ref] && localOptionsFor(localOptions[ref], optionKeyPrefix(n.children))) {
+            field.options = { ...localOptionsFor(localOptions[ref], optionKeyPrefix(n.children)), ...(field.options || {}) };
+          }
           else walkOptions(n.children);
         } else if (n instanceof ng.TmplAstElement) {
           if (n.name.toLowerCase() === 'option') {
             const value = attr(n, 'value') ?? literalOf(input(n, 'value')) ?? literalOf(input(n, 'ngValue'));
-            addOption(field, value, deepTokens(n, false));
+            const tokens = deepTokens(n, false);
+            const symbol = n.children.filter(c => c instanceof ng.TmplAstText).map(c => c.value).join('').trim();
+            addOption(field, value, tokens.length ? tokens : (/^[\s()✓✗✔✘]+$/.test(symbol) && symbol ? [symbol] : tokens));
           } else {
             walkOptions(n.children);
           }
@@ -281,7 +390,7 @@ function extractForm(htmlFile, constantRefs, localOptions = {}, jsonAliases = {}
     if (optionsInput) {
       const ref = (optionsInput.value?.source || '').trim();
       if (constantRefs[ref]) field.optionsRef = constantRefs[ref];
-      else if (localOptions[ref]) field.options = { ...localOptions[ref], ...(field.options || {}) };
+      else if (localOptions[ref] && localOptionsFor(localOptions[ref])) field.options = { ...localOptionsFor(localOptions[ref]), ...(field.options || {}) };
     }
   };
 
@@ -291,6 +400,13 @@ function extractForm(htmlFile, constantRefs, localOptions = {}, jsonAliases = {}
       if (node instanceof ng.TmplAstTemplate) {
         const forItem = literalForOf(node);
         visit(node.children, forItem ? { ...ctx, forItem } : ctx);
+        const ref = templateForOf(node);
+        const radioKey = ref && localOptions[ref] ? radioKeyIn(node.children) : undefined;
+        const radioOptions = radioKey && fields.has(radioKey) ? localOptionsFor(localOptions[ref], optionKeyPrefix(node.children)) : undefined;
+        if (radioOptions) {
+          const field = fields.get(radioKey);
+          field.options = { ...radioOptions, ...(field.options || {}) };
+        }
         continue;
       }
       if (!(node instanceof ng.TmplAstElement)) continue;
@@ -433,20 +549,33 @@ function extractForm(htmlFile, constantRefs, localOptions = {}, jsonAliases = {}
       state.label = saved;
     }
     const rows = [];
-    const collectRows = (nodes) => {
+    const theadRows = new Set();
+    const collectRows = (nodes, inThead) => {
       for (const n of nodes) {
-        if (n instanceof ng.TmplAstTemplate) collectRows(n.children);
+        if (n instanceof ng.TmplAstTemplate) collectRows(n.children, inThead);
         else if (n instanceof ng.TmplAstElement) {
-          if (n.name.toLowerCase() === 'tr') rows.push(n);
-          else collectRows(n.children);
+          if (n.name.toLowerCase() === 'tr') {
+            rows.push(n);
+            if (inThead) theadRows.add(n);
+          }
+          else collectRows(n.children, inThead || n.name.toLowerCase() === 'thead');
         }
       }
     };
-    collectRows(table.children);
+    collectRows(table.children, false);
     const cellsOf = (tr) => {
       const cells = [];
       const walk = (nodes) => nodes.forEach(n => {
-        if (n instanceof ng.TmplAstTemplate) walk(n.children);
+        if (n instanceof ng.TmplAstTemplate) {
+          const strings = localOptions[templateForOf(n)]?.strings;
+          const forVar = (n.variables || []).find(v => v.value === '$implicit')?.name;
+          const td = n.children.find(c => c instanceof ng.TmplAstElement && ['td', 'th'].includes(c.name.toLowerCase()));
+          if (strings && forVar && td && containsField(td)) {
+            strings.forEach(s => cells.push(Object.assign(Object.create(td), { forVar, forValue: s })));
+          } else {
+            walk(n.children);
+          }
+        }
         else if (n instanceof ng.TmplAstElement && ['td', 'th'].includes(n.name.toLowerCase())) cells.push(n);
       });
       walk(tr.children);
@@ -462,6 +591,7 @@ function extractForm(htmlFile, constantRefs, localOptions = {}, jsonAliases = {}
       const cells = cellsOf(tr);
       const hasField = cells.some(c => containsField(c));
       if (!hasField) {
+        if (theadRows.size && !theadRows.has(tr)) continue;
         if (!inHeader) { headerGrid = []; occupied = []; headerRow = 0; inHeader = true; }
         const rowIdx = headerRow++;
         occupied[rowIdx] = occupied[rowIdx] || [];
@@ -487,7 +617,24 @@ function extractForm(htmlFile, constantRefs, localOptions = {}, jsonAliases = {}
       let col = 0;
       cells.forEach((cell, idx) => {
         const cs = span(cell, 'colspan');
-        if (containsField(cell)) {
+        if (cell.forVar) {
+          const colHeader = [...new Set(headerGrid[col] || [])];
+          const indexed = new RegExp(`\\[\\s*${cell.forVar}\\s*\\]\\s*$`);
+          const bindIndexed = (nodes) => nodes.forEach(n => {
+            if (n instanceof ng.TmplAstElement) {
+              if (isField(n) && indexed.test((input(n, 'ngModel')?.value?.source || '').trim())) {
+                const saved = state.label;
+                state.label = colHeader;
+                const field = ensure(cell.forValue);
+                state.label = saved;
+                if (n.name.toLowerCase() === 'select') collectSelectOptions(field, n);
+              } else {
+                bindIndexed(n.children);
+              }
+            } else if (n instanceof ng.TmplAstTemplate) bindIndexed(n.children);
+          });
+          bindIndexed(cell.children);
+        } else if (containsField(cell)) {
           const colHeader = [...new Set(headerGrid[col] || [])];
           state.label = [];
           visit(cell.children, { ...ctx, rowLabel: idx === 0 ? [] : rowLabel, colHeader });
